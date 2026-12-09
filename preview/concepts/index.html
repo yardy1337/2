@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настенька — три концепта дизайна</title>
+<meta name="description" content="Три разных концепта дизайна цветочного магазина «Настенька»: Гербарий, Утренний рынок, Мастерская. Экраны телефона: главная, букет, корзина.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,500&family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@500;600;700&family=Golos+Text:wght@400;500;600&family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&family=PT+Mono&display=swap" rel="stylesheet">
+<style>
+/* Обёртка страницы нейтральная — чтобы концепты не спорили с ней */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#e6e4e0;color:#1b1b1b;font:16px/1.5 "Golos Text",system-ui,sans-serif}
+.page{max-width:1240px;margin:0 auto;padding:40px max(4vw,16px) 64px}
+.top h1{font:600 clamp(28px,4vw,40px)/1.1 "Golos Text",sans-serif;margin:0}
+.top p{color:#55524d;max-width:64ch;margin:10px 0 0}
+.top nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.top nav a{color:#1b1b1b;text-decoration:none;border:1px solid #c9c5be;padding:10px 16px;border-radius:999px;background:#f4f3f1}
+.concept{margin-top:56px;padding-top:28px;border-top:1px solid #c9c5be}
+.ch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:820px){.ch{grid-template-columns:1fr}}
+.ch h2{margin:0;font:600 30px/1.1 "Golos Text",sans-serif}
+.ch .man{font-size:19px;margin:8px 0 0}
+.ch .who{color:#55524d;margin:6px 0 0}
+.spec{display:flex;flex-direction:column;gap:10px;font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw span{display:flex;flex-direction:column;justify-content:flex-end;width:88px;height:64px;padding:6px 8px;border-radius:6px;font:12px/1.25 "IBM Plex Mono",monospace;border:1px solid #0000001a}
+.fonts{color:#3d3a36}
+.fonts b{font-weight:600}
+.phones{display:flex;gap:28px;overflow-x:auto;padding:28px 4px 20px;scroll-snap-type:x mandatory}
+.phone{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;align-items:center}
+.phone .cap{font-size:14px;color:#55524d}
+.scr{width:340px;height:720px;border:10px solid #161616;border-radius:46px;overflow:hidden;position:relative;box-shadow:0 30px 50px -30px #00000080}
+.trick{margin-top:6px;background:#f4f3f1;border-radius:10px;padding:14px 16px;font-size:15px}
+.trick b{font-weight:600}
+.foot{margin-top:56px;color:#55524d;font-size:14px}
+svg{display:block}
+
+/* ───────── A. ГЕРБАРИЙ ───────── */
+.A{--paper:#F4F1E8;--ink:#1E2A22;--pencil:#5E6B5C;--line:#8A9A86;--stamp:#9E2B25;background:var(--paper);color:var(--ink);height:100%;font:15px/1.5 "Literata",Georgia,serif;padding:0 20px;position:relative}
+.A .bar{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 10px;border-bottom:1px solid var(--line)}
+.A .logo{font:600 22px/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.A .mono{font:400 11.5px/1.4 "IBM Plex Mono",monospace;color:var(--pencil)}
+.A h3{font:500 46px/0.98 "Cormorant Garamond",serif;margin:22px 0 6px}
+.A .row{display:flex;justify-content:space-between;align-items:baseline}
+.A .sheet{border:1px solid var(--line);margin-top:12px;position:relative}
+.A .lbl{border-top:1px solid var(--line);padding:10px 12px}
+.A .lbl .n{font:600 24px/1.1 "Cormorant Garamond",serif}
+.A .lbl .lat{font-style:italic;color:var(--pencil);font-size:13px}
+.A .price{font:500 15px "IBM Plex Mono",monospace}
+.A .stamp{color:var(--stamp);border:1px solid var(--stamp);padding:1px 6px;font:500 10.5px/1.6 "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em}
+.A .callouts{position:absolute;right:8px;top:38px;display:flex;flex-direction:column;gap:30px}
+.A .callouts div{font:11px/1.2 "IBM Plex Mono",monospace;background:var(--paper);padding:2px 0 2px 6px;border-left:1px solid var(--ink)}
+.A .comp{margin-top:8px}
+.A .comp .r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid #8A9A8655}
+.A .comp .r.on{background:linear-gradient(90deg,#9E2B2510,transparent)}
+.A .dots{display:flex;gap:6px;margin-top:4px}
+.A .dots i{width:20px;height:20px;border:1px solid var(--ink);display:block}
+.A .dots i.sel{outline:1px solid var(--ink);outline-offset:2px}
+.A .dots i.off{opacity:.35;background-image:linear-gradient(45deg,transparent 46%,var(--ink) 47%,var(--ink) 53%,transparent 54%)}
+.A .btn{display:block;width:100%;background:var(--ink);color:var(--paper);border:0;padding:15px;font:500 15px "IBM Plex Mono",monospace;text-align:center;margin-top:14px}
+.A .tabs{display:flex;border:1px solid var(--line);margin:8px 0}
+.A .tabs span{flex:1;text-align:center;padding:9px 0;font:12px "IBM Plex Mono",monospace;border-right:1px solid var(--line)}
+.A .tabs span:last-child{border-right:0}
+.A .tabs .on{background:var(--ink);color:var(--paper)}
+.A .tot{display:flex;justify-content:space-between;padding:8px 0;font:14px "IBM Plex Mono",monospace}
+.A .note{font-size:12.5px;color:var(--stamp);margin-top:2px}
+
+/* ───────── B. УТРЕННИЙ РЫНОК ───────── */
+.B{--zinc:#E9ECEE;--stem:#2F5D3A;--tag:#F2D23C;--txt:#111;--sec:#5B6166;background:#fff;color:var(--txt);height:100%;font:15px/1.45 "Golos Text",sans-serif;position:relative}
+.B .bar{display:flex;justify-content:space-between;align-items:center;padding:18px 16px 6px}
+.B .logo{font:700 19px/1 "Unbounded",sans-serif;letter-spacing:-.01em}
+.B .bag{width:38px;height:38px;border-radius:50%;background:var(--zinc);display:grid;place-items:center;font:600 14px "Unbounded",sans-serif}
+.B .upd{padding:0 16px;color:var(--sec);font-size:12.5px}
+.B .strip{display:flex;gap:8px;overflow:hidden;padding:10px 16px 14px}
+.B .pail{flex:none;width:64px;background:var(--zinc);border-radius:10px 10px 18px 18px;padding:8px 0 7px;text-align:center}
+.B .pail .dotc{width:26px;height:26px;border-radius:50%;margin:0 auto 4px}
+.B .pail b{display:block;font:600 11px "Golos Text";}
+.B .pail small{font-size:10.5px;color:var(--sec)}
+.B .pail.on{background:var(--txt);color:#fff}.B .pail.on small{color:#cfd3d6}
+.B .sec{display:flex;justify-content:space-between;align-items:baseline;padding:4px 16px 8px}
+.B .sec h4{margin:0;font:600 13px/1 "Unbounded",sans-serif;letter-spacing:.02em}
+.B .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.B .card{position:relative}
+.B .card .ph{aspect-ratio:4/5;background:#F5F6F7;overflow:hidden}
+.B .card .nm{font-weight:500;font-size:14px;margin-top:6px;line-height:1.25}
+.B .card .when{font-size:12px;color:var(--sec)}
+.B .tag{position:absolute;right:6px;top:8px;background:var(--tag);padding:5px 9px 5px 18px;border-radius:4px;font:600 15px/1 "Unbounded",sans-serif;transform:rotate(-3deg)}
+.B .tag::before{content:"";position:absolute;left:6px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #0003}
+.B .big{font:700 30px/1 "Unbounded",sans-serif}
+.B .chips{display:flex;gap:6px;flex-wrap:wrap}
+.B .chip{border:1.5px solid var(--txt);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+.B .chip.sel{background:var(--txt);color:#fff}
+.B .chip.off{border-color:#c5c9cc;color:#9aa0a5;text-decoration:line-through}
+.B .cta{position:absolute;left:12px;right:12px;bottom:14px;background:var(--stem);color:#fff;text-align:center;padding:17px;border-radius:14px;font:600 14px/1 "Unbounded",sans-serif;letter-spacing:.02em}
+.B .line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--zinc)}
+.B .thumb{width:56px;height:56px;flex:none;background:#F5F6F7;overflow:hidden;border-radius:4px}
+.B .step{display:inline-flex;border:1.5px solid var(--zinc);border-radius:999px;font-weight:600}
+.B .step span{width:30px;text-align:center;padding:4px 0}
+.B .seg{display:flex;gap:6px}
+.B .seg span{flex:1;text-align:center;padding:10px 4px;border-radius:10px;background:var(--zinc);font-size:13px;font-weight:500}
+.B .seg .sel{background:var(--txt);color:#fff}
+.B .seg .full{background:#fff;border:1.5px dashed #c5c9cc;color:#9aa0a5}
+.B label{display:block;font:600 11px "Unbounded",sans-serif;letter-spacing:.03em;margin:14px 0 6px;text-transform:uppercase}
+
+/* ───────── C. МАСТЕРСКАЯ ───────── */
+.C{--tissue:#F6F2EA;--kraft:#C8A97E;--kraftl:#E4D3B6;--ink:#22201C;--pencil:#6E675E;--ribbon:#B23A2E;--stamp:#2B4C7E;background:var(--tissue);color:var(--ink);height:100%;font:15px/1.45 "Alegreya Sans",sans-serif;position:relative}
+.C .bench{background:var(--kraft);padding:22px 16px 14px;position:relative}
+.C .bench::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:radial-gradient(circle at 6px 0,var(--kraft) 5px,transparent 5.5px) 0 0/12px 6px repeat-x}
+.C .logo{font:700 24px/1 "Alegreya",serif}
+.C .mono{font:12.5px/1.4 "PT Mono",monospace}
+.C h3{font:700 27px/1.1 "Alegreya",serif;margin:0}
+.C .pad{padding:16px}
+.C .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.C .ph{aspect-ratio:4/5;background:var(--kraftl);overflow:hidden;border-radius:2px}
+.C .tag{display:inline-block;background:#fff;border:1px solid var(--ink);border-radius:2px;padding:2px 8px 2px 14px;font:12.5px "PT Mono",monospace;position:relative;margin-top:7px}
+.C .tag::before{content:"";position:absolute;left:5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;border:1px solid var(--ink)}
+.C .nm{font:500 16px/1.2 "Alegreya Sans",sans-serif;margin-top:5px}
+.C .who{display:flex;align-items:center;gap:8px;font:13px "PT Mono",monospace;color:var(--pencil);margin-top:8px}
+.C .receipt{background:#fff;padding:14px 14px 18px;font:13.5px/1.55 "PT Mono",monospace;position:relative;margin-top:12px;box-shadow:0 1px 0 #22201c1f}
+.C .receipt::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:7px;background:linear-gradient(135deg,#fff 50%,transparent 50%) 0 0/10px 7px repeat-x,linear-gradient(225deg,#fff 50%,transparent 50%) 0 0/10px 7px repeat-x}
+.C .receipt .r{display:flex;justify-content:space-between;gap:8px}
+.C .receipt .r span:first-child{white-space:nowrap;overflow:hidden;text-overflow:clip}
+.C .receipt .dash{border-top:1px dashed var(--ink);margin:7px 0}
+.C .receipt .sum{font-size:16px;font-weight:700}
+.C .colors{display:flex;gap:6px;margin:4px 0 8px}
+.C .colors span{border:1px solid var(--ink);border-radius:999px;padding:4px 10px;font-size:13px;background:#fff}
+.C .colors .sel{background:var(--kraftl);box-shadow:inset 0 0 0 1px var(--ink)}
+.C .colors .off{color:var(--ribbon);border-color:var(--ribbon);text-decoration:line-through;background:transparent}
+.C .btn{background:var(--ink);color:var(--tissue);text-align:center;padding:16px;border-radius:2px;font:700 16px "Alegreya Sans",sans-serif;margin-top:18px}
+.C .stampbox{display:inline-block;border:2px solid var(--stamp);color:var(--stamp);font:700 12px "PT Mono",monospace;padding:2px 8px;transform:rotate(-4deg);letter-spacing:.06em}
+.C .ribbon{color:var(--ribbon)}
+.C .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.C .slots span{text-align:center;border:1px solid var(--ink);border-radius:2px;padding:7px 0;font:12.5px "PT Mono",monospace;background:#fff}
+.C .slots .sel{background:var(--kraftl)}
+.C .slots .full{border-style:dashed;color:#a29a8f;background:transparent}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <h1>«Настенька»: три разных дизайна</h1>
+  <p>Один и тот же магазин, три точки зрения. В каждом концепте — главная, карточка букета и корзина с оформлением на реальных букетах и ценах из демо-каталога. Вместо фото пока рисунки: настоящие фото магазина встанут на их место.</p>
+  <nav><a href="#a">A · Гербарий</a><a href="#b">B · Утренний рынок</a><a href="#c">C · Мастерская</a><a href="../index.html">← Экраны текущей версии</a></nav>
+</header>
+
+<!-- ═══════════ A ═══════════ -->
+<section class="concept" id="a">
+  <div class="ch">
+    <div>
+      <h2>A · Гербарий</h2>
+      <p class="man">Каждый букет — образец с этикеткой: что в нём и сколько стоит каждый стебель.</p>
+      <p class="who">Для тех, кто выбирает состав осознанно. Научная таблица вместо витрины: тонкие линии, латынь курсивом, никаких теней и скруглений.</p>
+    </div>
+    <div class="spec">
+      <div class="sw">
+        <span style="background:#F4F1E8;color:#1E2A22">#F4F1E8<br>бумага</span>
+        <span style="background:#1E2A22;color:#F4F1E8">#1E2A22<br>чернила 13:1</span>
+        <span style="background:#5E6B5C;color:#F4F1E8">#5E6B5C<br>карандаш</span>
+        <span style="background:#8A9A86;color:#1E2A22">#8A9A86<br>линии</span>
+        <span style="background:#9E2B25;color:#F4F1E8">#9E2B25<br>штамп</span>
+      </div>
+      <div class="fonts"><b>Cormorant Garamond</b> — заголовки · <b>Literata</b> — текст · <b>IBM Plex Mono</b> — цены и номера. Все OFL, Google Fonts, с кириллицей.</div>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone"><div class="scr"><div class="A">
+      <div class="bar"><span class="logo">Настенька</span><span class="mono">Мои заказы · опись 2</span></div>
+      <div class="row" style="margin-top:6px"><span class="mono">с. Александровское</span><span class="mono">9 декабря</span></div>
+      <h3>Собрание<br>на сегодня</h3>
+      <div class="row"><span class="mono">лист 1 из 18</span><span class="mono" style="color:var(--ink)">фильтр ▾</span></div>
+      <div class="sheet">
+        <div data-b="line roses" style="width:78%"></div>
+        <div class="callouts"><div>Rosa ×5</div><div>Chrysanthemum ×4</div><div>Gypsophila</div></div>
+        <div class="lbl">
+          <div class="row"><span class="mono">№ 014</span><span class="stamp">под заказ · сутки</span></div>
+          <div class="n">Нежность</div>
+          <div class="lat">роза, хризантема, гипсофила</div>
+          <div class="row" style="margin-top:4px"><span class="price">2 680 ₽</span><span class="mono">лист →</span></div>
+        </div>
+      </div>
+      <div class="sheet"><div class="lbl" style="border-top:0"><div class="row"><span class="mono">№ 021</span><span class="stamp" style="color:var(--ink);border-color:var(--ink)">готов</span></div><div class="n">7 красных роз</div><div class="lat">Rosa, Gypsophila</div></div></div>
+    </div></div><div class="cap">Главная</div></div>
+
+    <div class="phone"><div class="scr"><div class="A">
+      <div class="bar"><span class="mono" style="color:var(--ink)">← Собрание</span><span class="mono">№ 014</span></div>
+      <div class="sheet" style="margin-top:14px">
+        <div data-b="line roses hl"></div>
+      </div>
+      <div style="font:600 36px/1 'Cormorant Garamond',serif;margin-top:14px">Нежность</div>
+      <div class="lat" style="font-style:italic;color:var(--pencil);font-size:13px">Rosa × hybrida, Chrysanthemum morifolium</div>
+      <div class="comp">
+        <div class="r on"><span>Роза ×5<div class="dots"><i class="sel" style="background:#9E2B25"></i><i style="background:#fff"></i><i class="off" style="background:#e9b7bd"></i></div></span><span class="price" style="text-align:right">170 × 5<br>850 ₽</span></div>
+        <div class="r"><span>Хризантема ×4<div class="dots"><i class="sel" style="background:#fff"></i></div></span><span class="price" style="text-align:right">145 × 4<br>580 ₽</span></div>
+        <div class="r"><span>Упаковка, лента, работа</span><span class="price">300 ₽</span></div>
+      </div>
+      <div class="tot" style="font-weight:500"><span>Итого</span><span>2 680 ₽</span></div>
+      <div class="btn">Собрать этот образец · 2 680 ₽</div>
+    </div></div><div class="cap">Букет: состав по выноскам</div></div>
+
+    <div class="phone"><div class="scr"><div class="A">
+      <div class="bar"><span class="logo">Опись</span><span class="mono">2 образца</span></div>
+      <div class="comp">
+        <div class="r"><span>1. Нежность ×1<br><span class="mono">роза красная, хризантема белая</span><div class="note">⚑ флорист подтвердит наличие</div></span><span class="price">2 680 ₽</span></div>
+        <div class="r"><span>2. 7 красных роз ×1<br><span class="mono">готов, лежит в магазине</span></span><span class="price">2 600 ₽</span></div>
+      </div>
+      <div class="mono" style="margin-top:14px">ПОЛУЧЕНИЕ</div>
+      <div class="tabs"><span class="on">Самовывоз</span><span>Доставка 250 ₽</span></div>
+      <div class="mono">ДАТА</div>
+      <div class="tabs"><span>Вт 9</span><span class="on">Ср 10</span><span>Чт 11</span><span>Пт 12</span></div>
+      <div class="mono">ВРЕМЯ</div>
+      <div class="tabs"><span>10–12</span><span>12–14</span><span class="on">14–16</span><span style="color:#8A9A86;text-decoration:line-through">16–18</span></div>
+      <div style="border-top:1px solid var(--line);margin-top:12px"></div>
+      <div class="tot"><span>Оплатить сейчас</span><span>2 600 ₽</span></div>
+      <div class="tot" style="color:var(--pencil)"><span>После подтверждения</span><span>2 680 ₽</span></div>
+      <div class="btn">Отправить флористу</div>
+    </div></div><div class="cap">Корзина и оформление</div></div>
+  </div>
+  <div class="trick"><b>Главный приём:</b> линии-выноски, как на научной таблице. Нажатие на строку «Роза ×5» подсвечивает её выноску и сами розы на фото — видно, за что 850 ₽. <b>Риск:</b> нужны одинаковые фото сверху на одном фоне.</div>
+</section>
+
+<!-- ═══════════ B ═══════════ -->
+<section class="concept" id="b">
+  <div class="ch">
+    <div>
+      <h2>B · Утренний рынок</h2>
+      <p class="man">Что привезли сегодня — видно с порога.</p>
+      <p class="who">Для тех, кто покупает быстро и одной рукой: «нужно к 17:00». Белый свет, крупные цены на жёлтых ценниках, живое наличие по вёдрам.</p>
+    </div>
+    <div class="spec">
+      <div class="sw">
+        <span style="background:#fff;color:#111">#FFFFFF<br>свет</span>
+        <span style="background:#E9ECEE;color:#111">#E9ECEE<br>цинк</span>
+        <span style="background:#2F5D3A;color:#fff">#2F5D3A<br>стебель 7.6:1</span>
+        <span style="background:#F2D23C;color:#111">#F2D23C<br>ценник</span>
+        <span style="background:#111;color:#fff">#111111<br>текст</span>
+      </div>
+      <div class="fonts"><b>Unbounded</b> — цены и заголовки · <b>Golos Text</b> — всё остальное (шрифт ParaType, сделан под русский интерфейс). OFL, Google Fonts.</div>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone"><div class="scr"><div class="B">
+      <div class="bar"><span class="logo">настенька</span><span class="bag">2</span></div>
+      <div class="upd">Сегодня в вёдрах · обновлено в 9:40</div>
+      <div class="strip">
+        <div class="pail on"><div class="dotc" style="background:#c0242e"></div><b>роза</b><small>4 цвета</small></div>
+        <div class="pail"><div class="dotc" style="background:#f2c14e"></div><b>тюльпан</b><small>2 цвета</small></div>
+        <div class="pail"><div class="dotc" style="background:#f4f1e6;box-shadow:inset 0 0 0 1px #0002"></div><b>хризант.</b><small>3 цвета</small></div>
+        <div class="pail"><div class="dotc" style="background:#b69ad6"></div><b>эустома</b><small>2 цвета</small></div>
+        <div class="pail"><div class="dotc" style="background:#e46f6f"></div><b>гвоздика</b><small>2 цвета</small></div>
+      </div>
+      <div class="sec"><h4>ГОТОВО СЕЙЧАС</h4><span style="font-size:12px;color:var(--sec)">заберите за 15 мин</span></div>
+      <div class="grid2">
+        <div class="card"><div class="ph" data-b="flat roses"></div><span class="tag">2 600 ₽</span><div class="nm">7 красных роз</div><div class="when">в магазине</div></div>
+        <div class="card"><div class="ph" data-b="flat tulips"></div><span class="tag">2 300 ₽</span><div class="nm">Тюльпаны микс</div><div class="when">в магазине</div></div>
+      </div>
+      <div class="sec" style="margin-top:14px"><h4>К ЗАВТРАШНЕМУ</h4><span style="font-size:12px;color:var(--sec)">из роз · 6</span></div>
+      <div class="grid2">
+        <div class="card"><div class="ph" data-b="flat mix"></div><span class="tag">2 680 ₽</span></div>
+        <div class="card"><div class="ph" data-b="flat basket"></div><span class="tag">3 900 ₽</span></div>
+      </div>
+    </div></div><div class="cap">Главная: наличие по вёдрам</div></div>
+
+    <div class="phone"><div class="scr"><div class="B">
+      <div style="aspect-ratio:4/5;background:#F5F6F7;position:relative" data-b="flat mix">
+      </div>
+      <span class="tag" style="top:340px;right:16px;font-size:24px;padding:8px 14px 8px 26px">2 680 ₽</span>
+      <div style="padding:14px 16px">
+        <div style="font:600 22px/1.15 'Unbounded',sans-serif">Нежность</div>
+        <div style="color:var(--stem);font-weight:600;margin-top:4px">Соберём к завтра, 12:00</div>
+        <div style="margin:14px 0 8px;font-weight:500">Розы — какого цвета?</div>
+        <div class="chips"><span class="chip sel">Красная</span><span class="chip">Белая</span><span class="chip off">Розовая</span></div>
+        <div style="margin-top:14px;color:var(--sec);font-size:14px">▸ Из чего и почему 2 680 ₽</div>
+      </div>
+      <div class="cta">В КОРЗИНУ · 2 680 ₽</div>
+    </div></div><div class="cap">Букет: главное — когда</div></div>
+
+    <div class="phone"><div class="scr"><div class="B" style="padding:0 16px">
+      <div class="row" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 4px"><span style="font:600 18px 'Unbounded'">2 букета</span><span class="big" style="font-size:22px">5 280 ₽</span></div>
+      <div class="line"><div class="thumb" data-b="flat roses"></div><div style="flex:1"><b style="font-weight:500">7 красных роз</b><div style="font-size:13px;color:var(--sec)">2 600 ₽</div></div><span class="step"><span>−</span><span>1</span><span>+</span></span></div>
+      <div class="line"><div class="thumb" data-b="flat mix"></div><div style="flex:1"><b style="font-weight:500">Нежность</b><div style="font-size:13px;color:var(--sec)">2 680 ₽ · сначала подтвердит флорист</div></div><span class="step"><span>−</span><span>1</span><span>+</span></span></div>
+      <label>Когда</label>
+      <div class="seg"><span>Сегодня</span><span class="sel">Завтра</span><span>Пт 12</span></div>
+      <div class="seg" style="margin-top:6px"><span class="sel">14–16</span><span>16–18</span><span class="full">18–20</span></div>
+      <label>Куда</label>
+      <div class="seg"><span class="sel">Заберу сам</span><span>Привезите · 250 ₽</span></div>
+      <label>Кто вы</label>
+      <div class="seg"><span style="background:#fff;border:1.5px solid var(--zinc);text-align:left;padding-left:12px;color:#9aa0a5">Имя</span><span style="background:#fff;border:1.5px solid var(--zinc);text-align:left;padding-left:12px;color:#9aa0a5">+7 900 …</span></div>
+      <div class="cta" style="line-height:1.4">ОПЛАТИТЬ 2 600 ₽<br><span style="font:500 11px 'Golos Text'">«Нежность» — после подтверждения</span></div>
+    </div></div><div class="cap">Корзина: всё на одном экране</div></div>
+  </div>
+  <div class="trick"><b>Главный приём:</b> лента «Сегодня в вёдрах» — живое наличие цветов со временем обновления. Нажали «тюльпан» — каталог показывает только то, что можно собрать из тюльпанов сегодня. Жёлтый — только на ценниках. <b>Риск:</b> нужны яркие дневные фото.</div>
+</section>
+
+<!-- ═══════════ C ═══════════ -->
+<section class="concept" id="c">
+  <div class="ch">
+    <div>
+      <h2>C · Мастерская</h2>
+      <p class="man">Букет собирают руками — и чек это показывает.</p>
+      <p class="who">Для постоянных покупателей и тех, кто заказывает родным в село издалека. Крафт, папиросная бумага, моноширинный чек с ценой каждого стебля.</p>
+    </div>
+    <div class="spec">
+      <div class="sw">
+        <span style="background:#F6F2EA;color:#22201C">#F6F2EA<br>бумага</span>
+        <span style="background:#C8A97E;color:#22201C">#C8A97E<br>крафт</span>
+        <span style="background:#22201C;color:#F6F2EA">#22201C<br>тушь 14.6:1</span>
+        <span style="background:#B23A2E;color:#F6F2EA">#B23A2E<br>лента</span>
+        <span style="background:#2B4C7E;color:#F6F2EA">#2B4C7E<br>штамп</span>
+      </div>
+      <div class="fonts"><b>Alegreya</b> — заголовки · <b>Alegreya Sans</b> — текст · <b>PT Mono</b> — чек, цены, время (ParaType, рубль нарисован в шрифте). Все OFL.</div>
+    </div>
+  </div>
+  <div class="phones">
+    <div class="phone"><div class="scr"><div class="C">
+      <div class="bench">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="logo">Настенька</span><span class="mono" style="background:var(--tissue);padding:3px 9px;border-radius:2px">корзина · 2</span></div>
+        <div class="mono" style="margin-top:6px">цветочная мастерская · с. Александровское</div>
+        <div class="mono" style="margin-top:10px;font-size:14px">на столе сейчас: 5 готовых</div>
+      </div>
+      <div class="pad">
+        <h3>Готово, можно забрать</h3>
+        <div class="grid2" style="margin-top:12px">
+          <div><div class="ph" data-b="kraft roses"></div><span class="tag">2 600 ₽</span><div class="nm">7 красных роз</div></div>
+          <div><div class="ph" data-b="kraft tulips"></div><span class="tag">2 300 ₽</span><div class="nm">Тюльпаны микс</div></div>
+        </div>
+        <div class="who">собраны сегодня в 10:15 · Анна</div>
+        <h3 style="margin-top:18px;font-size:22px">Соберём под заказ</h3>
+        <div class="mono" style="color:var(--pencil)">выберите цвета — флорист подтвердит</div>
+        <div class="grid2" style="margin-top:12px">
+          <div><div class="ph" data-b="kraft mix"></div><span class="tag">2 680 ₽</span><div class="nm">Нежность</div></div>
+          <div><div class="ph" data-b="kraft basket"></div><span class="tag">3 900 ₽</span><div class="nm">Корзинка «Уют»</div></div>
+        </div>
+      </div>
+    </div></div><div class="cap">Главная: «на столе сейчас»</div></div>
+
+    <div class="phone"><div class="scr"><div class="C">
+      <div style="aspect-ratio:1/1;background:var(--kraftl);overflow:hidden" data-b="kraft mix"></div>
+      <div class="pad" style="padding-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h3>Нежность</h3><span class="stampbox">ПОД ЗАКАЗ</span></div>
+        <div class="receipt">
+          <div class="r"><span>Роза ×5 ..........</span><span>850 ₽</span></div>
+          <div class="colors"><span class="sel">красная</span><span>белая</span><span class="off">розовая</span></div>
+          <div class="r"><span>Хризантема ×4 ....</span><span>580 ₽</span></div>
+          <div class="r"><span>Гипсофила ×2 .....</span><span>300 ₽</span></div>
+          <div class="r"><span>Упаковка, лента ..</span><span>150 ₽</span></div>
+          <div class="r"><span>Работа флориста ..</span><span>200 ₽</span></div>
+          <div class="dash"></div>
+          <div class="r sum"><span>ИТОГО</span><span>2 680 ₽</span></div>
+        </div>
+        <div class="btn">В корзину · 2 680 ₽</div>
+      </div>
+    </div></div><div class="cap">Букет: цена как чек</div></div>
+
+    <div class="phone"><div class="scr"><div class="C">
+      <div class="bench" style="padding-bottom:12px"><span class="logo" style="font-size:22px">Ваш заказ</span></div>
+      <div class="pad">
+        <div class="receipt" style="margin-top:4px">
+          <div class="r"><span>7 красных роз ...</span><span>2 600 ₽</span></div>
+          <div class="mono" style="color:var(--pencil)">  готов, в магазине</div>
+          <div class="r"><span>Нежность ........</span><span>2 680 ₽</span></div>
+          <div class="mono ribbon">  ⚑ подтвердит флорист</div>
+          <div class="dash"></div>
+          <div class="r"><span>Самовывоз .......</span><span>0 ₽</span></div>
+          <div class="r sum"><span>СЕЙЧАС</span><span>2 600 ₽</span></div>
+          <div class="r" style="color:var(--pencil)"><span>ПОЗЖЕ</span><span>2 680 ₽</span></div>
+        </div>
+        <div style="margin-top:18px;font:700 17px 'Alegreya',serif">Когда заберёте</div>
+        <div class="slots" style="margin-top:6px"><span>Вт 9</span><span class="sel">Ср 10</span><span>Чт 11</span><span>Пт 12</span></div>
+        <div class="slots" style="margin-top:6px"><span>10–12</span><span>12–14</span><span class="sel">14–16</span><span class="full">16–18</span></div>
+        <div class="btn" style="margin-top:16px">Оплатить 2 600 ₽</div>
+        <div class="mono" style="text-align:center;color:var(--pencil);margin-top:8px;font-size:12px">«Нежность» — оплата после подтверждения</div>
+      </div>
+    </div></div><div class="cap">Корзина: один чек на всё</div></div>
+  </div>
+  <div class="trick"><b>Главный приём:</b> цена букета — это чек с отрывным краем, где видна стоимость каждого стебля, упаковки и работы. Готовые букеты подписаны «собраны сегодня в 10:15 · Анна». Крафт занимает не больше 15% экрана, иначе всё становится коричневым. <b>Риск:</b> легко скатиться в «деревенский уют» — никаких деревянных текстур и рукописных шрифтов.</div>
+</section>
+
+<p class="foot">Рисунки букетов — временная замена фото. Цены и названия — из демо-каталога магазина.</p>
+</div>
+
+<script>
+{
+  // Рисунки букетов: одна композиция в трёх манерах — линия (A), плоский цвет (B), крафт (C)
+  const P = {
+    line: { rose: "none", chr: "none", leaf: "none", st: "#1E2A22", sw: 1.3, wrap: "none", bg: "transparent" },
+    flat: { rose: "#c0242e", rose2: "#9d1a23", chr: "#f6f3ea", chrC: "#d9c25a", leaf: "#3f7a45", st: "#2f5d3a", sw: 0, wrap: "#e8e1d4", bg: "#F5F6F7" },
+    kraft: { rose: "#a8323a", rose2: "#7f2229", chr: "#f3eee3", chrC: "#c9b06a", leaf: "#5f7458", st: "#4b5a43", sw: 0, wrap: "#c8a97e", bg: "#E4D3B6" },
+  };
+  const rose = (x, y, r, p, line, col) => line
+    ? `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${p.st}" stroke-width="${p.sw}"/><path d="M${x - r * .55} ${y + r * .1} q${r * .5} ${-r * .9} ${r} ${-r * .2} q${-r * .2} ${r * .55} ${-r * .55} ${r * .35}" fill="none" stroke="${p.st}" stroke-width="${p.sw}"/>`
+    : `<circle cx="${x}" cy="${y}" r="${r}" fill="${col || p.rose}"/><path d="M${x - r * .6} ${y + r * .05} q${r * .55} ${-r * .95} ${r * 1.1} ${-r * .25} q${-r * .25} ${r * .6} ${-r * .6} ${r * .4} M${x - r * .25} ${y - r * .1} q${r * .3} ${-r * .3} ${r * .45} ${r * .05}" fill="none" stroke="${p.rose2}" stroke-width="${r * .12}" stroke-linecap="round"/>`;
+  const chr = (x, y, r, p, line) => {
+    let s = "";
+    for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; s += `<line x1="${x + Math.cos(a) * r * .3}" y1="${y + Math.sin(a) * r * .3}" x2="${x + Math.cos(a) * r}" y2="${y + Math.sin(a) * r}"/>`; }
+    return line
+      ? `<g stroke="${p.st}" stroke-width="${p.sw}">${s}</g><circle cx="${x}" cy="${y}" r="${r * .28}" fill="none" stroke="${p.st}" stroke-width="${p.sw}"/>`
+      : `<circle cx="${x}" cy="${y}" r="${r}" fill="${p.chr}"/><g stroke="#0000001f" stroke-width="1.2">${s}</g><circle cx="${x}" cy="${y}" r="${r * .3}" fill="${p.chrC}"/>`;
+  };
+  const tulip = (x, y, r, p, line, col) => line
+    ? `<path d="M${x - r} ${y - r * .3} q0 ${r * 1.5} ${r} ${r * 1.5} q${r} 0 ${r} ${-r * 1.5} l${-r * .5} ${r * .45} l${-r * .5} ${-r * .7} l${-r * .5} ${r * .7} z" fill="none" stroke="${p.st}" stroke-width="${p.sw}"/>`
+    : `<path d="M${x - r} ${y - r * .3} q0 ${r * 1.5} ${r} ${r * 1.5} q${r} 0 ${r} ${-r * 1.5} l${-r * .5} ${r * .45} l${-r * .5} ${-r * .7} l${-r * .5} ${r * .7} z" fill="${col}"/>`;
+  const leaf = (x, y, a, l, p, line) => `<ellipse cx="${x}" cy="${y}" rx="${l}" ry="${l * .32}" transform="rotate(${a} ${x} ${y})" fill="${line ? "none" : p.leaf}" ${line ? `stroke="${p.st}" stroke-width="${p.sw}"` : ""}/>`;
+  const gyps = (x, y, p, line) => { let s = ""; for (let i = 0; i < 14; i++) s += `<circle cx="${x + Math.cos(i * 2.4) * (8 + i * 2.2)}" cy="${y + Math.sin(i * 2.4) * (6 + i * 1.6)}" r="2.6" fill="${line ? "none" : "#fff"}" ${line ? `stroke="${p.st}" stroke-width="1"` : 'stroke="#0000001a"'}/>`; return s; };
+
+  function draw(kind) {
+    const [style, comp, hl] = kind.split(" ");
+    const p = P[style], line = style === "line";
+    const W = 300, H = 375, cx = 150;
+    let back = "", heads = "", front = "";
+    // стебли
+    let stems = "";
+    for (let i = -4; i <= 4; i++) stems += `<line x1="${cx + i * 6}" y1="200" x2="${cx + i * 3.2}" y2="350" stroke="${p.st}" stroke-width="${line ? p.sw : 3}"/>`;
+    // обёртка
+    if (style === "flat") back += `<path d="M60 150 L240 150 L190 330 L110 330 Z" fill="${p.wrap}"/>`;
+    if (style === "kraft") back += `<path d="M48 140 L252 140 L196 336 L104 336 Z" fill="${p.wrap}"/><path d="M48 140 L150 232 L252 140" fill="none" stroke="#a88a60" stroke-width="2"/><path d="M104 336 L150 232 L196 336" fill="#b8996e"/>`;
+    if (line) back += `<path d="M64 158 L236 158 L188 320 L112 320 Z" fill="none" stroke="${p.st}" stroke-width="${p.sw}" stroke-dasharray="4 3"/>`;
+    const L = [[78, 150, -35, 34], [222, 150, 35, 34], [96, 118, -60, 28], [204, 118, 60, 28]];
+    for (const [x, y, a, l] of L) back += leaf(x, y, a, l, p, line);
+    if (comp === "roses") {
+      const pos = [[150, 86, 30], [110, 112, 27], [190, 112, 27], [128, 150, 27], [172, 150, 27], [150, 124, 25], [96, 154, 22]];
+      for (const [x, y, r] of pos) heads += rose(x, y, r, p, line);
+      heads += gyps(205, 160, p, line);
+    } else if (comp === "tulips") {
+      const cols = ["#f2c14e", "#e46f6f", "#f6efe1", "#f2c14e", "#e46f6f", "#f6efe1", "#f2c14e"];
+      const pos = [[150, 78], [112, 100], [188, 100], [130, 132], [170, 132], [96, 140], [204, 140]];
+      pos.forEach(([x, y], i) => heads += tulip(x, y, 20, p, line, style === "kraft" ? ["#d9a441", "#c8615f", "#efe7d6"][i % 3] : cols[i]));
+    } else if (comp === "basket") {
+      back = `<ellipse cx="150" cy="250" rx="110" ry="26" fill="#b98b55"/><path d="M40 250 Q150 345 260 250 L248 300 Q150 370 52 300 Z" fill="#a87a45"/><path d="M60 250 Q150 70 240 250" fill="none" stroke="#a87a45" stroke-width="9"/>`;
+      stems = "";
+      heads += chr(100, 228, 30, p, line) + rose(150, 214, 30, p, line, "#e8825a") + chr(200, 228, 30, p, line) + rose(125, 245, 22, p, line, "#f2c14e") + rose(178, 245, 22, p, line, "#e46f6f");
+      heads += leaf(70, 252, -20, 26, p, line) + leaf(232, 252, 20, 26, p, line);
+    } else { // mix: розы + хризантемы + гипсофила (Нежность)
+      heads += chr(108, 104, 30, p, line) + chr(194, 104, 30, p, line) + chr(150, 150, 28, p, line) + chr(100, 160, 24, p, line);
+      heads += rose(150, 84, 28, p, line) + rose(124, 128, 25, p, line) + rose(178, 128, 25, p, line) + rose(204, 160, 23, p, line) + rose(150, 116, 22, p, line);
+      heads += gyps(84, 120, p, line) + gyps(218, 124, p, line);
+    }
+    if (style === "kraft") front += `<path d="M126 262 q24 14 48 0 M150 262 q-26 -22 -30 4 q12 10 30 -4 q26 -22 30 4 q-12 10 -30 -4 M150 264 l-14 34 M150 264 l14 34" fill="none" stroke="#7a2a24" stroke-width="2.4"/>`;
+    if (style === "flat") front += `<path d="M118 268 L182 268" stroke="#2f5d3a" stroke-width="7"/>`;
+    if (hl === "hl") front += `<g fill="none" stroke="#9E2B25" stroke-width="1.6" stroke-dasharray="3 3"><circle cx="150" cy="84" r="36"/><circle cx="124" cy="128" r="31"/><circle cx="178" cy="128" r="31"/><circle cx="204" cy="160" r="29"/><circle cx="150" cy="116" r="28"/></g><g stroke="#9E2B25" stroke-width="1"><line x1="186" y1="84" x2="290" y2="60"/></g><text x="292" y="56" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#9E2B25">роза ×5 · 850 ₽</text>`;
+    if (line && hl !== "hl") front += `<g stroke="#1E2A22" stroke-width=".8"><line x1="178" y1="84" x2="300" y2="50"/><line x1="222" y1="110" x2="300" y2="112"/><line x1="226" y1="160" x2="300" y2="172"/></g>`;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="background:${p.bg};aspect-ratio:4/5;height:100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${back}${stems}${heads}${front}</svg>`;
+  }
+  document.querySelectorAll("[data-b]").forEach((el) => { el.insertAdjacentHTML("afterbegin", draw(el.dataset.b)); });
+}
+</script>
+</body>
+</html>
