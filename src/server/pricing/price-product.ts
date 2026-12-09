@@ -50,7 +50,7 @@ export function priceProduct(
       }
       chosen = variants.get(wanted);
       if (!isVariantSellable(chosen)) {
-        throw new AppError("COLOR_UNAVAILABLE", `${ing.flowerTypeName} (${chosen?.color ?? "цвет"}) сейчас нет в наличии — выберите другой цвет`);
+        throw new AppError("COLOR_UNAVAILABLE", `${ing.flowerTypeName} (${variants.get(wanted)?.color ?? "цвет"}) сейчас нет в наличии — выберите другой цвет`);
       }
     } else {
       const def = variants.get(ing.defaultVariantId);

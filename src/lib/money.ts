@@ -54,3 +54,9 @@ export function allocate(total: Kop, weights: Kop[]): Kop[] {
   }
   return parts;
 }
+
+/** "2650.00" — формат сумм для API провайдеров (без float). */
+export function kopToDecimalString(kop: Kop): string {
+  assertKop(kop);
+  return `${Math.trunc(kop / 100)}.${String(kop % 100).padStart(2, "0")}`;
+}

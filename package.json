@@ -6,7 +6,18 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:test:prepare": "node -e \"require('dotenv').config();process.env.DATABASE_URL=process.env.DATABASE_URL_TEST;require('child_process').execSync('npx prisma migrate deploy',{stdio:'inherit',env:process.env})\"",
+    "db:seed": "tsx prisma/seed.ts",
+    "create-admin": "tsx scripts/create-admin.ts",
+    "cron": "tsx scripts/cron.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1187.0",
