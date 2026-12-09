@@ -5,11 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>«Настенька» — концепт «Аленький цветочек» (прототип)</title>
 <meta name="theme-color" content="#0B0908">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Cormorant, Cormorant SC, Golos Text — SIL Open Font License, кириллица -->
-<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/cormorant-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-cyrillic-500-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-sc-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(d){var h=d.documentElement;h.classList.add("wf");function r(){h.classList.remove("wf")}if(d.fonts&&d.fonts.load){Promise.all([d.fonts.load("500 1em Cormorant","Аа"),d.fonts.load("italic 500 1em Cormorant","Аа"),d.fonts.load("500 1em \"Cormorant SC\"","Аа"),d.fonts.load("400 1em \"Golos Text\"","Аа")]).then(r,r)}else r();setTimeout(r,2500)})(document)</script>
+<noscript><style>.wf body{opacity:1!important}</style></noscript>
 <style>
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-cyrillic-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-cyrillic-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant";src:url(fonts/cormorant-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant SC";src:url(fonts/cormorant-sc-cyrillic-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant SC";src:url(fonts/cormorant-sc-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-cyrillic-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Golos Text";src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+20BD,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+.wf body{opacity:0}
+body{transition:opacity .5s ease}
 :root{
   --lac:#0B0908; --lac2:#14100E; --lac3:#1C1613;
   --red:#B3121F; --red2:#D7263D; --gold:#C9A55A; --gold2:#E8CF8E;
@@ -18,8 +34,8 @@
   --goldgrad:linear-gradient(100deg,#8A6A2B 0%,#E9CF8B 38%,#B48D3E 62%,#F1DDA2 82%,#9C7A35 100%);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--lac);color:var(--cream);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;background:#0B0908;overscroll-behavior-y:none}
+body{margin:0;overscroll-behavior-y:none;background:var(--lac);color:var(--cream);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
@@ -28,8 +44,9 @@ button,input{font:inherit}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(22px,4vw)}
 
 /* шапка */
-.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,backdrop-filter .4s}
-.nav.s{background:rgba(11,9,8,.78);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav{position:fixed;inset:0 0 auto;z-index:40;padding-top:env(safe-area-inset-top);transform:translateZ(0);transition:background-color .35s ease,border-color .35s ease;border-bottom:1px solid transparent}
+.nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:200px;background:inherit}
+.nav.s{background:rgba(11,9,8,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;font-family:var(--sc);font-size:24px;letter-spacing:.08em}
 .brand svg{width:26px;height:30px}
@@ -38,11 +55,11 @@ button,input{font:inherit}
 .bag{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
 
 /* 1. первый экран */
-.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
 .hero .ph{position:absolute;inset:0 0 0 28%;z-index:-2;overflow:hidden}
-.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);animation:breathe 14s ease-in-out infinite alternate}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.04) translateZ(0);will-change:transform;animation:breathe 16s ease-in-out infinite alternate}
 .hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lac) 0%,rgba(11,9,8,.85) 22%,rgba(11,9,8,.2) 60%,rgba(11,9,8,.35) 100%),linear-gradient(0deg,var(--lac) 0%,transparent 30%)}
-@keyframes breathe{to{transform:scale(1.12) translateX(-1.5%)}}
+@keyframes breathe{to{transform:scale(1.1) translateX(-1.5%) translateZ(0)}}
 .orn-hero{position:absolute;z-index:-1;right:4%;bottom:6%;width:min(520px,38vw);opacity:.9;transform:scaleX(-1)}
 .hero .wrap{width:100%;padding-top:90px;padding-bottom:60px}
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px}
@@ -75,8 +92,8 @@ h2 em{font-style:italic}
 /* 2. три дара */
 .gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .gift{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:3/4.3;background:var(--lac2);isolation:isolate;cursor:pointer}
-.gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s;filter:saturate(.92) brightness(.82)}
-.gift:hover img{transform:scale(1.06);filter:saturate(1.05) brightness(.95)}
+.gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);filter:saturate(.92) brightness(.82)}
+@media (hover:hover){.gift:hover img{transform:scale(1.05)}}
 .gift::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,9,8,.15) 30%,rgba(11,9,8,.92) 100%)}
 .gift::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,207,142,.38);pointer-events:none}
 .gift .in{position:absolute;inset:auto 0 0;padding:34px 34px 38px}
@@ -107,11 +124,11 @@ h2 em{font-style:italic}
 .spec b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--cream)}
 
 /* 4. витрина */
-.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,24%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.rail{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,24%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 .card{scroll-snap-align:start}
 .card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--lac2)}
 .card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.card:hover img{transform:scale(1.05)}
+@media (hover:hover){.card:hover img{transform:scale(1.05)}}
 .card .tag{position:absolute;top:14px;left:14px;background:rgba(11,9,8,.7);backdrop-filter:blur(6px);font-size:12px;padding:6px 10px;border-radius:999px;color:var(--gold2)}
 .card .add{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--lac);font-size:22px;cursor:pointer;opacity:0;transform:translateY(8px);transition:.3s}
 .card:hover .add,.card .add:focus{opacity:1;transform:none}
@@ -178,10 +195,19 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
 .proto{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:12px;background:rgba(11,9,8,.88);border:1px solid var(--line);color:var(--cream);font-size:12px;padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
 .proto a{color:var(--gold2)}
 
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translate3d(0,22px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
+  .hero .ph img{animation:none;transform:none;will-change:auto}
+  .nav.s,.ask,.card .tag,.proto{-webkit-backdrop-filter:none;backdrop-filter:none}
+  .nav.s{background:#0B0908}
+  .ask{background:rgba(20,16,14,.94)}
+  .card .tag,.proto{background:rgba(11,9,8,.9)}
+  .ask{box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+  .btn{box-shadow:none}
+  .rv{transform:translate3d(0,14px,0);transition-duration:.7s}
+  .gifts{overscroll-behavior-x:contain}
   .nav nav{display:none}.nav .bag{margin-left:auto}
   .hero{align-items:flex-end}
   .hero .ph{inset:0 0 34% 0}
@@ -269,7 +295,7 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
 </header>
 
 <section class="hero">
-  <div class="ph"><img src="img/rose-red.webp" alt="Алая роза на чёрном фоне (фото-заглушка)" fetchpriority="high"></div>
+  <div class="ph"><img srcset="img/rose-red-s.webp 900w, img/rose-red.webp 1800w" sizes="(max-width:900px) 100vw, 72vw" src="img/rose-red.webp" decoding="async" alt="Алая роза на чёрном фоне (фото-заглушка)" fetchpriority="high"></div>
   <svg class="orn-hero" viewBox="0 0 560 300" aria-hidden="true"><use href="#sprig"/></svg>
   <div class="wrap">
     <div class="kicker rv"><i></i><span class="sc">цветочная лавка · с. александровское</span></div>
@@ -298,11 +324,11 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
       <p class="rv">Купец спросил дочерей, что им привезти из-за моря. Мы разложили витрину так же — три просьбы, три настроения. Выберите своё.</p>
     </div>
     <div class="gifts">
-      <a class="gift rv" href="#shop"><img src="img/ranunculus-s.webp" alt="Пышный разноцветный букет (фото-заглушка)" loading="lazy">
+      <a class="gift rv" href="#shop"><img src="img/ranunculus-s.webp" alt="Пышный разноцветный букет (фото-заглушка)" loading="lazy" decoding="async">
         <div class="in"><div class="num">I</div><h3>Венец</h3><p>Пышные праздничные букеты: юбилей, свадьба, выпускной. Много цвета, много фактуры.</p><div class="who">от 3 500 ₽ · 14 букетов</div></div></a>
-      <a class="gift rv" href="#shop"><img src="img/peony-glow-s.webp" alt="Нежный розовый пион (фото-заглушка)" loading="lazy">
+      <a class="gift rv" href="#shop"><img src="img/peony-glow-s.webp" alt="Нежный розовый пион (фото-заглушка)" loading="lazy" decoding="async">
         <div class="in"><div class="num">II</div><h3>Зеркальце</h3><p>Нежные и светлые: пионы, кустовые розы, эвкалипт. Для мамы, бабушки, учителя.</p><div class="who">от 1 900 ₽ · 11 букетов</div></div></a>
-      <a class="gift hl rv" href="#sig"><img src="img/rose-red-s.webp" alt="Алая роза (фото-заглушка)" loading="lazy">
+      <a class="gift hl rv" href="#sig"><img src="img/rose-red-s.webp" alt="Алая роза (фото-заглушка)" loading="lazy" decoding="async">
         <div class="in"><div class="num">III</div><h3>Аленький цветочек</h3><p>Фирменный букет лавки — только алые розы. Тот самый, «краше которого нет на белом свете».</p><div class="who">от 1 500 ₽ · 5–51 роза</div></div></a>
     </div>
   </div>
@@ -314,7 +340,7 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
     <h2 class="rv">Аленький <em class="gold">цветочек</em></h2>
     <p class="sub rv">Алые розы одного сорта, атласная лента цвета киновари и открытка с вашими словами. Собираем в день доставки.</p>
     <div class="stage rv">
-      <img src="img/rose-red.webp" alt="Алая роза крупным планом (фото-заглушка)" loading="lazy">
+      <img src="img/rose-red.webp" alt="Алая роза крупным планом (фото-заглушка)" loading="lazy" decoding="async">
       <svg class="frame" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
         <use href="#sprig" x="40" y="500" width="300" height="160"/>
         <use href="#sprig" x="-760" y="500" width="300" height="160" transform="scale(-1 1)"/>
@@ -341,7 +367,7 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
 </section>
 
 <section class="tale">
-  <figure class="art" style="margin:0"><img src="img/still-life-s.webp" alt="Ян ван Хулсдонк. Натюрморт с цветами, XVII век" loading="lazy"><figcaption>Я. ван Хулсдонк, натюрморт с цветами, XVII в. · общественное достояние</figcaption></figure>
+  <figure class="art" style="margin:0"><img src="img/still-life-s.webp" alt="Ян ван Хулсдонк. Натюрморт с цветами, XVII век" loading="lazy" decoding="async"><figcaption>Я. ван Хулсдонк, натюрморт с цветами, XVII в. · общественное достояние</figcaption></figure>
   <div class="txt">
     <span class="sc rv">о названии</span>
     <blockquote class="rv"><span class="cap">А</span>привези ты мне аленькой цветочек, которого бы не было краше на белом свете.</blockquote>
@@ -372,7 +398,7 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
 <section class="sec" style="padding-top:0">
   <div class="wrap">
     <div class="bento">
-      <div class="tile t1 rv"><img src="img/peony-dark-s.webp" alt="Пион на деревянном столе (фото-заглушка)" loading="lazy">
+      <div class="tile t1 rv"><img src="img/peony-dark-s.webp" alt="Пион на деревянном столе (фото-заглушка)" loading="lazy" decoding="async">
         <div class="in"><span class="sc">букет недели</span><h3 style="font-size:46px;margin-top:8px">«Купава» — пионы<br>на тёмном дереве</h3><p style="color:rgba(242,232,216,.8)">Сезонный букет: пока пионы есть в поставке. 3&nbsp;900&nbsp;₽ · демо</p></div></div>
       <div class="tile t2 rv"><span class="sc">открытка</span><h3>Ваши слова — от руки</h3><div class="note">Мамочка, с юбилеем! Ты у нас самая красивая. — Аня</div></div>
       <div class="tile t3 rv"><span class="sc">самовывоз</span><div class="big gold">0 ₽</div><h3 style="margin-top:8px">Заберите сами</h3><p>Из лавки в центре села — букет будет ждать готовым.</p></div>
@@ -411,7 +437,7 @@ footer a{text-decoration:underline;text-decoration-color:var(--line)}
 <script>
 const fmt=v=>v.toLocaleString("ru-RU").replace(/ /g," ");
 /* шапка */
-const nav=document.getElementById("nav");addEventListener("scroll",()=>nav.classList.toggle("s",scrollY>40),{passive:true});
+const nav=document.getElementById("nav"),sen=document.createElement("div");sen.style.cssText="position:absolute;top:0;height:40px;width:1px";document.body.prepend(sen);new IntersectionObserver(([e])=>nav.classList.toggle("s",!e.isIntersecting)).observe(sen);
 /* строка подбора: печатающийся пример */
 const ex=["Маме на юбилей, нежное, до 3 000 ₽","Любимой просто так, алые розы","Коллеге на день рождения","Учителю на 1 сентября"];
 const inp=document.getElementById("askI");let ei=0,ci=0,del=false;
@@ -438,7 +464,7 @@ const items=[
   ["Сиреневый сарафан","Тюльпаны, 19 шт., сирень и терракота","tulips-bunch",2200,""],
   ["Солнышко","Жёлто-оранжевые розы","roses-orange",2700,""]
 ];
-document.getElementById("rail").innerHTML=items.map(([n,d,img,p,t])=>`<article class="card"><div class="im"><img src="img/${img}-s.webp" alt="${n} (фото-заглушка)" loading="lazy">${t?`<span class="tag">${t}</span>`:""}<button class="add" aria-label="Добавить ${n}">+</button></div>
+document.getElementById("rail").innerHTML=items.map(([n,d,img,p,t])=>`<article class="card"><div class="im"><img src="img/${img}-s.webp" alt="${n} (фото-заглушка)" loading="lazy" decoding="async">${t?`<span class="tag">${t}</span>`:""}<button class="add" aria-label="Добавить ${n}">+</button></div>
   <div class="row"><h4>${n}</h4><span class="p">${fmt(p)} ₽</span></div><div class="d">${d}</div></article>`).join("");
 document.querySelectorAll(".card .add").forEach(b=>b.onclick=()=>{bagN.textContent=++bag;b.textContent="✓";setTimeout(()=>b.textContent="+",1200)});
 /* слоты доставки */
