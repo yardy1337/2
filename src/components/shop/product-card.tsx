@@ -37,7 +37,7 @@ export function ProductCard({ p }: { p: CatalogCard }) {
 }
 
 export function ProductGrid({ items }: { items: CatalogCard[] }) {
-  return <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+  return <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10">{items.map((p, i) => <div key={p.id} data-rv style={{ "--rv-d": `${(i % 4) * 90}ms` } as React.CSSProperties}><ProductCard p={p} /></div>)}</div>;
 }
 
 /** Горизонтальная лента карточек — для главной. */

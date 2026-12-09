@@ -96,6 +96,8 @@ async function capture(page, key, p, title) {
   const data = await page.evaluate(() => {
     [...document.scripts].filter((x) => x.textContent.includes('classList.add("fl")')).forEach((x) => x.setAttribute("data-keep", ""));
     const d = document.documentElement.cloneNode(true);
+    d.classList.remove("rv-on", "fl");
+    d.querySelectorAll("[data-rv].in").forEach((n) => n.classList.remove("in"));
     d.querySelectorAll("script:not([data-keep]), link[rel=preload], link[rel=modulepreload], link[rel=manifest], next-route-announcer, nextjs-portal").forEach((n) => n.remove());
     return {
       html: d.outerHTML,
@@ -132,6 +134,9 @@ async function capture(page, key, p, title) {
   html = html.replace(/<form([^>]*?)action="[^"]*"/g, "<form$1").replace(/<form/g, '<form data-static=""');
   const banner = `<div style="position:sticky;top:0;z-index:9999;background:#2b2522;color:#faf7f2;font:13px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between"><span>Предпросмотр: «${title}». Кнопки не работают</span><a href="../index.html" style="color:#faf7f2;white-space:nowrap">← все экраны</a></div>`;
   html = html.replace(/<body([^>]*)>/, `<body$1>${banner}`);
+  // Плавное появление блоков (то же, что components/shop/reveal.tsx), чтобы эффекты были видны и в превью
+  const reveal = `<script>(function(){if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var r=document.documentElement,vh=innerHeight,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:0.08});document.querySelectorAll("[data-rv]").forEach(function(el){if(el.getBoundingClientRect().top<vh)el.classList.add("in");else io.observe(el)});r.classList.add("rv-on")})()</script>`;
+  html = html.replace("</body>", reveal + "</body>");
   html = html.replace("</body>", `<script>document.addEventListener("submit",e=>e.preventDefault());document.addEventListener("click",e=>{const b=e.target.closest("button");if(b&&!b.closest("a"))e.preventDefault()},true)</script></body>`);
   fs.writeFileSync(path.join(OUT, "s", key + ".html"), "<!DOCTYPE html>" + html);
 }

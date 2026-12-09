@@ -5,6 +5,8 @@ import { CartButton } from "@/components/shop/header";
 import { getSettings } from "@/server/settings";
 import { SwRegister } from "@/components/shop/sw-register";
 import { Mark, Wordmark } from "@/components/shop/brand";
+import { LiveMark } from "@/components/shop/live-mark";
+import { Reveal } from "@/components/shop/reveal";
 
 export const viewport: Viewport = { themeColor: "#0b0908", viewportFit: "cover" };
 
@@ -16,7 +18,7 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
       <header className="sticky top-0 z-30 bg-lac border-b border-linen pt-[env(safe-area-inset-top)] before:content-[''] before:absolute before:inset-x-0 before:bottom-full before:h-[200px] before:bg-lac">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 h-16 flex items-center gap-3">
           <Link href="/" className="flex items-center gap-3 min-w-0" aria-label="Настенька — на главную">
-            <Mark size={26} />
+            <LiveMark id="hm" size={26} />
             <span className="min-w-0">
               <Wordmark className="block text-[18px] sm:text-[20px] leading-none" />
               <span className="block text-[11px] text-ink-soft truncate mt-1 tracking-wide">{s.city}</span>
@@ -29,8 +31,9 @@ export default async function ShopLayout({ children }: { children: React.ReactNo
           </nav>
         </div>
       </header>
+      <Reveal />
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 py-6 sm:py-10">{children}</main>
-      <div className="orn-band mt-16" aria-hidden />
+      <div className="mt-16" data-rv="band" aria-hidden><div className="orn-band" /></div>
       <footer>
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 text-sm text-ink-soft grid gap-8 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-2">

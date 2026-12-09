@@ -5,6 +5,7 @@ import { getSettings } from "@/server/settings";
 import { ProductRail } from "@/components/shop/product-card";
 import { HeroAsk } from "@/components/shop/hero-ask";
 import { Sprig } from "@/components/shop/ornament";
+import { LiveMark } from "@/components/shop/live-mark";
 
 type Cards = Awaited<ReturnType<typeof listCatalog>>;
 
@@ -47,7 +48,7 @@ export default async function Home() {
         <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 pb-12 pt-24 lg:py-24">
           <p className="reveal flex items-center gap-3 mb-5"><i className="w-10 h-px bg-gold" /><span className="caps text-[14px]">цветочная лавка · {city}</span></p>
           <h1 className="reveal font-display font-medium text-[clamp(2.9rem,7vw,6.8rem)] leading-[0.92] tracking-[-0.015em] max-w-[12ch] [animation-delay:80ms]">
-            Что тебе привезти, <em className="block gold-text">дочь моя милая?</em>
+            Что тебе привезти, <em className="block gold-text gold-glint glint-once">дочь моя милая?</em>
           </h1>
           <p className="reveal mt-5 text-[16px] sm:text-[18px] leading-relaxed text-ink/75 max-w-[470px] [animation-delay:160ms]">
             Как в сказке: кому венец, кому зеркальце хрустальное, а кому — аленький цветочек. Напишите, кому и по какому поводу, — подберём букет из того, что есть в лавке.
@@ -56,14 +57,14 @@ export default async function Home() {
         </div>
       </section>
 
-      <div className="bleed orn-band" aria-hidden />
+      <div className="bleed" data-rv="band" aria-hidden><div className="orn-band" /></div>
 
       {/* ───── Три дара ───── */}
       <section className="pt-20 sm:pt-28">
-        <Head kicker="три дара" title={<>Старшей — венец,<br />средней — зеркальце,<br /><em className="gold-text">младшей — цветочек</em></>}>
+        <Head kicker="три дара" title={<>Старшей — венец,<br />средней — зеркальце,<br /><em className="gold-text gold-glint">младшей — цветочек</em></>}>
           Купец спросил дочерей, что им привезти из-за моря. Мы разложили лавку так же — три просьбы, три настроения.
         </Head>
-        <div className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto overscroll-x-contain snap-x snap-mandatory sm:overflow-visible">
+        <div data-rv className="-mx-4 sm:mx-0 px-4 sm:px-0 overflow-x-auto overscroll-x-contain snap-x snap-mandatory sm:overflow-visible">
           <div className="grid grid-flow-col auto-cols-[82%] sm:grid-flow-row sm:grid-cols-3 gap-4 sm:gap-5">
             {dary.map((d) => (
               <Link key={d.n} href={d.href} className="snap-start group relative isolate overflow-hidden aspect-[3/4.2] bg-lac-2">
@@ -89,7 +90,7 @@ export default async function Home() {
       {promos.length > 0 && (
         <section className="pt-16 grid gap-4 sm:grid-cols-2">
           {promos.map((p) => (
-            <div key={p.id} className="relative border border-linen bg-[radial-gradient(120%_140%_at_100%_0%,#2a0b0e,transparent)] px-6 py-5">
+            <div key={p.id} data-rv className="relative border border-linen bg-[radial-gradient(120%_140%_at_100%_0%,#2a0b0e,transparent)] px-6 py-5">
               <p className="caps text-[14px]">акция{p.isDemo ? " · тест" : ""}</p>
               <p className="font-display text-2xl mt-1">{p.name}</p>
               {p.description && <p className="text-sm text-ink-soft mt-1">{p.description}</p>}
@@ -107,10 +108,10 @@ export default async function Home() {
       <section className="bleed mt-24 sm:mt-32 grid lg:grid-cols-[0.9fr_1.1fr] bg-lac-2">
         <figure className="relative m-0 aspect-[4/3] lg:aspect-auto lg:min-h-[640px] overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand/still-life-s.webp" alt="Я. ван Хулсдонк. Натюрморт с цветами, XVII век" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
+          <img src="/brand/still-life-s.webp" alt="Я. ван Хулсдонк. Натюрморт с цветами, XVII век" loading="lazy" decoding="async" data-rv="img" className="absolute inset-0 w-full h-full object-cover" />
           <figcaption className="absolute left-4 bottom-3 text-[11px] text-ink/55">Я. ван Хулсдонк, натюрморт с цветами, XVII в. · общественное достояние</figcaption>
         </figure>
-        <div className="px-5 sm:px-12 lg:px-16 py-16 lg:py-24 flex flex-col justify-center max-w-[720px]">
+        <div data-rv style={{ "--rv-d": "150ms" } as React.CSSProperties} className="px-5 sm:px-12 lg:px-16 py-16 lg:py-24 flex flex-col justify-center max-w-[720px]">
           <p className="caps text-[14px]">о названии</p>
           <blockquote className="mt-6 font-display italic text-[clamp(1.75rem,3vw,2.8rem)] leading-[1.15]">
             <span className="float-left not-italic font-[family-name:var(--font-caps)] text-[3.2em] leading-[0.8] mr-3 mt-1.5 text-accent-dark [text-shadow:0_0_30px_rgb(215_38_61/0.4)]">А</span>
@@ -126,7 +127,7 @@ export default async function Home() {
 
       {/* ───── Путь гонца ───── */}
       <section className="pt-24 sm:pt-32">
-        <Head kicker="путь гонца" title={<>От заказа<br /><em className="gold-text">до вашей двери</em></>}>
+        <Head kicker="путь гонца" title={<>От заказа<br /><em className="gold-text gold-glint">до вашей двери</em></>}>
           Статус заказа видно на сайте в разделе «Мои заказы». Ночью лавка закрыта, но заказ можно оставить на утро.
         </Head>
         <ol className="grid grid-cols-2 lg:grid-cols-4 border-t border-linen gap-y-6">
@@ -136,7 +137,7 @@ export default async function Home() {
             ["Гонец в пути", "Доставка по селу в выбранный интервал."],
             ["У двери", "Или самовывоз из лавки — бесплатно."],
           ].map(([t, s], i) => (
-            <li key={t} className="relative pt-8 pr-6">
+            <li key={t} data-rv style={{ "--rv-d": `${i * 130}ms` } as React.CSSProperties} className="relative pt-8 pr-6">
               <span className={`absolute -top-[6px] left-0 size-[11px] rounded-full border ${i < 2 ? "bg-accent-dark border-accent-dark shadow-[0_0_0_6px_rgb(215_38_61/0.18)]" : "bg-lac border-gold"}`} />
               <p className="text-[12px] tracking-[0.1em] uppercase text-gold mb-2.5">шаг {i + 1}</p>
               <p className="font-display text-[26px] sm:text-[30px] leading-none">{t}</p>
@@ -151,11 +152,11 @@ export default async function Home() {
       </section>
 
       {/* ───── Финал ───── */}
-      <section className="pt-28 pb-6 text-center">
-        <Sprig className="w-[min(460px,78vw)] mx-auto" />
-        <p className="caps text-[14px] mt-2">{city}</p>
-        <h2 className="font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.98] mt-4 mb-8 max-w-[16ch] mx-auto">Найдём ваш <em className="gold-text">аленький цветочек</em></h2>
-        <Link href="/catalog" className="btn-primary !px-8">Выбрать букет</Link>
+      <section data-rv className="pt-28 pb-6 text-center">
+        <LiveMark id="fm" mode="live" size={92} className="mx-auto drop-shadow-[0_10px_40px_rgb(215_38_61/0.35)]" />
+        <p className="caps text-[14px] mt-6">{city}</p>
+        <h2 className="font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.98] mt-4 mb-8 max-w-[16ch] mx-auto">Найдём ваш <em className="gold-text gold-glint">аленький цветочек</em></h2>
+        <Link href="/catalog" className="btn-primary shine !px-8">Выбрать букет</Link>
       </section>
     </div>
   );
@@ -164,7 +165,7 @@ export default async function Home() {
 
 function Head({ kicker, title, children }: { kicker: string; title: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="grid lg:grid-cols-2 gap-5 lg:gap-10 items-end mb-10 sm:mb-14">
+    <div data-rv className="grid lg:grid-cols-2 gap-5 lg:gap-10 items-end mb-10 sm:mb-14">
       <div>
         <p className="caps text-[14px]">{kicker}</p>
         <h2 className="font-display font-medium text-[clamp(2.3rem,5vw,4.6rem)] leading-[0.98] tracking-[-0.01em] mt-3">{title}</h2>
@@ -178,14 +179,14 @@ function Rail({ kicker, title, href, items, empty }: { kicker: string; title: st
   if (items.length === 0 && !empty) return null;
   return (
     <section className="pt-20 sm:pt-28">
-      <div className="flex items-end justify-between gap-4 mb-7 sm:mb-9">
+      <div data-rv className="flex items-end justify-between gap-4 mb-7 sm:mb-9">
         <div>
           <p className="caps text-[14px]">{kicker}</p>
           <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] leading-none mt-2">{title}</h2>
         </div>
         <Link href={href} className="shrink-0 text-sm text-gold-2 hover:text-ink pb-1">Все →</Link>
       </div>
-      {items.length ? <ProductRail items={items} /> : <p className="text-ink-soft">{empty}</p>}
+      <div data-rv style={{ "--rv-d": "120ms" } as React.CSSProperties}>{items.length ? <ProductRail items={items} /> : <p className="text-ink-soft">{empty}</p>}</div>
     </section>
   );
 }

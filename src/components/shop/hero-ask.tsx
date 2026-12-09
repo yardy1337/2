@@ -52,7 +52,7 @@ export function HeroAsk() {
           enterKeyHint="search"
           className="flex-1 min-w-0 bg-transparent outline-none text-[16px] text-ink placeholder:text-ink/40"
         />
-        <button className="shrink-0 rounded-full bg-ink text-lac font-semibold px-5 h-11 text-[15px]">Подобрать</button>
+        <button className="shine [--shine:rgb(201_165_90/0.55)] shrink-0 rounded-full bg-ink text-lac font-semibold px-5 h-11 text-[15px]">Подобрать</button>
       </form>
       <div className="flex flex-wrap gap-2 mt-3.5">
         {CHIPS.map(([t, h]) => (
