@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Настенька» — концепт «Аленький цветочек» (прототип)</title>
+<meta name="theme-color" content="#0B0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Cormorant, Cormorant SC, Golos Text — SIL Open Font License, кириллица -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+SC:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lac:#0B0908; --lac2:#14100E; --lac3:#1C1613;
+  --red:#B3121F; --red2:#D7263D; --gold:#C9A55A; --gold2:#E8CF8E;
+  --cream:#F2E8D8; --muted:#A39684; --line:rgba(201,165,90,.28);
+  --serif:"Cormorant",Georgia,serif; --sc:"Cormorant SC","Cormorant",serif; --ui:"Golos Text",system-ui,sans-serif;
+  --goldgrad:linear-gradient(100deg,#8A6A2B 0%,#E9CF8B 38%,#B48D3E 62%,#F1DDA2 82%,#9C7A35 100%);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--lac);color:var(--cream);font-family:var(--ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.gold{background:var(--goldgrad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc{font-family:var(--sc);letter-spacing:.14em;text-transform:lowercase;font-size:15px;color:var(--gold)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(22px,4vw)}
+
+/* шапка */
+.nav{position:fixed;inset:0 0 auto;z-index:40;transition:background .4s,backdrop-filter .4s}
+.nav.s{background:rgba(11,9,8,.78);backdrop-filter:blur(18px) saturate(1.4);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--sc);font-size:24px;letter-spacing:.08em}
+.brand svg{width:26px;height:30px}
+.nav nav{display:flex;gap:26px;margin-left:auto;font-size:14px;color:rgba(242,232,216,.78)}
+.nav nav a:hover{color:var(--gold2)}
+.bag{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px}
+
+/* 1. первый экран */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.hero .ph{position:absolute;inset:0 0 0 28%;z-index:-2;overflow:hidden}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:scale(1.06);animation:breathe 14s ease-in-out infinite alternate}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--lac) 0%,rgba(11,9,8,.85) 22%,rgba(11,9,8,.2) 60%,rgba(11,9,8,.35) 100%),linear-gradient(0deg,var(--lac) 0%,transparent 30%)}
+@keyframes breathe{to{transform:scale(1.12) translateX(-1.5%)}}
+.orn-hero{position:absolute;z-index:-1;right:4%;bottom:6%;width:min(520px,38vw);opacity:.9;transform:scaleX(-1)}
+.hero .wrap{width:100%;padding-top:90px;padding-bottom:60px}
+.kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.kicker i{width:46px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(54px,6.8vw,108px);line-height:.92;letter-spacing:-.015em;margin:0 0 26px;max-width:12ch}
+h1 em{font-style:italic;font-weight:500;display:block}
+.lede{font-size:18px;line-height:1.55;color:rgba(242,232,216,.74);max-width:470px;margin:0 0 34px}
+.ask{display:flex;align-items:center;gap:10px;max-width:560px;padding:8px 8px 8px 22px;border-radius:999px;background:rgba(20,16,14,.72);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 20px 60px -20px rgba(179,18,31,.45)}
+.ask input{flex:1;min-width:0;background:none;border:0;color:var(--cream);font-size:17px;outline:none}
+.ask input::placeholder{color:rgba(242,232,216,.45)}
+.ask button{border:0;border-radius:999px;padding:13px 22px;background:var(--cream);color:var(--lac);font-weight:600;cursor:pointer;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;max-width:560px}
+.chips button{background:none;border:1px solid rgba(242,232,216,.16);color:rgba(242,232,216,.8);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:border-color .2s,color .2s}
+.chips button:hover{border-color:var(--gold);color:var(--gold2)}
+.scroll{position:absolute;bottom:26px;right:max(22px,4vw);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:rgba(242,232,216,.5);display:flex;align-items:center;gap:12px}
+.scroll i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* орнаментальная лента */
+.band{height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cpath d='M0 22 C20 6 40 6 60 22 S100 38 120 22' fill='none' stroke='%23C9A55A' stroke-width='1.2'/%3E%3Cpath d='M30 13 c-6 -8 4 -14 8 -7 c2 4 -3 7 -5 4' fill='none' stroke='%23C9A55A' stroke-width='1.2'/%3E%3Cpath d='M90 31 c6 8 -4 14 -8 7 c-2 -4 3 -7 5 -4' fill='none' stroke='%23C9A55A' stroke-width='1.2'/%3E%3Ccircle cx='60' cy='22' r='3.2' fill='%23B3121F'/%3E%3Ccircle cx='0' cy='22' r='3.2' fill='%23B3121F'/%3E%3Ccircle cx='120' cy='22' r='3.2' fill='%23B3121F'/%3E%3C/svg%3E") repeat-x center;opacity:.8;border-block:1px solid var(--line)}
+
+/* секции */
+section{position:relative}
+.sec{padding:130px 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:56px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,76px);line-height:.98;letter-spacing:-.01em;margin:14px 0 0}
+h2 em{font-style:italic}
+.head p{color:var(--muted);font-size:17px;line-height:1.6;margin:0;max-width:460px;justify-self:end}
+
+/* 2. три дара */
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gift{position:relative;border-radius:2px;overflow:hidden;aspect-ratio:3/4.3;background:var(--lac2);isolation:isolate;cursor:pointer}
+.gift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s;filter:saturate(.92) brightness(.82)}
+.gift:hover img{transform:scale(1.06);filter:saturate(1.05) brightness(.95)}
+.gift::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,9,8,.15) 30%,rgba(11,9,8,.92) 100%)}
+.gift::after{content:"";position:absolute;inset:12px;border:1px solid rgba(232,207,142,.38);pointer-events:none}
+.gift .in{position:absolute;inset:auto 0 0;padding:34px 34px 38px}
+.num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--gold2)}
+.gift h3{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;margin:8px 0 10px}
+.gift p{margin:0 0 18px;color:rgba(242,232,216,.75);line-height:1.5;font-size:15px}
+.gift .who{font-size:13px;color:var(--gold);letter-spacing:.04em}
+.gift.hl::after{border-color:var(--red2);box-shadow:inset 0 0 0 1px rgba(215,38,61,.35)}
+
+/* 3. фирменный букет — как продуктовая страница */
+.sig{background:radial-gradient(70% 60% at 50% 40%,#2A0B0E 0%,var(--lac) 70%);text-align:center;padding:140px 0 120px;overflow:hidden}
+.sig h2{margin:12px auto 0;max-width:14ch}
+.sig .sub{color:var(--muted);font-size:18px;margin:18px auto 0;max-width:520px;line-height:1.55}
+.sig .stage{position:relative;width:min(760px,92vw);margin:50px auto 0;aspect-ratio:4/3}
+.sig .stage img{width:100%;height:100%;object-fit:cover;border-radius:50% 50% 2px 2px/38% 38% 2px 2px;-webkit-mask:radial-gradient(75% 75% at 50% 45%,#000 55%,transparent 100%);mask:radial-gradient(75% 75% at 50% 45%,#000 55%,transparent 100%)}
+.sig .frame{position:absolute;inset:-26px;pointer-events:none;overflow:visible}
+.opts{display:inline-flex;gap:6px;padding:6px;border:1px solid var(--line);border-radius:999px;margin-top:26px}
+.opts button{border:0;background:none;color:rgba(242,232,216,.75);padding:10px 18px;border-radius:999px;cursor:pointer;font-size:15px}
+.opts button[aria-pressed=true]{background:var(--cream);color:var(--lac)}
+.buy{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.price{font-family:var(--serif);font-size:44px}
+.price small{font-family:var(--ui);font-size:13px;color:var(--muted);margin-left:8px;vertical-align:middle}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:16px 30px;background:var(--red);color:#fff;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 14px 40px -14px rgba(215,38,61,.8);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--red2)}
+.spec{display:flex;justify-content:center;gap:0;margin-top:46px;flex-wrap:wrap}
+.spec div{padding:6px 28px;border-left:1px solid var(--line);font-size:14px;color:var(--muted);text-align:center}
+.spec div:first-child{border-left:0}
+.spec b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--cream)}
+
+/* 4. витрина */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,24%);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.card{scroll-snap-align:start}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--lac2)}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.05)}
+.card .tag{position:absolute;top:14px;left:14px;background:rgba(11,9,8,.7);backdrop-filter:blur(6px);font-size:12px;padding:6px 10px;border-radius:999px;color:var(--gold2)}
+.card .add{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--cream);color:var(--lac);font-size:22px;cursor:pointer;opacity:0;transform:translateY(8px);transition:.3s}
+.card:hover .add,.card .add:focus{opacity:1;transform:none}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.card h4{font-family:var(--serif);font-weight:500;font-size:26px;margin:0}
+.card .p{font-size:15px;white-space:nowrap}
+.card .d{color:var(--muted);font-size:14px;margin-top:4px}
+
+/* 5. сказка */
+.tale{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:92vh;background:var(--lac2)}
+.tale .art{position:relative;overflow:hidden}
+.tale .art img{width:100%;height:100%;object-fit:cover}
+.tale .art figcaption{position:absolute;left:20px;bottom:18px;font-size:12px;color:rgba(242,232,216,.55)}
+.tale .txt{padding:120px max(30px,6vw);display:flex;flex-direction:column;justify-content:center}
+blockquote{margin:28px 0 0;font-family:var(--serif);font-size:clamp(30px,3vw,46px);line-height:1.15;font-style:italic}
+blockquote .cap{float:left;font-family:var(--sc);font-style:normal;font-size:3.2em;line-height:.8;margin:6px 14px 0 0;color:var(--red2);text-shadow:0 0 30px rgba(215,38,61,.4)}
+cite{display:block;margin-top:22px;font-style:normal;font-size:14px;color:var(--muted)}
+.tale .body{margin-top:40px;color:rgba(242,232,216,.78);font-size:17px;line-height:1.7;max-width:560px;columns:1}
+.tale .body p{margin:0 0 14px}
+
+/* 6. путь гонца */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.step{padding:34px 26px 10px 0;position:relative}
+.step::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--lac);border:1px solid var(--gold)}
+.step.on::before{background:var(--red2);border-color:var(--red2);box-shadow:0 0 0 6px rgba(215,38,61,.18)}
+.step .t{font-family:var(--serif);font-size:30px;line-height:1}
+.step .s{color:var(--muted);font-size:15px;line-height:1.55;margin-top:10px}
+.step .k{font-size:12px;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin-top:44px}
+.slot{border:1px solid var(--line);border-radius:2px;padding:14px 18px;min-width:150px;cursor:pointer;background:none;color:var(--cream);text-align:left}
+.slot b{display:block;font-weight:500}
+.slot span{font-size:13px;color:var(--muted)}
+.slot[aria-pressed=true]{border-color:var(--gold2);background:rgba(201,165,90,.08)}
+.slot:disabled{opacity:.35;cursor:not-allowed}
+
+/* 7. плитки */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(220px,auto);gap:16px}
+.tile{position:relative;background:var(--lac2);border:1px solid rgba(201,165,90,.14);padding:30px;overflow:hidden;isolation:isolate}
+.tile h3{font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.02;margin:0 0 10px}
+.tile p{color:var(--muted);margin:0;line-height:1.55;font-size:15px;max-width:360px}
+.t1{grid-column:span 4;grid-row:span 2;padding:0}
+.t1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(.7)}
+.t1 .in{position:absolute;left:34px;bottom:34px;right:34px}
+.t2{grid-column:span 2}
+.t3{grid-column:span 2;background:linear-gradient(160deg,#3A0A10,#160B0B)}
+.t4{grid-column:span 3}
+.t5{grid-column:span 3}
+.note{margin-top:20px;background:var(--cream);color:#2A1F1A;padding:22px 24px;font-family:var(--serif);font-size:22px;font-style:italic;line-height:1.3;transform:rotate(-1.2deg);box-shadow:0 20px 40px -20px #000;position:relative}
+.note::after{content:"";position:absolute;right:16px;top:-10px;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#D7263D,#7E0C16);box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.big{font-family:var(--serif);font-size:64px;line-height:1}
+.phone{position:absolute;right:26px;bottom:-40px;width:150px;height:240px;border-radius:26px;border:1px solid var(--line);background:var(--lac);padding:16px 12px;display:grid;place-items:start center}
+.phone .ic{width:56px;height:56px;border-radius:14px;background:var(--lac3);border:1px solid var(--gold);display:grid;place-items:center;margin-top:30px}
+.phone small{font-size:11px;color:var(--muted);margin-top:6px}
+
+/* финал */
+.final{text-align:center;padding:150px 0 140px;overflow:hidden}
+.final h2{max-width:16ch;margin:16px auto 34px}
+.final .orn{width:min(520px,80vw);margin:0 auto 10px;display:block}
+footer{border-top:1px solid var(--line);padding:50px 0 90px;color:var(--muted);font-size:13px;line-height:1.7}
+footer .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:40px}
+footer b{color:var(--cream);font-weight:500}
+footer a{text-decoration:underline;text-decoration-color:var(--line)}
+.credits{columns:2;column-gap:28px;font-size:12px}
+.proto{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:12px;background:rgba(11,9,8,.88);border:1px solid var(--line);color:var(--cream);font-size:12px;padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.proto a{color:var(--gold2)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .nav nav{display:none}.nav .bag{margin-left:auto}
+  .hero{align-items:flex-end}
+  .hero .ph{inset:0 0 34% 0}
+  .hero .ph::after{background:linear-gradient(0deg,var(--lac) 0%,rgba(11,9,8,.6) 35%,transparent 70%)}
+  .hero .wrap{padding-top:0;padding-bottom:70px}
+  h1{font-size:clamp(46px,13vw,64px);margin-bottom:18px}
+  .lede{font-size:16px;margin-bottom:22px}
+  .ask{padding-left:16px}.ask input{font-size:15px}.ask button{padding:12px 16px}
+  .scroll{display:none}
+  .orn-hero{display:none}
+  .sec{padding:84px 0}
+  .head{grid-template-columns:1fr;gap:16px;margin-bottom:34px}.head p{justify-self:start}
+  .gifts{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory}
+  .gift{scroll-snap-align:start}
+  .gift .in{padding:24px}
+  .gift h3{font-size:34px}
+  .sig{padding:90px 0}
+  .spec div{padding:10px 16px;flex:1 1 40%;border:0}
+  .rail{grid-auto-columns:72%}
+  .card .add{opacity:1;transform:none}
+  .tale{grid-template-columns:1fr}
+  .tale .art{aspect-ratio:4/3}
+  .tale .txt{padding:64px 22px}
+  .road{grid-template-columns:1fr 1fr;row-gap:20px}
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .t1,.t2,.t3,.t4,.t5{grid-column:auto}
+  .t1{min-height:420px}
+  .t4{min-height:300px}
+  footer .cols{grid-template-columns:1fr}.credits{columns:1}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A6A2B"/><stop offset=".4" stop-color="#E9CF8B"/><stop offset=".65" stop-color="#B48D3E"/><stop offset="1" stop-color="#F1DDA2"/>
+    </linearGradient>
+    <radialGradient id="berry" cx=".35" cy=".3"><stop offset="0" stop-color="#F0475C"/><stop offset=".6" stop-color="#B3121F"/><stop offset="1" stop-color="#5E0710"/></radialGradient>
+    <!-- «осочка» — завиток хохломской травки -->
+    <symbol id="curl" viewBox="-30 -30 60 60" overflow="visible">
+      <path d="M0 0 C -4 -16 12 -26 22 -16 C 30 -8 22 4 12 0 C 18 -4 16 -12 9 -12 C 2 -12 0 -6 0 0Z" fill="url(#g)"/>
+    </symbol>
+    <symbol id="leaf" viewBox="0 -15 40 30" overflow="visible">
+      <path d="M0 0 C 8 -12 26 -14 40 -10 C 28 -2 14 6 0 0Z" fill="url(#g)"/>
+    </symbol>
+    <symbol id="ber" viewBox="-12 -12 24 24" overflow="visible">
+      <circle cx="-5" cy="2" r="5" fill="url(#berry)"/><circle cx="5" cy="2" r="5" fill="url(#berry)"/><circle cx="0" cy="-6" r="5" fill="url(#berry)"/>
+    </symbol>
+    <!-- веточка травки -->
+    <symbol id="sprig" viewBox="0 0 560 300" overflow="visible">
+      <path d="M10 290 C 90 250 120 170 200 150 C 280 130 300 70 380 60 C 450 52 500 80 540 40" fill="none" stroke="url(#g)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M200 150 C 230 190 280 200 320 190" fill="none" stroke="url(#g)" stroke-width="1.6"/>
+      <path d="M380 60 C 390 100 430 120 470 112" fill="none" stroke="url(#g)" stroke-width="1.4"/>
+      <use href="#curl" x="60" y="225" width="60" height="60" transform="rotate(-30 90 255)"/>
+      <use href="#curl" x="120" y="150" width="70" height="70" transform="rotate(-70 155 185) scale(1)"/>
+      <use href="#curl" x="250" y="95" width="56" height="56" transform="rotate(-40 278 123)"/>
+      <use href="#curl" x="300" y="160" width="48" height="48" transform="rotate(60 324 184)"/>
+      <use href="#curl" x="430" y="20" width="50" height="50" transform="rotate(-20 455 45)"/>
+      <use href="#leaf" x="140" y="200" width="40" height="30" transform="rotate(30 140 215)"/>
+      <use href="#leaf" x="330" y="70" width="40" height="30" transform="rotate(-150 330 85)"/>
+      <use href="#leaf" x="460" y="100" width="34" height="26" transform="rotate(10 460 113)"/>
+      <use href="#ber" x="306" y="178" width="24" height="24"/>
+      <use href="#ber" x="456" y="96" width="24" height="24"/>
+      <use href="#ber" x="528" y="28" width="24" height="24"/>
+      <use href="#ber" x="188" y="138" width="24" height="24"/>
+    </symbol>
+    <!-- знак: аленький цветочек гравюрной линией -->
+    <symbol id="mark" viewBox="0 0 26 30">
+      <path d="M13 28 V15" stroke="url(#g)" stroke-width="1.3" fill="none"/>
+      <path d="M13 21 C 9 19 6 20 5 22 C 8 23 11 23 13 21Z M13 19 C 17 17 20 18 21 20 C 18 21 15 21 13 19Z" fill="url(#g)"/>
+      <path d="M13 15 C 7 15 4 10 5 4 C 8 6 10 7 11 9 C 11 5 12 3 13 1 C 14 3 15 5 15 9 C 16 7 18 6 21 4 C 22 10 19 15 13 15Z" fill="#C8172A" stroke="url(#g)" stroke-width=".8"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><svg><use href="#mark"/></svg><span class="gold">настенька</span></a>
+    <nav><a href="#gifts">Три дара</a><a href="#sig">Аленький цветочек</a><a href="#shop">Витрина</a><a href="#road">Доставка</a><a href="research.html">Сводка</a></nav>
+    <a class="bag" href="#">Корзина · <span id="bagN">0</span></a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="ph"><img src="img/rose-red.webp" alt="Алая роза на чёрном фоне (фото-заглушка)" fetchpriority="high"></div>
+  <svg class="orn-hero" viewBox="0 0 560 300" aria-hidden="true"><use href="#sprig"/></svg>
+  <div class="wrap">
+    <div class="kicker rv"><i></i><span class="sc">цветочная лавка · с. александровское</span></div>
+    <h1 class="rv">Что тебе привезти, <em class="gold">дочь моя милая?</em></h1>
+    <p class="lede rv">Как в сказке: кому венец, кому зеркальце хрустальное, а кому — аленький цветочек. Напишите, кому и по какому поводу — флорист подберёт и привезёт по селу.</p>
+    <form class="ask rv" onsubmit="event.preventDefault();document.getElementById('shop').scrollIntoView()">
+      <input id="askI" aria-label="Кому и по какому поводу" placeholder="">
+      <button>Подобрать</button>
+    </form>
+    <div class="chips rv">
+      <button data-q="Маме на юбилей, нежное, до 3 000 ₽">Маме на юбилей</button>
+      <button data-q="Любимой просто так, алые розы">Любимой</button>
+      <button data-q="Учителю на 1 сентября">Учителю</button>
+      <button data-q="На свадьбу, пышный и белый">На свадьбу</button>
+    </div>
+  </div>
+  <div class="scroll">листайте<i></i></div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="sec" id="gifts">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="sc rv">три дара</span><h2 class="rv">Старшей — венец,<br>средней — зеркальце,<br><em class="gold">младшей — цветочек</em></h2></div>
+      <p class="rv">Купец спросил дочерей, что им привезти из-за моря. Мы разложили витрину так же — три просьбы, три настроения. Выберите своё.</p>
+    </div>
+    <div class="gifts">
+      <a class="gift rv" href="#shop"><img src="img/ranunculus-s.webp" alt="Пышный разноцветный букет (фото-заглушка)" loading="lazy">
+        <div class="in"><div class="num">I</div><h3>Венец</h3><p>Пышные праздничные букеты: юбилей, свадьба, выпускной. Много цвета, много фактуры.</p><div class="who">от 3 500 ₽ · 14 букетов</div></div></a>
+      <a class="gift rv" href="#shop"><img src="img/peony-glow-s.webp" alt="Нежный розовый пион (фото-заглушка)" loading="lazy">
+        <div class="in"><div class="num">II</div><h3>Зеркальце</h3><p>Нежные и светлые: пионы, кустовые розы, эвкалипт. Для мамы, бабушки, учителя.</p><div class="who">от 1 900 ₽ · 11 букетов</div></div></a>
+      <a class="gift hl rv" href="#sig"><img src="img/rose-red-s.webp" alt="Алая роза (фото-заглушка)" loading="lazy">
+        <div class="in"><div class="num">III</div><h3>Аленький цветочек</h3><p>Фирменный букет лавки — только алые розы. Тот самый, «краше которого нет на белом свете».</p><div class="who">от 1 500 ₽ · 5–51 роза</div></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="sig" id="sig">
+  <div class="wrap">
+    <span class="sc rv">фирменный букет</span>
+    <h2 class="rv">Аленький <em class="gold">цветочек</em></h2>
+    <p class="sub rv">Алые розы одного сорта, атласная лента цвета киновари и открытка с вашими словами. Собираем в день доставки.</p>
+    <div class="stage rv">
+      <img src="img/rose-red.webp" alt="Алая роза крупным планом (фото-заглушка)" loading="lazy">
+      <svg class="frame" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#sprig" x="40" y="500" width="300" height="160"/>
+        <use href="#sprig" x="-760" y="500" width="300" height="160" transform="scale(-1 1)"/>
+      </svg>
+    </div>
+    <div class="opts rv" role="group" aria-label="Количество роз">
+      <button data-n="5" data-p="1 500">5 роз</button><button data-n="9" data-p="2 700">9</button><button data-n="15" data-p="4 500" aria-pressed="true">15</button><button data-n="25" data-p="7 500">25</button><button data-n="51" data-p="15 300">51</button>
+    </div>
+    <div class="buy rv"><div class="price"><span id="sigP">4 500</span> ₽<small>демо-цена</small></div><button class="btn" id="sigBuy">В корзину</button></div>
+    <div class="spec rv">
+      <div><b id="sigN">15</b>алых роз</div><div><b>60 см</b>длина стебля</div><div><b>1</b>открытка от руки</div><div><b>в день</b>заказа — доставка</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="shop">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="sc rv">витрина сегодня</span><h2 class="rv">Что сейчас<br><em class="gold">на столе у флориста</em></h2></div>
+      <p class="rv">Состав меняется с каждой поставкой. Названия — из сказок и старых русских имён, цены — за готовый букет с упаковкой.</p>
+    </div>
+    <div class="rail" id="rail"></div>
+  </div>
+</section>
+
+<section class="tale">
+  <figure class="art" style="margin:0"><img src="img/still-life-s.webp" alt="Ян ван Хулсдонк. Натюрморт с цветами, XVII век" loading="lazy"><figcaption>Я. ван Хулсдонк, натюрморт с цветами, XVII в. · общественное достояние</figcaption></figure>
+  <div class="txt">
+    <span class="sc rv">о названии</span>
+    <blockquote class="rv"><span class="cap">А</span>привези ты мне аленькой цветочек, которого бы не было краше на белом свете.</blockquote>
+    <cite class="rv">С. Т. Аксаков, «Аленький цветочек», 1858</cite>
+    <div class="body rv">
+      <p>Лавка названа в честь младшей купеческой дочери. Сёстры просили золото и самоцветы, а Настенька — один цветок. Ради него отец прошёл полсвета.</p>
+      <p>Нам эта история про то же, что и наша работа: подарок ценен не ценой, а тем, что его нашли и привезли именно вам. Поэтому каждый букет собираем руками в день доставки — и везём сами.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="road">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="sc rv">путь гонца</span><h2 class="rv">От заказа<br><em class="gold">до вашей двери</em></h2></div>
+      <p class="rv">Статус заказа видно на сайте и в уведомлениях. Ночью лавка закрыта, но заказ можно оставить на утро.</p>
+    </div>
+    <div class="road rv">
+      <div class="step on"><div class="k">09:40</div><div class="t">Заказ принят</div><div class="s">Флорист видит его сразу и пишет, если какого-то цветка нет.</div></div>
+      <div class="step on"><div class="k">10:05</div><div class="t">Собираем</div><div class="s">Из сегодняшней поставки. Если цветка нет — флорист предложит замену.</div></div>
+      <div class="step"><div class="k">в пути</div><div class="t">Гонец едет</div><div class="s">Доставка по Александровскому, к выбранному часу.</div></div>
+      <div class="step"><div class="k">прибыл</div><div class="t">У двери</div><div class="s">Или самовывоз из лавки — как удобнее.</div></div>
+    </div>
+    <div class="slots rv" id="slots"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="bento">
+      <div class="tile t1 rv"><img src="img/peony-dark-s.webp" alt="Пион на деревянном столе (фото-заглушка)" loading="lazy">
+        <div class="in"><span class="sc">букет недели</span><h3 style="font-size:46px;margin-top:8px">«Купава» — пионы<br>на тёмном дереве</h3><p style="color:rgba(242,232,216,.8)">Сезонный букет: пока пионы есть в поставке. 3&nbsp;900&nbsp;₽ · демо</p></div></div>
+      <div class="tile t2 rv"><span class="sc">открытка</span><h3>Ваши слова — от руки</h3><div class="note">Мамочка, с юбилеем! Ты у нас самая красивая. — Аня</div></div>
+      <div class="tile t3 rv"><span class="sc">самовывоз</span><div class="big gold">0 ₽</div><h3 style="margin-top:8px">Заберите сами</h3><p>Из лавки в центре села — букет будет ждать готовым.</p></div>
+      <div class="tile t4 rv"><span class="sc">приложение</span><h3>Лавка на экране телефона</h3><p>Сайт ставится как приложение: иконка с цветочком, статусы заказа, повтор прошлого букета в один тап.</p>
+        <div class="phone"><div class="ic"><svg width="28" height="32"><use href="#mark"/></svg></div><small>Настенька</small></div></div>
+      <div class="tile t5 rv" style="background:var(--lac3)"><span class="sc">оплата</span><h3>Онлайн или при получении</h3><p>Карта и СБП онлайн, наличные курьеру. В прототипе оплата не подключена.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"></div>
+
+<section class="final">
+  <div class="wrap">
+    <svg class="orn rv" viewBox="0 0 560 300" aria-hidden="true"><use href="#sprig"/></svg>
+    <span class="sc rv">с. александровское · томская область</span>
+    <h2 class="rv">Найдём ваш <em class="gold">аленький цветочек</em></h2>
+    <button class="btn rv" onclick="document.getElementById('gifts').scrollIntoView()">Выбрать букет</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <b>Концепт «Аленький цветочек»</b> — дизайн-прототип интернет-магазина «Настенька». Цены, количество букетов, время доставки и названия условные. Оплата не подключена. Реквизиты магазина не указаны.<br><br>
+      <b>Фотографии — заглушки</b> с Wikimedia Commons, не фото товаров лавки. Перед запуском заменяются на собственные снимки букетов.<br>
+      Шрифты Cormorant, Cormorant SC, Golos Text — SIL OFL. Орнамент нарисован для проекта по мотивам хохломской «травки».<br><br>
+      <a href="research.html">Сводка по референсам →</a> · <a href="../">все экраны и концепты</a>
+    </div>
+    <div class="credits" id="credits"></div>
+  </div>
+</footer>
+
+<div class="proto">Прототип · фото-заглушки, цены демо · <a href="research.html">сводка</a> · <a href="../">все варианты</a></div>
+
+<script>
+const fmt=v=>v.toLocaleString("ru-RU").replace(/ /g," ");
+/* шапка */
+const nav=document.getElementById("nav");addEventListener("scroll",()=>nav.classList.toggle("s",scrollY>40),{passive:true});
+/* строка подбора: печатающийся пример */
+const ex=["Маме на юбилей, нежное, до 3 000 ₽","Любимой просто так, алые розы","Коллеге на день рождения","Учителю на 1 сентября"];
+const inp=document.getElementById("askI");let ei=0,ci=0,del=false;
+(function type(){if(document.activeElement===inp||inp.value){setTimeout(type,800);return}
+  const s=ex[ei];inp.placeholder=s.slice(0,ci)+"▍";
+  if(!del){ci++;if(ci>s.length){del=true;setTimeout(type,1600);return}}else{ci--;if(ci<0){del=false;ci=0;ei=(ei+1)%ex.length}}
+  setTimeout(type,del?22:55)})();
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{inp.value=b.dataset.q;inp.focus()});
+/* фирменный букет */
+let bag=0;const bagN=document.getElementById("bagN");
+document.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".opts button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.getElementById("sigP").textContent=b.dataset.p;document.getElementById("sigN").textContent=b.dataset.n});
+document.getElementById("sigBuy").onclick=e=>{bagN.textContent=++bag;e.target.textContent="Добавлено ✓";setTimeout(()=>e.target.textContent="В корзину",1400)};
+/* витрина */
+const items=[
+  ["Купава","Пионы сорта Сара Бернар, 7 шт.","peony-dark",3900,"сезон"],
+  ["Ярмарка","Тюльпаны, 25 шт., микс","tulips-top",2500,"хит"],
+  ["Сударыня","Кустовая роза, 15 веток","roses-wall",3200,""],
+  ["Жар-птица","Оранжевые тюльпаны, 15 шт.","tulips-table",1900,"новинка"],
+  ["Белый терем","Белые древовидные пионы","peony-white",4200,""],
+  ["Заря","Розовый пион, 5 шт.","peony-glow",2900,""],
+  ["Маков цвет","Маки и зелень, сезонно","poppy",2300,"сезон"],
+  ["Самоцветы","Ранункулюсы, гиацинты, фрезии","ranunculus",4800,"венец"],
+  ["Сиреневый сарафан","Тюльпаны, 19 шт., сирень и терракота","tulips-bunch",2200,""],
+  ["Солнышко","Жёлто-оранжевые розы","roses-orange",2700,""]
+];
+document.getElementById("rail").innerHTML=items.map(([n,d,img,p,t])=>`<article class="card"><div class="im"><img src="img/${img}-s.webp" alt="${n} (фото-заглушка)" loading="lazy">${t?`<span class="tag">${t}</span>`:""}<button class="add" aria-label="Добавить ${n}">+</button></div>
+  <div class="row"><h4>${n}</h4><span class="p">${fmt(p)} ₽</span></div><div class="d">${d}</div></article>`).join("");
+document.querySelectorAll(".card .add").forEach(b=>b.onclick=()=>{bagN.textContent=++bag;b.textContent="✓";setTimeout(()=>b.textContent="+",1200)});
+/* слоты доставки */
+const sl=[["Сегодня","12:00–14:00",0],["Сегодня","14:00–16:00",1],["Сегодня","16:00–18:00",1],["Сегодня","18:00–20:00",1],["Завтра","09:00–11:00",1]];
+document.getElementById("slots").innerHTML=sl.map(([d,t,ok],i)=>`<button class="slot" ${ok?"":"disabled"} aria-pressed="${i===1}"><b>${t}</b><span>${d}${ok?"":" · занято"}</span></button>`).join("");
+document.querySelectorAll(".slot").forEach(b=>b.onclick=()=>document.querySelectorAll(".slot").forEach(x=>x.setAttribute("aria-pressed",x===b)));
+/* авторы фото */
+fetch("credits.json").then(r=>r.json()).then(c=>{const used=new Set(["rose-red","ranunculus","peony-glow","peony-dark","tulips-top","roses-wall","tulips-table","peony-white","poppy","tulips-bunch","roses-orange","still-life"]);
+  document.getElementById("credits").innerHTML="<b>Фото (Wikimedia Commons)</b><br>"+c.filter(x=>used.has(x.file)).map(x=>`<a href="${x.page}" target="_blank" rel="noopener">${x.author||"автор не указан"}</a> — ${x.license}`).join("<br>")}).catch(()=>{});
+/* появление */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+"ms";io.observe(el)});
+</script>
+</body>
+</html>

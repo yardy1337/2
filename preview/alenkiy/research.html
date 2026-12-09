@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Настенька» — сводка по референсам</title>
+<meta name="theme-color" content="#0B0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Cormorant+SC:wght@500&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--lac:#0B0908;--lac2:#14100E;--red:#B3121F;--red2:#D7263D;--gold:#C9A55A;--gold2:#E8CF8E;--cream:#F2E8D8;--muted:#A39684;--line:rgba(201,165,90,.25);
+  --serif:"Cormorant",Georgia,serif;--sc:"Cormorant SC",serif;--ui:"Golos Text",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lac);color:var(--cream);font-family:var(--ui);-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:var(--gold2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(22px,4vw)}
+.gold{background:linear-gradient(100deg,#8A6A2B,#E9CF8B 38%,#B48D3E 62%,#F1DDA2 82%,#9C7A35);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sc{font-family:var(--sc);letter-spacing:.14em;text-transform:lowercase;color:var(--gold);font-size:15px}
+header{padding:28px 0;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;gap:20px;font-size:14px}
+header a{text-decoration:none;color:var(--cream)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,6vw,92px);line-height:.95;margin:70px 0 22px}
+h1 em,h2 em{font-style:italic}
+.lead{font-size:19px;color:rgba(242,232,216,.78);max-width:720px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.6vw,52px);line-height:1;margin:96px 0 28px}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.ref{background:var(--lac);padding:28px 28px 30px}
+.ref h3{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 2px}
+.ref .t{font-size:13px;color:var(--muted);margin-bottom:16px}
+.ref dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:8px 14px;font-size:15px}
+.ref dt{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:3px}
+.ref dd{margin:0;color:rgba(242,232,216,.85)}
+.ref dd.no{color:var(--muted)}
+.why{counter-reset:w;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 40px}
+.why div{counter-increment:w;padding-left:54px;position:relative}
+.why div::before{content:counter(w,upper-roman);position:absolute;left:0;top:-4px;font-family:var(--serif);font-style:italic;font-size:30px;color:var(--red2)}
+.why b{display:block;font-weight:500;margin-bottom:4px}
+.why span{color:var(--muted);font-size:15px}
+.formula{border:1px solid var(--line);padding:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;background:var(--lac2)}
+.formula b{font-family:var(--serif);font-weight:500;font-size:26px;display:block;margin-bottom:6px}
+.formula p{margin:0;color:rgba(242,232,216,.78);font-size:15px}
+.pal{display:flex;gap:14px;flex-wrap:wrap}
+.sw{width:150px}
+.sw i{display:block;height:92px;border:1px solid var(--line)}
+.sw b{display:block;font-weight:500;margin-top:10px;font-size:14px}
+.sw span{font-size:13px;color:var(--muted)}
+.type{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.type div{border-top:1px solid var(--line);padding-top:16px}
+.type .s{font-size:54px;line-height:1;margin-bottom:12px}
+.type span{font-size:14px;color:var(--muted)}
+.cta{margin:100px 0 40px;padding:44px;border:1px solid var(--red2);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:radial-gradient(80% 140% at 100% 0%,#2A0B0E,transparent)}
+.cta h3{font-family:var(--serif);font-weight:500;font-size:36px;margin:0}
+.btn{display:inline-block;border-radius:999px;padding:15px 28px;background:var(--red);color:#fff;text-decoration:none;font-weight:600}
+footer{color:var(--muted);font-size:13px;padding:30px 0 60px;border-top:1px solid var(--line)}
+@media(max-width:820px){.refs,.why,.formula,.type{grid-template-columns:1fr}.ref dl{grid-template-columns:1fr}.ref dt{padding-top:6px}h2{margin-top:70px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="./"><span class="gold" style="font-family:var(--sc);font-size:20px;letter-spacing:.08em">настенька</span></a><span><a href="./">Концепт «Аленький цветочек» →</a></span></div></header>
+<main class="wrap">
+  <span class="sc" style="display:block;margin-top:60px">сводка · декабрь 2026</span>
+  <h1>Что делает дизайн <em class="gold">дорогим</em> — и что из этого взять Настеньке</h1>
+  <p class="lead">Разобрали сайты, которые задают планку: технологические (Apple, Grok, Kling), цветочные (Flowerbx, Bloom &amp; Wild, Farmgirl Flowers, UrbanStems) и редакционные (Aesop). Плюс русское ремесло: хохлома, Палех, павловопосадские платки. Ниже — что у каждого работает, что берём и что сознательно не берём.</p>
+
+  <h2>Референсы</h2>
+  <div class="refs">
+    <div class="ref"><h3>Apple</h3><div class="t">apple.com · продуктовые страницы</div><dl>
+      <dt>Приём</dt><dd>Один продукт — один экран. Огромный плотный заголовок, товар на чистом фоне, короткие «спеки» цифрами, кнопка «Купить» всегда рядом.</dd>
+      <dt>Берём</dt><dd>Экран фирменного букета: фото, выбор количества роз, цена, цифры «15 роз · 60 см · 1 открытка». Липкая шапка со стеклом.</dd>
+      <dt>Не берём</dt><dd class="no">Холодный белый и серый — для цветов нужна теплота.</dd></dl></div>
+    <div class="ref"><h3>Grok / xAI</h3><div class="t">grok.com, x.ai</div><dl>
+      <dt>Приём</dt><dd>Почти чёрный фон, одна строка ввода в центре внимания, мягкое свечение за ней, минимум элементов.</dd>
+      <dt>Берём</dt><dd>Строку подбора «Кому и по какому поводу?» с печатающимися примерами и быстрыми подсказками — вместо фильтров на первом экране.</dd>
+      <dt>Не берём</dt><dd class="no">Монохром и космос — у нас тёплый лак и золото.</dd></dl></div>
+    <div class="ref"><h3>Kling AI</h3><div class="t">klingai.com</div><dl>
+      <dt>Приём</dt><dd>Кинематографичный тёмный экран, полноэкранное медиа с медленным движением, галерея работ как витрина.</dd>
+      <dt>Берём</dt><dd>Полноэкранное фото на первом экране с медленным «дыханием» (лёгкий наезд камеры), горизонтальную ленту витрины.</dd>
+      <dt>Не берём</dt><dd class="no">Неон и технологичный блеск.</dd></dl></div>
+    <div class="ref"><h3>Flowerbx</h3><div class="t">flowerbx.com</div><dl>
+      <dt>Приём</dt><dd>Редакционная подача: один сорт — одно фото крупно, много воздуха, мало слов. Цветок как предмет искусства.</dd>
+      <dt>Берём</dt><dd>Крупные фото без рамок и теней, короткие подписи «сорт, количество», плитку «букет недели».</dd>
+      <dt>Не берём</dt><dd class="no">Лондонскую минималистичную сдержанность до стерильности.</dd></dl></div>
+    <div class="ref"><h3>Bloom &amp; Wild</h3><div class="t">bloomandwild.com</div><dl>
+      <dt>Приём</dt><dd>Дата доставки и повод — в самом начале пути, понятные шаги заказа, тёплый тон текстов.</dd>
+      <dt>Берём</dt><dd>Блок «Путь гонца» со статусами и слотами доставки прямо на главной; открытку с текстом как отдельную радость.</dd>
+      <dt>Не берём</dt><dd class="no">Мультяшные иллюстрации и пастель — именно это делало прошлые версии дешёвыми.</dd></dl></div>
+    <div class="ref"><h3>Farmgirl Flowers · UrbanStems</h3><div class="t">farmgirlflowers.com, urbanstems.com</div><dl>
+      <dt>Приём</dt><dd>Короткий курируемый ассортимент, у каждого букета имя и характер, крупная предметная съёмка.</dd>
+      <dt>Берём</dt><dd>Имена букетов из сказок: «Купава», «Жар-птица», «Сударыня», «Самоцветы». Немного позиций, зато каждая запоминается.</dd>
+      <dt>Не берём</dt><dd class="no">Каталог на сотни позиций и фильтры как у маркетплейса.</dd></dl></div>
+    <div class="ref"><h3>Aesop</h3><div class="t">aesop.com</div><dl>
+      <dt>Приём</dt><dd>Литературный голос, длинные спокойные тексты, ощущение старого магазина-аптеки.</dd>
+      <dt>Берём</dt><dd>Раздел «О названии» с цитатой Аксакова и буквицей. Голос сказки в мелочах: «гонец едет», «три дара».</dd>
+      <dt>Не берём</dt><dd class="no">Затянутые тексты там, где человек хочет купить быстро.</dd></dl></div>
+    <div class="ref"><h3>Хохлома · Палех · павловопосадские платки</h3><div class="t">русское ремесло</div><dl>
+      <dt>Приём</dt><dd>Чёрный лак, сусальное золото, киноварь. Тонкая «травка»: завитки-осочки, ягоды, листья. Рамки и буквицы.</dd>
+      <dt>Берём</dt><dd>Палитру «лак-золото-киноварь», свой нарисованный орнамент тонкой линией — в ленте, рамках, знаке. Мало и точно.</dd>
+      <dt>Не берём</dt><dd class="no">Сплошную заливку узором, вязь, матрёшек и всё, что выглядит сувенирной лавкой.</dd></dl></div>
+  </div>
+
+  <h2>Почему прошлые варианты <em class="gold">выглядели дёшево</em></h2>
+  <div class="why">
+    <div><b>Рисованные цветы вместо фото</b><span>Все сильные цветочные сайты продают фотографией. Векторные цветы читаются как детская игра.</span></div>
+    <div><b>Слишком много цвета</b><span>Пастель, градиенты и несколько акцентов разом. У дорогих сайтов — один фон, один акцент.</span></div>
+    <div><b>Мелкая типографика</b><span>Заголовки не доминировали. Дорогое — это крупный, плотный, уверенный шрифт с контрастом размеров.</span></div>
+    <div><b>Нет идеи бренда</b><span>Сайт мог быть любой лавкой. Теперь он про Настеньку и аленький цветочек — это нельзя скопировать.</span></div>
+    <div><b>Скругления и тени «как у всех»</b><span>Мягкие карточки с тенями — шаблон конструкторов. Здесь — тонкие золотые рамки и острые углы.</span></div>
+    <div><b>Анимации ради анимаций</b><span>Двигается только то, что работает на смысл: медленный наезд на фото, появление при прокрутке.</span></div>
+  </div>
+
+  <h2>Формула для Настеньки</h2>
+  <div class="formula">
+    <div><b>Сцена — Kling и Apple</b><p>Тёмный кинематографичный фон, одно фото крупно, огромный заголовок, продукт как герой страницы.</p></div>
+    <div><b>Материал — хохлома и Палех</b><p>Чёрный лак, сусальное золото, киноварь. Орнамент — тонкой линией и дозированно.</p></div>
+    <div><b>Голос — Аксаков</b><p>«Что тебе привезти?», три дара, гонец, аленький цветочек. Сказка в словах, не в картинках.</p></div>
+  </div>
+
+  <h2>Палитра</h2>
+  <div class="pal">
+    <div class="sw"><i style="background:#0B0908"></i><b>Чёрный лак</b><span>#0B0908 · фон</span></div>
+    <div class="sw"><i style="background:#14100E"></i><b>Лак светлее</b><span>#14100E · плитки</span></div>
+    <div class="sw"><i style="background:linear-gradient(100deg,#8A6A2B,#E9CF8B 38%,#B48D3E 62%,#F1DDA2 82%,#9C7A35)"></i><b>Сусальное золото</b><span>#C9A55A · акцент, линии</span></div>
+    <div class="sw"><i style="background:#B3121F"></i><b>Киноварь</b><span>#B3121F · кнопка «купить»</span></div>
+    <div class="sw"><i style="background:#F2E8D8"></i><b>Сливочный</b><span>#F2E8D8 · текст</span></div>
+    <div class="sw"><i style="background:#A39684"></i><b>Пыль</b><span>#A39684 · вторичный текст</span></div>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin-top:16px">Пары: сливочный на лаке — контраст 15:1; золото на лаке — для крупного текста и линий; белый на киновари — около 7:1, только для кнопок.</p>
+
+  <h2>Шрифты</h2>
+  <div class="type">
+    <div><div class="s" style="font-family:var(--serif)">Аленький</div><b>Cormorant</b><br><span>Заголовки и цитаты. Книжная антиква с курсивом — дух издания XIX века. SIL OFL, кириллица.</span></div>
+    <div><div class="s" style="font-family:var(--sc);color:var(--gold)">настенька</div><b>Cormorant SC</b><br><span>Логотип, рубрики, малые надписи — капитель как на старых вывесках. SIL OFL.</span></div>
+    <div><div class="s" style="font-family:var(--ui);font-size:44px">3 900 ₽</div><b>Golos Text</b><br><span>Интерфейс, цены, формы. Современный гротеск, хорошо читается на телефоне. SIL OFL.</span></div>
+  </div>
+
+  <div class="cta"><h3>Смотреть концепт целиком</h3><a class="btn" href="./">Открыть «Аленький цветочек»</a></div>
+</main>
+<footer><div class="wrap">Сводка составлена по знанию этих сайтов; живые страницы из рабочей среды не открывались. Названия сайтов приведены как референсы, их материалы в концепте не используются. · <a href="../">все экраны и концепты</a></div></footer>
+</body>
+</html>
