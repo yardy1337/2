@@ -1,0 +1,724 @@
+// «Настенька» — схема БД. Описание: docs/database-schema.md
+// Деньги — целые копейки (поля *Kop). Время — timestamptz (UTC).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────── Сотрудники ───────────────
+
+enum Role {
+  SELLER
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  login        String     @unique
+  passwordHash String
+  name         String
+  role         Role
+  status       UserStatus @default(ACTIVE)
+  createdAt    DateTime   @default(now()) @db.Timestamptz(3)
+  lastLoginAt  DateTime?  @db.Timestamptz(3)
+
+  sessions      Session[]
+  telegramLink  StaffTelegramLink?
+  auditLogs     AuditLog[]
+  proposals     ChangeProposal[]
+  refunds       Refund[]
+  notifications Notification[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime @db.Timestamptz(3)
+  ip        String?
+  userAgent String?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model StaffTelegramLink {
+  userId   String   @id
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chatId   String   @unique
+  linkedAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model RateLimitBucket {
+  key         String
+  windowStart DateTime @db.Timestamptz(3)
+  count       Int      @default(0)
+
+  @@id([key, windowStart])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorUserId String?
+  actor       User?    @relation(fields: [actorUserId], references: [id])
+  action      String
+  entityType  String
+  entityId    String
+  diff        Json?
+  ip          String?
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+// ─────────────── Цветы и наличие ───────────────
+
+model FlowerType {
+  id        String          @id @default(cuid())
+  name      String          @unique
+  sortOrder Int             @default(0)
+  isActive  Boolean         @default(true)
+  updatedAt DateTime        @updatedAt @db.Timestamptz(3)
+  variants  FlowerVariant[]
+  ingredients RecipeIngredient[]
+}
+
+model FlowerVariant {
+  id                    String     @id @default(cuid())
+  flowerTypeId          String
+  flowerType            FlowerType @relation(fields: [flowerTypeId], references: [id])
+  color                 String
+  colorHex              String?
+  retailPriceKop        Int
+  isAvailable           Boolean    @default(true)
+  isActive              Boolean    @default(true)
+  availabilityUpdatedAt DateTime   @default(now()) @db.Timestamptz(3)
+  availabilityUpdatedBy String?
+  updatedAt             DateTime   @updatedAt @db.Timestamptz(3)
+
+  allowedIn RecipeIngredientVariant[]
+  defaultIn RecipeIngredient[]        @relation("DefaultVariant")
+
+  @@unique([flowerTypeId, color])
+}
+
+// ─────────────── Каталог ───────────────
+
+enum ProductType {
+  READY
+  STANDARD
+  CUSTOM
+  ADDON
+}
+
+enum PublishStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ComponentKind {
+  PACKAGING
+  RIBBON
+  MATERIAL
+  DECOR
+  OTHER
+}
+
+enum PricingRule {
+  VARIANT_PRICE
+  FIXED
+}
+
+model CatalogCategory {
+  id        String            @id @default(cuid())
+  slug      String            @unique
+  name      String
+  sortOrder Int               @default(0)
+  isActive  Boolean           @default(true)
+  products  ProductCategory[]
+  promotions Promotion[]      @relation("PromoTriggerCategory")
+}
+
+model ProductCategory {
+  productId  String
+  categoryId String
+  product    Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category   CatalogCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([productId, categoryId])
+  @@index([categoryId])
+}
+
+model Product {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  type           ProductType
+  name           String
+  description    String        @default("")
+  shortComposition String      @default("")
+  basePriceKop   Int?
+  laborPriceKop  Int           @default(0)
+  prepMinutes    Int           @default(60)
+  purposes       String[]      @default([])
+  isPremium      Boolean       @default(false)
+  isPopular      Boolean       @default(false)
+  status         PublishStatus @default(DRAFT)
+  isExamplePhoto Boolean       @default(false)
+  isDemo         Boolean       @default(false)
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime      @updatedAt @db.Timestamptz(3)
+  archivedAt     DateTime?     @db.Timestamptz(3)
+
+  categories   ProductCategory[]
+  images       ProductImage[]
+  ingredients  RecipeIngredient[]
+  components   ProductComponent[]
+  inventory    ReadyInventory?
+  reservations Reservation[]
+  orderItems   OrderItem[]
+  promoTriggers Promotion[]    @relation("PromoTriggerProduct")
+  promoTargets  Promotion[]    @relation("PromoTarget")
+
+  @@index([type, status])
+}
+
+model ProductImage {
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  storageKey String
+  sortOrder  Int     @default(0)
+  isMain     Boolean @default(false)
+  width      Int?
+  height     Int?
+
+  @@index([productId])
+}
+
+model RecipeIngredient {
+  id               String        @id @default(cuid())
+  productId        String
+  product          Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  flowerTypeId     String
+  flowerType       FlowerType    @relation(fields: [flowerTypeId], references: [id])
+  defaultVariantId String
+  defaultVariant   FlowerVariant @relation("DefaultVariant", fields: [defaultVariantId], references: [id])
+  quantity         Int
+  isRequired       Boolean       @default(true)
+  pricingRule      PricingRule   @default(VARIANT_PRICE)
+  fixedPriceKop    Int?
+  sortOrder        Int           @default(0)
+
+  allowedVariants RecipeIngredientVariant[]
+
+  @@index([productId])
+}
+
+model RecipeIngredientVariant {
+  ingredientId String
+  variantId    String
+  ingredient   RecipeIngredient @relation(fields: [ingredientId], references: [id], onDelete: Cascade)
+  variant      FlowerVariant    @relation(fields: [variantId], references: [id])
+
+  @@id([ingredientId, variantId])
+}
+
+model ProductComponent {
+  id             String        @id @default(cuid())
+  productId      String
+  product        Product       @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name           String
+  kind           ComponentKind
+  quantity       Int           @default(1)
+  retailPriceKop Int
+  sortOrder      Int           @default(0)
+
+  @@index([productId])
+}
+
+model ReadyInventory {
+  productId         String   @id
+  product           Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantityAvailable Int
+  quantityReserved  Int      @default(0)
+  updatedAt         DateTime @updatedAt @db.Timestamptz(3)
+}
+
+enum ReservationStatus {
+  ACTIVE
+  CONVERTED
+  RELEASED
+}
+
+model Reservation {
+  id        String            @id @default(cuid())
+  productId String
+  product   Product           @relation(fields: [productId], references: [id])
+  orderId   String
+  order     Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  quantity  Int
+  status    ReservationStatus @default(ACTIVE)
+  expiresAt DateTime          @db.Timestamptz(3)
+  createdAt DateTime          @default(now()) @db.Timestamptz(3)
+
+  @@index([status, expiresAt])
+  @@index([orderId])
+}
+
+// ─────────────── Заказы ───────────────
+
+enum OrderKind {
+  READY_ONLY
+  NEEDS_APPROVAL
+  CUSTOM
+}
+
+enum DeliveryMethod {
+  PICKUP
+  DELIVERY
+}
+
+enum FulfillmentStatus {
+  NEW
+  PENDING_APPROVAL
+  CHANGES_PROPOSED
+  AWAITING_PAYMENT
+  CONFIRMED
+  ASSEMBLING
+  READY
+  OUT_FOR_DELIVERY
+  DELIVERED
+  PICKED_UP
+  CANCELLED
+  ISSUE
+}
+
+enum OrderPaymentStatus {
+  NOT_REQUIRED_YET
+  PENDING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+  REFUND_PENDING
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+model Order {
+  id                String             @id @default(cuid())
+  number            Int                @unique @default(autoincrement())
+  accessTokenHash   String             @unique
+  idempotencyKey    String?            @unique
+  kind              OrderKind
+  customerName      String
+  customerPhone     String
+  recipientName     String?
+  recipientPhone    String?
+  deliveryMethod    DeliveryMethod
+  deliveryAddress   String?
+  deliveryDate      DateTime           @db.Date
+  deliverySlotId    String?
+  deliverySlot      DeliverySlot?      @relation(fields: [deliverySlotId], references: [id])
+  slotReleased      Boolean            @default(false)
+  cardText          String?
+  floristComment    String?
+  promoCodeId       String?
+  promoCode         PromoCode?         @relation(fields: [promoCodeId], references: [id])
+  itemsTotalKop     Int
+  discountKop       Int                @default(0)
+  deliveryPriceKop  Int                @default(0)
+  totalKop          Int
+  isPriceFinal      Boolean            @default(true)
+  fulfillmentStatus FulfillmentStatus  @default(NEW)
+  paymentStatus     OrderPaymentStatus @default(NOT_REQUIRED_YET)
+  statusBeforeIssue FulfillmentStatus?
+  readyAt           DateTime?          @db.Timestamptz(3)
+  cancelRequestedAt DateTime?          @db.Timestamptz(3)
+  cancelReason      String?
+  rejectReason      String?
+  consentPdAt       DateTime           @db.Timestamptz(3)
+  version           Int                @default(0)
+  createdAt         DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime           @updatedAt @db.Timestamptz(3)
+
+  items         OrderItem[]
+  customRequest CustomRequest?
+  history       OrderStatusHistory[]
+  proposals     ChangeProposal[]
+  photos        OrderPhoto[]
+  payments      Payment[]
+  reservations  Reservation[]
+  redemptions   PromoRedemption[]
+  notifications Notification[]
+
+  @@index([fulfillmentStatus])
+  @@index([paymentStatus])
+  @@index([deliveryDate])
+  @@index([customerPhone])
+}
+
+model OrderItem {
+  id           String      @id @default(cuid())
+  orderId      String
+  order        Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String?
+  product      Product?    @relation(fields: [productId], references: [id], onDelete: SetNull)
+  productType  ProductType
+  quantity     Int
+  snapshot     Json
+  unitPriceKop Int
+  discountKop  Int         @default(0)
+  lineTotalKop Int
+  isPriceFinal Boolean     @default(true)
+
+  @@index([orderId])
+}
+
+model CustomRequest {
+  orderId            String   @id
+  order              Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  budgetKop          Int
+  preferredFlowers   String   @default("")
+  preferredColors    String   @default("")
+  occasion           String   @default("")
+  sizeNotes          String   @default("")
+  addonsWanted       String   @default("")
+  comment            String   @default("")
+  referenceImageKeys String[] @default([])
+}
+
+enum StatusField {
+  FULFILLMENT
+  PAYMENT
+}
+
+enum ActorType {
+  CUSTOMER
+  STAFF
+  SYSTEM
+  PROVIDER
+}
+
+model OrderStatusHistory {
+  id          String      @id @default(cuid())
+  orderId     String
+  order       Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  field       StatusField
+  fromStatus  String
+  toStatus    String
+  actorType   ActorType
+  actorUserId String?
+  note        String?
+  createdAt   DateTime    @default(now()) @db.Timestamptz(3)
+
+  @@index([orderId, createdAt])
+}
+
+enum ProposalStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  SUPERSEDED
+}
+
+model ChangeProposal {
+  id               String         @id @default(cuid())
+  orderId          String
+  order            Order          @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  createdById      String
+  createdBy        User           @relation(fields: [createdById], references: [id])
+  proposedItems    Json
+  proposedTotalKop Int
+  proposedReadyAt  DateTime?      @db.Timestamptz(3)
+  message          String         @default("")
+  status           ProposalStatus @default(PENDING)
+  createdAt        DateTime       @default(now()) @db.Timestamptz(3)
+  respondedAt      DateTime?      @db.Timestamptz(3)
+
+  @@index([orderId])
+}
+
+model OrderPhoto {
+  id           String   @id @default(cuid())
+  orderId      String
+  order        Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  storageKey   String
+  uploadedById String
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+}
+
+// ─────────────── Оплата ───────────────
+
+enum PaymentRecordStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  EXPIRED
+  CANCELED
+}
+
+model Payment {
+  id              String              @id @default(cuid())
+  orderId         String
+  order           Order               @relation(fields: [orderId], references: [id])
+  provider        String
+  externalId      String?
+  amountKop       Int
+  status          PaymentRecordStatus @default(PENDING)
+  idempotencyKey  String              @unique
+  confirmationUrl String?
+  isTest          Boolean
+  createdAt       DateTime            @default(now()) @db.Timestamptz(3)
+  expiresAt       DateTime?           @db.Timestamptz(3)
+  paidAt          DateTime?           @db.Timestamptz(3)
+  lastCheckedAt   DateTime?           @db.Timestamptz(3)
+
+  refunds Refund[]
+  events  PaymentEvent[]
+
+  @@unique([provider, externalId])
+  @@index([orderId])
+  @@index([status])
+}
+
+model PaymentEvent {
+  id         String    @id @default(cuid())
+  provider   String
+  eventId    String
+  paymentId  String?
+  payment    Payment?  @relation(fields: [paymentId], references: [id])
+  payload    Json
+  receivedAt DateTime  @default(now()) @db.Timestamptz(3)
+  processedAt DateTime? @db.Timestamptz(3)
+  result     String?
+
+  @@unique([provider, eventId])
+}
+
+enum RefundStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+}
+
+model Refund {
+  id               String       @id @default(cuid())
+  paymentId        String
+  payment          Payment      @relation(fields: [paymentId], references: [id])
+  amountKop        Int
+  reason           String
+  status           RefundStatus @default(PENDING)
+  externalRefundId String?
+  idempotencyKey   String       @unique
+  createdById      String
+  createdBy        User         @relation(fields: [createdById], references: [id])
+  createdAt        DateTime     @default(now()) @db.Timestamptz(3)
+  completedAt      DateTime?    @db.Timestamptz(3)
+
+  @@index([paymentId])
+}
+
+// ─────────────── Акции и промокоды ───────────────
+
+enum DiscountType {
+  AMOUNT
+  PERCENT
+}
+
+enum PromoDiscountType {
+  AMOUNT
+  PERCENT
+  FREE_DELIVERY
+}
+
+model Promotion {
+  id                  String           @id @default(cuid())
+  name                String
+  description         String           @default("")
+  triggerProductId    String?
+  triggerProduct      Product?         @relation("PromoTriggerProduct", fields: [triggerProductId], references: [id])
+  triggerCategoryId   String?
+  triggerCategory     CatalogCategory? @relation("PromoTriggerCategory", fields: [triggerCategoryId], references: [id])
+  triggerPremium      Boolean          @default(false)
+  targetProductId     String
+  targetProduct       Product          @relation("PromoTarget", fields: [targetProductId], references: [id])
+  discountType        DiscountType
+  discountValue       Int
+  startsAt            DateTime         @db.Timestamptz(3)
+  endsAt              DateTime         @db.Timestamptz(3)
+  maxPerOrder         Int              @default(1)
+  combinableWithPromo Boolean          @default(false)
+  isActive            Boolean          @default(true)
+  isDemo              Boolean          @default(false)
+}
+
+model PromoCode {
+  id            String            @id @default(cuid())
+  code          String            @unique
+  discountType  PromoDiscountType
+  discountValue Int               @default(0)
+  minOrderKop   Int               @default(0)
+  startsAt      DateTime?         @db.Timestamptz(3)
+  endsAt        DateTime?         @db.Timestamptz(3)
+  maxUses       Int?
+  usesCount     Int               @default(0)
+  perPhoneLimit Int?
+  categoryIds   String[]          @default([])
+  isActive      Boolean           @default(true)
+  createdAt     DateTime          @default(now()) @db.Timestamptz(3)
+
+  orders      Order[]
+  redemptions PromoRedemption[]
+}
+
+model PromoRedemption {
+  id            String    @id @default(cuid())
+  promoCodeId   String
+  promoCode     PromoCode @relation(fields: [promoCodeId], references: [id])
+  orderId       String
+  order         Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customerPhone String
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@unique([promoCodeId, orderId])
+  @@index([promoCodeId, customerPhone])
+}
+
+// ─────────────── Доставка и настройки ───────────────
+
+enum SlotMethod {
+  PICKUP
+  DELIVERY
+  BOTH
+}
+
+model DeliverySlot {
+  id               String     @id @default(cuid())
+  date             DateTime   @db.Date
+  startTime        String // "HH:MM" по Asia/Tomsk
+  endTime          String
+  method           SlotMethod @default(BOTH)
+  capacity         Int
+  bookedCount      Int        @default(0)
+  isEnabled        Boolean    @default(true)
+  priceOverrideKop Int?
+  note             String?
+  orders           Order[]
+
+  @@unique([date, startTime, method])
+  @@index([date])
+}
+
+model DeliverySlotTemplate {
+  id        String     @id @default(cuid())
+  weekday   Int // 1 = понедельник … 7 = воскресенье
+  startTime String
+  endTime   String
+  method    SlotMethod @default(BOTH)
+  capacity  Int
+}
+
+enum UnavailableBehavior {
+  HIDE
+  SHOW_DISABLED
+}
+
+model Settings {
+  id                        Int                 @id @default(1)
+  shopName                  String              @default("Настенька")
+  city                      String              @default("с. Александровское")
+  address                   String              @default("с. Александровское, ул. Советская, 12")
+  phone                     String              @default("")
+  workingHours              String              @default("")
+  deliveryBasePriceKop      Int                 @default(25000)
+  deliveryZoneText          String              @default("")
+  reservationMinutes        Int                 @default(15)
+  approvedPaymentHours      Int                 @default(24)
+  unavailableRecipeBehavior UnavailableBehavior @default(SHOW_DISABLED)
+  minPrepMinutes            Int                 @default(60)
+  slotDaysAhead             Int                 @default(14)
+  availabilityUpdatedAt     DateTime            @default(now()) @db.Timestamptz(3)
+  legalName                 String              @default("")
+  legalInn                  String              @default("")
+  legalOgrn                 String              @default("")
+  privacyPolicyText         String              @default("")
+  offerText                 String              @default("")
+  returnPolicyText          String              @default("")
+}
+
+// ─────────────── Уведомления ───────────────
+
+enum NotificationAudience {
+  STAFF
+  CUSTOMER
+}
+
+enum NotificationChannel {
+  ADMIN_UI
+  TELEGRAM
+  SMS
+}
+
+enum NotificationDeliveryStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model Notification {
+  id              String               @id @default(cuid())
+  audience        NotificationAudience
+  recipientUserId String?
+  recipient       User?                @relation(fields: [recipientUserId], references: [id])
+  orderId         String?
+  order           Order?               @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  type            String
+  title           String
+  payload         Json?
+  readAt          DateTime?            @db.Timestamptz(3)
+  createdAt       DateTime             @default(now()) @db.Timestamptz(3)
+
+  deliveries NotificationDelivery[]
+
+  @@index([audience, readAt])
+  @@index([orderId])
+}
+
+model NotificationDelivery {
+  id             String                     @id @default(cuid())
+  notificationId String
+  notification   Notification               @relation(fields: [notificationId], references: [id], onDelete: Cascade)
+  channel        NotificationChannel
+  status         NotificationDeliveryStatus @default(PENDING)
+  attempts       Int                        @default(0)
+  lastError      String?
+  sentAt         DateTime?                  @db.Timestamptz(3)
+
+  @@index([channel, status])
+}
+
+// Состояние встроенного ТЕСТОВОГО платёжного провайдера (деньги не списываются).
+model TestProviderPayment {
+  id          String   @id @default(cuid())
+  amountKop   Int
+  description String
+  status      String   @default("pending") // pending | succeeded | canceled
+  refundedKop Int      @default(0)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+}

@@ -10,3 +10,4 @@ var/
 .env.*.local
 *.log
 .DS_Store
+src/generated/
