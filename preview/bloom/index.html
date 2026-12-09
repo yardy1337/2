@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Настенька» — концепт «Цветение» (прототип)</title>
+<meta name="theme-color" content="#140F12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Prata и Golos Text — SIL Open Font License, есть кириллица -->
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Prata&display=swap" rel="stylesheet">
+<style>
+:root{
+  --velvet:#140F12; --velvet2:#21181D; --cream:#F6EFE6; --paper:#FFFDF8; --ink:#231A1E; --muted:#7A6A70;
+  --wine:#8E1B3A; --moss:#4F6B3A; --kraft:#C9A27A;
+  --l1:#B3123A; --l2:#D8264F; --l3:#F05A7E; --core:#3A0A14; --glow:rgba(216,38,79,.35);
+  --display:"Prata",Georgia,serif; --ui:"Golos Text",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--ui);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.proto{position:fixed;z-index:50;left:50%;transform:translateX(-50%);bottom:12px;background:rgba(20,15,18,.86);color:#F6EFE6;font-size:12px;padding:7px 14px;border-radius:999px;backdrop-filter:blur(8px);white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
+.proto a{color:#F7B3C4}
+
+/* ---------- 1. Кому цветы? ---------- */
+.hero{position:relative;min-height:100svh;background:var(--velvet);color:var(--cream);overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding:96px max(24px,6vw) 72px;gap:24px}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 70% 50%,var(--glow),transparent 70%);transition:background 1.4s}
+.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:20px max(24px,6vw);font-size:14px;z-index:2}
+.logo{font-family:var(--display);font-size:22px;letter-spacing:.01em}
+.logo small{display:block;font-family:var(--ui);font-size:11px;opacity:.6;letter-spacing:.06em;text-transform:uppercase}
+.top nav{display:flex;gap:22px;opacity:.85}
+.top nav a{text-decoration:none}
+.cart{border:1px solid rgba(246,239,230,.3);border-radius:999px;padding:8px 14px}
+.copy{position:relative;z-index:2}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin:0 0 18px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(52px,8.4vw,128px);line-height:.95;margin:0 0 28px;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--l3);transition:color 1.2s}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{border:1px solid rgba(246,239,230,.28);background:transparent;color:var(--cream);padding:12px 20px;border-radius:999px;font-size:16px;transition:background .3s,border-color .3s,color .3s}
+.chip:hover{border-color:var(--l3)}
+.chip[aria-pressed=true]{background:var(--cream);color:var(--velvet);border-color:var(--cream)}
+.offer{display:flex;gap:18px;align-items:center;max-width:460px;border-top:1px solid rgba(246,239,230,.16);padding-top:22px}
+.offer .t{flex:1;min-width:0}
+.offer b{display:block;font-family:var(--display);font-weight:400;font-size:24px;margin-bottom:4px}
+.offer span{font-size:14px;opacity:.7}
+.price{font-size:22px;font-weight:600;white-space:nowrap}
+.go{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--l2);color:#fff;border:0;border-radius:999px;padding:16px 26px;font-size:16px;font-weight:600;transition:background 1.2s,transform .2s}
+.go:hover{transform:translateY(-2px)}
+.stage{position:relative;z-index:1;perspective:1200px;display:grid;place-items:center;aspect-ratio:1;max-height:82svh;width:100%}
+.flower{width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;overflow:visible}
+.petal{transform:rotate(var(--a)) scale(.02);animation:open 1.6s cubic-bezier(.2,.8,.2,1.04) forwards;animation-delay:var(--d)}
+.petal .base{transition:fill 1.1s ease;transition-delay:var(--td)}
+.L1 .base{fill:var(--l1)} .L2 .base{fill:var(--l2)} .L3 .base{fill:var(--l3)}
+.vein{fill:none;stroke:rgba(0,0,0,.14);stroke-width:1.2}
+.core{transition:fill 1.1s .25s}
+.sway{animation:sway 7s ease-in-out infinite alternate;transform-origin:0 0}
+.sway.b{animation-duration:9s;animation-direction:alternate-reverse}
+@keyframes open{to{transform:rotate(var(--a)) scale(1)}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.pollen{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--l3);opacity:.0;animation:float 9s linear infinite;transition:background 1.2s}
+@keyframes float{0%{transform:translate(0,0);opacity:0}15%{opacity:.7}100%{transform:translate(var(--x),-260px);opacity:0}}
+.scrollhint{position:absolute;bottom:22px;left:max(24px,6vw);font-size:13px;opacity:.55;z-index:2}
+
+/* ---------- 2. Букет на прокрутке ---------- */
+.build{position:relative;height:330vh;background:var(--cream)}
+.sticky{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:4vw;padding:56px max(24px,6vw);overflow:hidden}
+.build h2,.window h2{font-family:var(--display);font-weight:400;font-size:clamp(34px,3.8vw,56px);line-height:1.02;margin:0 0 14px}
+.lead{color:var(--muted);font-size:17px;max-width:420px;margin:0 0 22px;line-height:1.45}
+.bq{width:100%;max-height:84svh}
+.bq g.it{will-change:transform,opacity}
+.receipt{background:var(--paper);box-shadow:0 1px 0 rgba(0,0,0,.05),0 24px 60px -30px rgba(60,20,30,.35);padding:26px 26px 30px;font-size:15px;position:relative;max-width:400px;
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/18px 100% repeat-x;mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 0/18px 100% repeat-x;padding-bottom:40px}
+.receipt h3{font-family:var(--display);font-weight:400;font-size:24px;margin:0 0 2px}
+.receipt .meta{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed #d9cdbf}
+.line{display:flex;gap:10px;align-items:baseline;padding:7px 0;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.line.on{opacity:1;transform:none}
+.line .n{flex:0 1 auto;min-width:0}
+.line .dots{flex:1;border-bottom:1px dotted #cdbfae;transform:translateY(-4px);min-width:16px}
+.line .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.line .n small{color:var(--muted)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px dashed #d9cdbf}
+.total span{font-size:14px;color:var(--muted)}
+.total b{font-family:var(--display);font-weight:400;font-size:34px;font-variant-numeric:tabular-nums}
+.bar{height:3px;background:#eadfd2;margin-top:18px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--wine)}
+.order{margin-top:18px;width:100%;border:0;border-radius:999px;padding:14px;background:var(--ink);color:var(--cream);font-weight:600;opacity:.25;transition:opacity .4s}
+.order.ready{opacity:1}
+
+/* ---------- 3. Витрина ---------- */
+.window{background:var(--velvet2);color:var(--cream);padding:96px max(24px,6vw) 110px}
+.window .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.window .lead{color:rgba(246,239,230,.65)}
+.clock{font-family:var(--display);font-size:clamp(40px,5vw,72px);line-height:1;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-family:var(--ui);font-size:13px;opacity:.6;margin-top:6px}
+.frame{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.frame svg{display:block;width:100%;height:auto}
+.sign{position:absolute;top:6%;right:4%;background:var(--paper);color:var(--ink);padding:14px 18px;border-radius:4px;transform:rotate(2deg);box-shadow:0 10px 20px rgba(0,0,0,.25);max-width:260px;font-size:14px;line-height:1.35}
+.sign::before{content:"";position:absolute;left:50%;top:-22px;width:1px;height:22px;background:#8a7a6a}
+.sign b{display:block;font-family:var(--display);font-weight:400;font-size:22px;margin-bottom:2px}
+.sign button{margin-top:10px;border:0;background:var(--wine);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.ctrl{display:flex;align-items:center;gap:16px;margin-top:22px;flex-wrap:wrap}
+.ctrl input{flex:1;min-width:200px;accent-color:#E25C7E}
+.ctrl button{border:1px solid rgba(246,239,230,.3);background:transparent;color:var(--cream);border-radius:999px;padding:9px 16px}
+.marks{display:flex;justify-content:space-between;font-size:12px;opacity:.5;margin-top:6px}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.card{border-top:1px solid rgba(246,239,230,.16);padding-top:12px}
+.card b{display:block;font-family:var(--display);font-weight:400;font-size:19px}
+.card span{font-size:14px;opacity:.65}
+footer{background:var(--velvet);color:rgba(246,239,230,.6);padding:40px max(24px,6vw) 80px;font-size:14px;line-height:1.6}
+footer b{color:var(--cream);font-weight:500}
+
+@media (max-width:860px){
+  .top nav{display:none}
+  .hero{grid-template-columns:1fr;padding-top:84px;align-content:start;gap:0}
+  .stage{order:-1;max-height:46svh;margin:-10px auto 0;width:min(100%,46svh)}
+  h1{margin-bottom:18px}
+  .chip{padding:10px 16px;font-size:15px}
+  .scrollhint{display:none}
+  .sticky{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:56px 18px 18px;align-content:start}
+  .sticky .txt{order:-2}
+  .sticky .txt .lead{display:none}
+  .build h2{font-size:30px;margin:0}
+  .bq{max-height:38svh}
+  .receipt{max-width:none;padding:16px 18px 30px;font-size:14px}
+  .receipt h3,.receipt .meta{display:none}
+  .line{padding:4px 0}
+  .total b{font-size:26px}
+  .order{display:none}
+  .line:not(.on){display:none}
+  .sign{position:static;transform:none;max-width:none;margin-top:12px;border-radius:6px}
+  .sign::before{display:none}
+  .shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (prefers-reduced-motion:reduce){
+  .petal{animation:none;transform:rotate(var(--a))}
+  .sway,.pollen{animation:none}
+}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="top">
+    <div class="logo">Настенька<small>цветы · с. Александровское</small></div>
+    <nav><a href="#build">Собрать букет</a><a href="#window">Витрина</a><a href="#">Доставка</a></nav>
+    <span class="cart">Корзина · 0</span>
+  </div>
+
+  <div class="copy">
+    <p class="eyebrow">Цветочная лавка · Томская область</p>
+    <h1>Кому<br><em>цветы?</em></h1>
+    <div class="chips" role="group" aria-label="Повод">
+      <button class="chip" data-k="love" aria-pressed="true">Любимой</button>
+      <button class="chip" data-k="mom" aria-pressed="false">Маме</button>
+      <button class="chip" data-k="work" aria-pressed="false">Коллеге</button>
+      <button class="chip" data-k="just" aria-pressed="false">Просто так</button>
+    </div>
+    <div class="offer">
+      <div class="t"><b id="oName">15 красных роз</b><span id="oNote">Классика, в крафте и атласной ленте</span></div>
+      <div class="price" id="oPrice">3 400 ₽</div>
+    </div>
+    <button class="go" id="goBtn">Выбрать букет →</button>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg class="flower" id="flower" viewBox="-300 -300 600 600" aria-hidden="true">
+      <defs>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+          <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".45"/>
+        </linearGradient>
+        <radialGradient id="coreG"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+      </defs>
+      <g id="petals"></g>
+    </svg>
+  </div>
+  <div class="scrollhint">Листайте — соберём букет на ваших глазах ↓</div>
+</section>
+
+<section class="build" id="build">
+  <div class="sticky">
+    <svg class="bq" id="bq" viewBox="0 0 420 540" aria-label="Букет собирается"></svg>
+    <div class="txt">
+      <h2>Букет «Нежность»<br>по стеблю</h2>
+      <p class="lead">Листайте вниз: флорист кладёт каждый цветок, а в чеке сразу видно, за что вы платите. Никаких «от 2 000 ₽».</p>
+      <div class="receipt">
+        <h3>Чек сборки</h3>
+        <div class="meta">ДЕМО · цены условные · № 0412</div>
+        <div id="lines"></div>
+        <div class="total"><span>Итого</span><b id="sum">0 ₽</b></div>
+        <div class="bar"><i id="barI"></i></div>
+        <button class="order" id="order">В корзину · 2 680 ₽</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="window" id="window">
+  <div class="head">
+    <div>
+      <h2>Витрина сейчас</h2>
+      <p class="lead">Окно лавки живёт по томскому времени. Утром — свежая поставка на полке, ночью горит лампа, а заказ можно оставить на утро.</p>
+    </div>
+    <div class="clock" id="clock">--:--<small>томское время</small></div>
+  </div>
+  <div class="frame">
+    <svg id="win" viewBox="0 0 1000 560" aria-label="Витрина магазина"></svg>
+    <div class="sign" id="sign"></div>
+  </div>
+  <div class="ctrl">
+    <input type="range" id="hour" min="0" max="23.75" step="0.25" aria-label="Время суток">
+    <button id="now">Сейчас</button>
+  </div>
+  <div class="marks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<footer>
+  <b>Концепт «Цветение»</b> — дизайн-прототип интернет-магазина «Настенька». Цены, часы работы и названия букетов условные, оплата не подключена, изображения нарисованы кодом и не являются фото товаров.<br>
+  Шрифты: Prata и Golos Text (SIL OFL). <a href="../">← Все экраны и концепты</a>
+</footer>
+
+<div class="proto">Прототип дизайна · цены демо · <a href="../">все варианты</a></div>
+
+<script>
+/* ================= 1. Живой цветок ================= */
+const P = {
+  love:{l1:"#9E0F33",l2:"#C81E48",l3:"#EE5479",core:"#3A0A14",glow:"rgba(216,38,79,.38)",go:"#C81E48",
+        name:"15 красных роз",note:"Классика, в крафте и атласной ленте",price:"3 400 ₽"},
+  mom:{l1:"#E78A63",l2:"#F3AE8B",l3:"#FAD3BC",core:"#B86A2C",glow:"rgba(243,174,139,.32)",go:"#D9774D",
+       name:"Пионовидные розы и эвкалипт",note:"Нежный, долго стоит, без резкого запаха",price:"2 900 ₽"},
+  work:{l1:"#D9D6C3",l2:"#EDEBDD",l3:"#FFFFFF",core:"#8FA352",glow:"rgba(220,230,200,.22)",go:"#6E8A3E",
+        name:"Белые хризантемы в коробке",note:"Строго, к празднику в коллективе",price:"1 800 ₽"},
+  just:{l1:"#E8A90B",l2:"#F4C93C",l3:"#FBE38A",core:"#5E3510",glow:"rgba(244,201,60,.30)",go:"#D3970A",
+        name:"Охапка подсолнухов",note:"Без повода — просто чтобы стало светлее",price:"2 100 ₽"}
+};
+const root=document.documentElement;
+function petalPath(L,W){return `M0 0 C ${W} ${-L*.28}, ${W*.95} ${-L*.82}, 0 ${-L} C ${-W*.95} ${-L*.82}, ${-W} ${-L*.28}, 0 0Z`}
+(function buildFlower(){
+  const layers=[{n:11,L:250,W:92,c:"L1",d:0,rot:0,sw:"sway"},{n:9,L:195,W:78,c:"L2",d:.35,rot:16,sw:"sway b"},{n:7,L:135,W:60,c:"L3",d:.7,rot:8,sw:"sway"},{n:5,L:80,W:40,c:"L3",d:1.0,rot:30,sw:"sway b"}];
+  let h="",k=0;
+  for(const ly of layers){
+    h+=`<g class="${ly.sw}">`;
+    for(let i=0;i<ly.n;i++){
+      const a=ly.rot+i*360/ly.n+(i%2?3:-3), L=ly.L*(0.93+((i*37)%10)/80);
+      h+=`<g class="petal ${ly.c}" style="--a:${a}deg;--d:${(ly.d+i*.05).toFixed(2)}s;--td:${(k++*.025).toFixed(3)}s">
+        <path class="base" d="${petalPath(L,ly.W)}"/>
+        <path d="${petalPath(L,ly.W)}" fill="url(#shade)"/>
+        <path class="vein" d="M0 -6 Q ${ly.W*.08} ${-L*.5} 0 ${-L*.9}"/></g>`;
+    }
+    h+="</g>";
+  }
+  h+=`<circle class="core" r="34" fill="var(--core)"/><circle r="34" fill="url(#coreG)"/>`;
+  for(let i=0;i<22;i++){const a=i*2.4,r=8+((i*13)%20);h+=`<circle cx="${(Math.cos(a)*r).toFixed(1)}" cy="${(Math.sin(a)*r).toFixed(1)}" r="2.6" fill="#F6E7B0" opacity=".85"/>`}
+  document.getElementById("petals").innerHTML=h;
+  const st=document.getElementById("stage");
+  for(let i=0;i<14;i++){const s=document.createElement("i");s.className="pollen";s.style.left=(20+Math.random()*60)+"%";s.style.top=(40+Math.random()*40)+"%";s.style.setProperty("--x",(Math.random()*120-60)+"px");s.style.animationDelay=(Math.random()*9)+"s";st.appendChild(s)}
+})();
+function setOccasion(k){
+  const p=P[k];
+  for(const v of ["l1","l2","l3","core","glow"])root.style.setProperty("--"+v,p[v]);
+  document.getElementById("goBtn").style.background=p.go;
+  document.getElementById("oName").textContent=p.name;
+  document.getElementById("oNote").textContent=p.note;
+  document.getElementById("oPrice").textContent=p.price;
+  document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k===k));
+  document.querySelectorAll(".pollen").forEach(s=>s.style.background=p.l3);
+}
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>setOccasion(c.dataset.k)));
+setOccasion("love");
+const fl=document.getElementById("flower");
+document.getElementById("hero").addEventListener("pointermove",e=>{
+  const r=fl.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;
+  fl.style.transform=`rotateY(${(x*18).toFixed(2)}deg) rotateX(${(-y*18).toFixed(2)}deg)`;
+});
+document.getElementById("hero").addEventListener("pointerleave",()=>fl.style.transform="");
+
+/* ================= 2. Букет по стеблю ================= */
+const bq=document.getElementById("bq");
+const rose=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="27" fill="#B5163E"/><circle r="27" fill="url(#rg)"/>
+  <path d="M-4 2 q4 -10 11 -2 q6 9 -5 15 q-15 4 -18 -10 q-2 -17 16 -21 q20 -3 25 14" fill="none" stroke="#6E0A22" stroke-width="2.6" stroke-linecap="round"/></g>`;
+function chrys(x,y){let h=`<g transform="translate(${x} ${y})">`;for(let i=0;i<26;i++){const a=i*360/26;h+=`<ellipse rx="3.6" ry="17" cy="-13" transform="rotate(${a})" fill="#FBF8EE" stroke="#E2DCC6" stroke-width=".8"/>`}
+  for(let i=0;i<16;i++){const a=i*360/16+11;h+=`<ellipse rx="3" ry="11" cy="-8" transform="rotate(${a})" fill="#F3EFDC"/>`}return h+`<circle r="7" fill="#C9D27A"/></g>`}
+function gyps(x,y,seed){let h=`<g transform="translate(${x} ${y})">`;for(let i=0;i<9;i++){const a=seed+i*.9,r=14+(i*7)%26,px=Math.cos(a)*r,py=Math.sin(a)*r*.7-10;
+  h+=`<path d="M0 30 Q ${px/2} ${py/2+12} ${px.toFixed(1)} ${py.toFixed(1)}" stroke="#7E9461" stroke-width="1" fill="none"/>`;
+  for(let j=0;j<4;j++)h+=`<circle cx="${(px+Math.cos(j*1.7)*4).toFixed(1)}" cy="${(py+Math.sin(j*1.7)*4).toFixed(1)}" r="2.3" fill="#fff"/>`}return h+"</g>"}
+const leaf=(x,y,a,l=70)=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M0 0 C 16 ${-l*.3} 14 ${-l*.8} 0 ${-l} C -14 ${-l*.8} -16 ${-l*.3} 0 0Z" fill="#4F6B3A"/><path transform="translate(${x} ${y}) rotate(${a})" d="M0 0 L0 ${-l*.92}" stroke="#3B5229" stroke-width="1.4"/>`;
+const items=[
+  {at:.02,dx:-260,dy:120,r:-20,svg:`<path d="M60 170 L360 170 L248 470 L172 470Z" fill="#B88D63"/><path d="M60 170 L120 150 L210 175 L300 150 L360 170 L210 200Z" fill="#D4B089"/>`},
+  {at:.12,dx:0,dy:-420,r:0,svg:leaf(150,230,-40,110)+leaf(270,230,40,110)+leaf(210,210,-6,130)+leaf(120,260,-70,80)+leaf(300,260,70,80)},
+  {at:.22,dx:-300,dy:-200,r:-40,svg:rose(165,175)},
+  {at:.27,dx:300,dy:-260,r:40,svg:rose(255,170)},
+  {at:.32,dx:0,dy:-380,r:20,svg:rose(210,135,1.05)},
+  {at:.37,dx:-320,dy:40,r:-30,svg:rose(125,215,.92)},
+  {at:.42,dx:320,dy:40,r:30,svg:rose(295,212,.92)},
+  {at:.50,dx:-320,dy:-120,r:-25,svg:chrys(180,225)},
+  {at:.54,dx:320,dy:-120,r:25,svg:chrys(245,228)},
+  {at:.58,dx:-200,dy:-360,r:-15,svg:chrys(212,190)},
+  {at:.62,dx:200,dy:-360,r:15,svg:chrys(150,140)},
+  {at:.70,dx:0,dy:-420,r:0,svg:gyps(110,160,0)+gyps(305,150,1.3)+gyps(270,110,2.5)+gyps(160,105,4)},
+  {at:.80,dx:-60,dy:-40,r:0,svg:`<path d="M96 300 L324 300 L248 470 L172 470Z" fill="#C9A27A"/><path d="M96 300 L210 470" stroke="#A9825A" stroke-width="2" opacity=".6"/><path d="M324 300 L210 470" stroke="#A9825A" stroke-width="2" opacity=".4"/>`},
+  {at:.86,dx:0,dy:160,r:0,svg:`<g transform="translate(210 400)"><path d="M0 0 C -40 -40 -70 -10 -52 10 C -40 22 -14 10 0 0Z M0 0 C 40 -40 70 -10 52 10 C 40 22 14 10 0 0Z" fill="#8E1B3A"/><path d="M-4 2 L-30 70 L-16 64 L-10 78Z M4 2 L26 72 L14 64 L8 80Z" fill="#7A1631"/><circle r="9" fill="#A8264A"/></g>`}
+];
+bq.innerHTML=`<defs><radialGradient id="rg" cx=".35" cy=".35"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>`+
+  items.map((it,i)=>`<g class="it" id="it${i}">${it.svg}</g>`).join("");
+const lines=[
+  {at:.05,n:"Упаковка: крафт",v:120},
+  {at:.15,n:"Зелень, салал",v:0},
+  {at:.45,n:"Роза красная <small>× 5</small>",v:1500,live:[.22,.45,5]},
+  {at:.65,n:"Хризантема белая <small>× 4</small>",v:800,live:[.50,.65,4]},
+  {at:.73,n:"Гипсофила",v:0},
+  {at:.88,n:"Лента атласная",v:60},
+  {at:.94,n:"Работа флориста",v:200}
+];
+const fmt=v=>v.toLocaleString("ru-RU").replace(/ /g," ")+" ₽";
+document.getElementById("lines").innerHTML=lines.map((l,i)=>`<div class="line" id="ln${i}"><span class="n">${l.n}</span><span class="dots"></span><span class="v">${l.v?fmt(l.v):"входит"}</span></div>`).join("");
+const ease=t=>1-Math.pow(1-t,3), clamp=t=>Math.max(0,Math.min(1,t));
+const build=document.getElementById("build");
+function onScroll(){
+  const r=build.getBoundingClientRect(),p=clamp(-r.top/(r.height-innerHeight));
+  items.forEach((it,i)=>{const t=ease(clamp((p-it.at)/.09)),g=document.getElementById("it"+i);
+    g.setAttribute("transform",`translate(${(it.dx*(1-t)).toFixed(1)} ${(it.dy*(1-t)).toFixed(1)}) rotate(${(it.r*(1-t)).toFixed(1)} 210 300)`);g.style.opacity=t});
+  let sum=0;
+  lines.forEach((l,i)=>{const el=document.getElementById("ln"+i);
+    let on=p>=l.at,v=l.v;
+    if(l.live){const [a,b,n]=l.live,k=Math.min(n,Math.floor(clamp((p-a)/(b-a))*n+(p>=a?1:0)));on=k>0;v=Math.round(l.v/n*k);
+      el.querySelector(".n").innerHTML=l.n.replace(/× \d/,"× "+k);}
+    el.classList.toggle("on",on);if(on){sum+=v;el.querySelector(".v").textContent=l.v?fmt(v):"входит"}});
+  document.getElementById("sum").textContent=fmt(sum);
+  document.getElementById("barI").style.width=(p*100).toFixed(1)+"%";
+  document.getElementById("order").classList.toggle("ready",p>.95);
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+
+/* ================= 3. Витрина по времени ================= */
+const win=document.getElementById("win");
+const BQ=[{n:"Нежность",p:2680,c:["#F3AE8B","#FBF8EE","#C81E48"]},{n:"Утро",p:1900,c:["#FBE38A","#FFFFFF","#F4C93C"]},
+  {n:"Сибирячка",p:3200,c:["#C81E48","#EE5479","#FBF8EE"]},{n:"Подсолнухи",p:2100,c:["#F4C93C","#E8A90B","#F4C93C"]},{n:"Белая ночь",p:4500,c:["#FFFFFF","#EDEBDD","#D9D6C3"]}];
+function mini(x,b,i){let h=`<g transform="translate(${x} 430)">`;
+  for(let s=-3;s<=3;s++)h+=`<path d="M0 0 Q ${s*4} -40 ${s*14} -88" stroke="#4F6B3A" stroke-width="2.4" fill="none"/>`;
+  h+=leaf(-6,-40,-50,40)+leaf(6,-44,50,40);
+  const pos=[[-34,-92],[34,-94],[0,-112],[-18,-130],[20,-128],[-44,-118],[44,-116],[0,-144]];
+  pos.forEach(([px,py],k)=>{const c=b.c[k%3],r=k===7?14:16+((k+i)%3)*2;
+    h+=b.n==="Подсолнухи"?`<circle cx="${px}" cy="${py}" r="${r+2}" fill="${c}"/><circle cx="${px}" cy="${py}" r="${r*.45}" fill="#5E3510"/>`
+      :`<circle cx="${px}" cy="${py}" r="${r}" fill="${c}"/><circle cx="${px-r*.25}" cy="${py-r*.25}" r="${r*.45}" fill="#fff" opacity=".22"/>`});
+  h+=`<path d="M-30 0 L30 0 L24 48 L-24 48Z" fill="rgba(210,230,235,.35)" stroke="rgba(255,255,255,.5)"/>`;
+  h+=`<g transform="translate(-52 58) rotate(-2)"><rect x="0" y="0" width="104" height="42" rx="3" fill="#FFFDF8"/>
+    <text x="8" y="17" font-family="Prata,serif" font-size="13" fill="#231A1E">${b.n}</text><text x="8" y="34" font-family="Golos Text,sans-serif" font-weight="600" font-size="13" fill="#8E1B3A">${fmt(b.p)}</text></g>`;
+  return h+"</g>"}
+win.innerHTML=`<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s0" offset="0"/><stop id="s1" offset="1"/></linearGradient>
+  <radialGradient id="lamp" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#FFD9A0" stop-opacity=".75"/><stop offset=".6" stop-color="#FFB766" stop-opacity=".12"/><stop offset="1" stop-color="#FFB766" stop-opacity="0"/></radialGradient>
+  <clipPath id="glass"><rect x="40" y="30" width="920" height="400"/></clipPath></defs>
+  <rect width="1000" height="560" fill="#3A2A24"/>
+  <g clip-path="url(#glass)">
+    <rect x="40" y="30" width="920" height="400" fill="url(#sky)"/>
+    <g id="stars"></g>
+    <circle id="sun" r="34" fill="#FFE7A3"/>
+    <g id="moon"><circle r="24" fill="#F3EEDC"/><circle cx="10" cy="-6" r="22" fill="url(#sky)"/></g>
+    <g id="town" fill="#1E2A24">
+      <path d="M40 430 L40 350 Q 80 300 110 345 L130 300 L150 345 Q 190 320 220 352 L 230 430Z"/>
+      <rect x="250" y="340" width="70" height="90"/><path d="M244 342 L285 305 L326 342Z"/>
+      <rect x="360" y="355" width="90" height="75"/><path d="M352 357 L405 322 L458 357Z"/>
+      <path d="M500 430 L500 330 Q 520 280 540 330 L 548 300 L 560 330 Q 580 290 600 340 L 606 430Z"/>
+      <rect x="640" y="345" width="80" height="85"/><path d="M632 347 L680 310 L728 347Z"/>
+      <path d="M760 430 L770 320 Q 800 260 830 320 L 840 430Z M850 430 L850 360 Q 900 330 960 360 L960 430Z"/>
+      <g id="lit" fill="#FFCF7A"><rect x="270" y="365" width="14" height="16"/><rect x="380" y="378" width="14" height="16"/><rect x="420" y="378" width="14" height="16"/><rect x="660" y="368" width="14" height="16"/></g>
+    </g>
+    <rect id="night" x="40" y="30" width="920" height="400" fill="#0B0A1A" opacity="0"/>
+    <rect id="lampGlow" x="40" y="30" width="920" height="400" fill="url(#lamp)" opacity="0"/>
+  </g>
+  <g fill="#5A4034"><rect x="40" y="30" width="920" height="10"/><rect x="342" y="30" width="10" height="400"/><rect x="648" y="30" width="10" height="400"/><rect x="40" y="30" width="10" height="400"/><rect x="950" y="30" width="10" height="400"/></g>
+  <g id="lampG" transform="translate(500 30)"><line y2="60" stroke="#2b201b" stroke-width="2"/><path d="M-28 60 L28 60 L16 40 L-16 40Z" fill="#2b201b"/><circle id="bulb" cy="64" r="8" fill="#5a4a3a"/></g>
+  <rect x="20" y="430" width="960" height="22" fill="#6B4B3B"/><rect x="20" y="452" width="960" height="108" fill="#4A3329"/>
+  ${BQ.map((b,i)=>mini(140+i*180,b,i)).join("")}`;
+document.getElementById("shelf").innerHTML=BQ.map(b=>`<div class="card"><b>${b.n}</b><span>${fmt(b.p)} · демо</span></div>`).join("");
+(function(){let h="";for(let i=0;i<70;i++)h+=`<circle cx="${(40+(i*137)%920)}" cy="${(36+(i*71)%240)}" r="${i%5?1:1.8}" fill="#fff"/>`;document.getElementById("stars").innerHTML=h})();
+const SKY=[[0,"#0B1026","#1B1F3D"],[5,"#141A3A","#3B2E55"],[6.5,"#5A6FA8","#F2B38A"],[8,"#8FC0E8","#F6E3C6"],[12,"#5EA6E0","#CDE6F5"],[17,"#7FA9D8","#F4D3A6"],[19,"#3E4B8A","#E9876A"],[20.5,"#1E2550","#6A4470"],[22,"#0E1430","#232A4E"],[24,"#0B1026","#1B1F3D"]];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>"rgb("+hex(a).map((v,i)=>Math.round(v+(hex(b)[i]-v)*t)).join(",")+")";
+const tomskNow=()=>{const d=new Date(),u=d.getUTCHours()+d.getUTCMinutes()/60;return (u+7)%24};
+const hh=h=>String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round((h%1)*60)).padStart(2,"0");
+function setHour(h){
+  let k=0;while(SKY[k+1][0]<=h)k++;const [a,a0,a1]=SKY[k],[b,b0,b1]=SKY[k+1],t=(h-a)/(b-a);
+  document.getElementById("s0").setAttribute("stop-color",mix(a0,b0,t));document.getElementById("s1").setAttribute("stop-color",mix(a1,b1,t));
+  const dark=h<6?1:h<8?1-(h-6)/2:h<18.5?0:h<21?(h-18.5)/2.5:1;
+  const sunT=(h-6)/(21-6),sun=document.getElementById("sun");
+  if(sunT>0&&sunT<1){sun.style.display="";sun.setAttribute("cx",80+sunT*840);sun.setAttribute("cy",380-Math.sin(sunT*Math.PI)*300)}else sun.style.display="none";
+  const mT=((h+3)%24)/9,moon=document.getElementById("moon");
+  moon.style.display=mT<1?"":"none";moon.setAttribute("transform",`translate(${120+mT*760} ${300-Math.sin(mT*Math.PI)*220})`);
+  document.getElementById("stars").style.opacity=dark;
+  document.getElementById("night").setAttribute("opacity",(dark*.35).toFixed(2));
+  document.getElementById("town").setAttribute("fill",mix("#3E5A48","#141A1C",dark));
+  document.getElementById("lit").style.opacity=dark;
+  const lamp=h<8.5||h>=18;document.getElementById("lampGlow").setAttribute("opacity",lamp?.9:0);
+  document.getElementById("bulb").setAttribute("fill",lamp?"#FFE2A8":"#5a4a3a");
+  const open=h>=9&&h<20;
+  document.getElementById("sign").innerHTML=open
+    ?`<b>Открыто</b>до 20:00 · соберём при вас или привезём по селу<br><button>Выбрать с витрины</button>`
+    :`<b>Закрыто до 9:00</b>а заказ можно оставить сейчас — флорист соберёт первым делом утром<br><button>Оставить заказ на утро</button>`;
+  document.getElementById("clock").innerHTML=hh(h)+"<small>томское время · часы работы демо</small>";
+}
+const range=document.getElementById("hour");
+range.addEventListener("input",()=>setHour(+range.value));
+document.getElementById("now").addEventListener("click",()=>{range.value=tomskNow();setHour(tomskNow())});
+const q=new URLSearchParams(location.search).get("h");
+const h0=q!==null?+q:tomskNow();range.value=h0;setHour(h0);
+</script>
+</body>
+</html>

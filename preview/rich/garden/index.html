@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru" data-v="garden">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Настенька — Сад</title>
+<meta name="description" content="Дизайн-прототип главной страницы цветочного магазина «Настенька», вариант «Сад»: живой фон, подбор букета, готовые букеты, конструктор с чеком, доставка.">
+<meta name="theme-color" content="#FAF6F1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../store.css">
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="var(--acc)"><ellipse cx="16" cy="9" rx="5" ry="7"/><ellipse cx="16" cy="9" rx="5" ry="7" transform="rotate(72 16 16)"/><ellipse cx="16" cy="9" rx="5" ry="7" transform="rotate(144 16 16)"/><ellipse cx="16" cy="9" rx="5" ry="7" transform="rotate(216 16 16)"/><ellipse cx="16" cy="9" rx="5" ry="7" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="3.6" fill="var(--hero)"/></svg>настенька</a>
+    <nav class="nav" aria-label="Разделы"><a href="#ready">Готовые</a><a href="#build">Собрать свой</a><a href="#how">Как заказать</a><a href="#delivery">Доставка</a></nav>
+    <span class="sp"></span>
+    <a class="cart" href="#ready" aria-label="Корзина"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Корзина <b>0</b></a>
+  </div>
+</header>
+
+<section class="hero" id="top" data-bg="garden">
+  <div class="wrap">
+    <span class="badge"><i></i>с. Александровское · сегодня соберём до 19:00</span>
+    <h1>Соберём букет <em>к сегодняшнему вечеру.</em></h1>
+    <p class="lede">Семейная цветочная мастерская. Готовые букеты забирайте сразу, остальные флорист соберёт под вас — и в чеке видна цена каждого цветка.</p>
+    <form class="finder" id="find">
+      <div class="frow">
+        <label class="fld"><span>Повод</span>
+          <select id="occ"><option value="all">Любой</option><option value="birthday">День рождения</option><option value="mom">Для мамы</option><option value="love">Любимой</option></select></label>
+        <label class="fld"><span>Бюджет</span>
+          <select id="bud"><option value="any">Не важно</option><option value="2000">До 2 000 ₽</option><option value="3000">До 3 000 ₽</option><option value="4000">До 4 000 ₽</option></select></label>
+        <div class="fld when"><span>Когда</span><div class="seg3"><button type="button" aria-pressed="true">Сегодня</button><button type="button" aria-pressed="false">Завтра</button><button type="button" aria-pressed="false">Позже</button></div></div>
+        <button class="cta" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Подобрать</button>
+      </div>
+      <div class="quick">Быстро: <button type="button" data-f="ready" aria-pressed="false">Готово сейчас · 5</button><button type="button" data-f="budget" aria-pressed="false">До 2 500 ₽</button><button type="button" data-f="mom" aria-pressed="false">Для мамы</button><button type="button" data-f="love" aria-pressed="false">Любимой</button></div>
+    </form>
+    <div class="facts">
+      <div><b>15 мин</b><span>резерв готового букета</span></div>
+      <div><b>от 60 мин</b><span>сборка под заказ</span></div>
+      <div><b>250 ₽</b><span>доставка по селу</span></div>
+    </div>
+  </div>
+  <svg class="curve" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 L0 60 Q720 -30 1440 60 L1440 90 Z" fill="var(--page)"/></svg>
+</section>
+
+<main>
+  <section class="sec" id="ready">
+    <div class="wrap">
+      <div class="sh rv"><div><span class="kicker">На столе сейчас</span><h2>Готово — <em>забирайте за 15 минут</em></h2></div><span class="sp"></span><div class="arrows"><button type="button" data-arrow="-1" aria-label="Назад">←</button><button type="button" data-arrow="1" aria-label="Вперёд">→</button></div></div>
+      <div class="filters rv"><button type="button" data-f="ready" aria-pressed="true">Готово сейчас</button><button type="button" data-f="order" aria-pressed="false">Под заказ</button><button type="button" data-f="birthday" aria-pressed="false">День рождения</button><button type="button" data-f="mom" aria-pressed="false">Для мамы</button><button type="button" data-f="love" aria-pressed="false">Любимой</button><button type="button" data-f="all" aria-pressed="false">Все</button></div>
+      <div class="rail rv" id="rail"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="build" style="padding-top:0">
+    <div class="wrap builder">
+      <div class="stage rv"><div id="stage" style="position:absolute;inset:0"></div><div class="tagp"><small>Нежность</small><b id="stagePrice">2 680 ₽</b></div></div>
+      <div class="opt rv">
+        <span class="kicker">Соберите свой</span>
+        <h3>Нежность — по вашим цветам</h3>
+        <p class="sub">Выберите оттенки — букет и цена меняются сразу. Флорист проверит наличие и подтвердит, только потом оплата.</p>
+        <div class="grp"><div class="gt">Розы × 5 <span>от 280 ₽ за штуку</span></div><div class="sw" id="swR"></div></div>
+        <div class="grp"><div class="gt">Хризантемы × 4 <span>от 200 ₽ за штуку</span></div><div class="sw" id="swC"></div></div>
+        <div class="grp" style="display:flex;justify-content:space-between;align-items:center"><b>Сколько букетов</b><span class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><b id="qn">1</b><button type="button" data-q="1" aria-label="Больше">+</button></span></div>
+        <div class="receipt" id="rcp"></div>
+        <button class="big-btn" type="button" id="bbtn">Отправить флористу</button>
+        <p class="note">Деньги не спишутся, пока флорист не подтвердит. Если какого-то цвета не хватит — предложит замену.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="how" style="background:var(--tint)">
+    <div class="wrap">
+      <div class="sh rv"><div><span class="kicker">Как заказать</span><h2>Платите, <em>когда букет точно будет</em></h2></div></div>
+      <div class="steps">
+        <div class="step rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10Z"/></svg></span><h3>Выберите букет</h3><p>Готовый со стола, типовой по рецепту или свой — по описанию и бюджету.</p></div>
+        <div class="step rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 4 4 10-10"/></svg></span><h3>Флорист подтвердит</h3><p>Проверит наличие цветов. Если чего-то нет — предложит замену, вы решите.</p></div>
+        <div class="step rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><h3>Оплата по ссылке</h3><p>На странице заказа. Готовые букеты держим за вами 15 минут.</p></div>
+        <div class="step rv"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="4"/><path d="M4 7h3l2-3h6l2 3h3v13H4Z"/></svg></span><h3>Фото перед выдачей</h3><p>Пришлём фото собранного букета. Заберёте сами или привезём.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="delivery">
+    <div class="wrap">
+      <div class="sh rv"><div><span class="kicker">Доставка</span><h2>По Александровскому — <em>250 ₽</em></h2></div><span class="sp"></span><p>Курьер везёт в выбранный интервал. Самовывоз — бесплатно, ул. Советская.</p></div>
+      <div class="deliv">
+        <div class="dcard rv">
+          <h3>Когда удобно?</h3>
+          <p class="note" style="margin:0">Сегодня, ср 9 декабря</p>
+          <div class="slots"><button type="button" disabled>10–12<small>прошло</small></button><button type="button" aria-pressed="false">14–16<small>свободно</small></button><button type="button" aria-pressed="true">16–18<small>2 места</small></button><button type="button" disabled>18–20<small>занято</small></button></div>
+          <p class="note">Точное время курьера внутри интервала не гарантируем — позвоним перед выездом.</p>
+        </div>
+        <div class="dcard rv">
+          <h3>Где ваш заказ</h3>
+          <p class="note" style="margin:0">Так выглядит страница заказа Н-000004</p>
+          <ol class="track">
+            <li class="ok"><div><b>Принят</b><small>Нежность × 1</small></div><time>09:40</time></li>
+            <li class="ok"><div><b>Флорист подтвердил</b><small>розы красные, хризантемы белые</small></div><time>10:05</time></li>
+            <li class="ok"><div><b>Оплачен</b><small>2 680 ₽</small></div><time>10:12</time></li>
+            <li class="now"><div><b>Собирается</b><small>фото пришлём, как будет готов</small></div><time>сейчас</time></li>
+            <li><div><b>В пути</b><small>интервал 16–18</small></div><time></time></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="final rv" >
+        <span class="glow" aria-hidden="true"></span>
+        <h2>Не знаете, что выбрать?</h2>
+        <p>Опишите повод и бюджет — флорист предложит состав и пришлёт цену. Платить ничего не нужно, пока не согласитесь.</p>
+        <button class="cta" type="button">Индивидуальный заказ →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Настенька</b> · цветочная мастерская · с. Александровское, Томская обл.</div>
+    <div>Ежедневно 9:00–20:00 · Политика ПДн · Оферта · Возврат</div>
+  </div>
+</footer>
+<span class="demo">Дизайн-прототип · цены демо · <a href="../index.html">все варианты</a></span>
+<script src="../store.js"></script>
+<script src="../bg-garden.js"></script>
+</body>
+</html>
