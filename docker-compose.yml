@@ -1,0 +1,66 @@
+# Развёртывание на одном VPS: PostgreSQL + приложение + Caddy (HTTPS) + планировщик.
+# Перед запуском: cp .env.example .env.production и заполнить все ТРЕБУЕТ_ЗАПОЛНЕНИЯ;
+# в файле .env рядом с этим файлом задать POSTGRES_PASSWORD и SITE_DOMAIN.
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nastenka
+      POSTGRES_USER: nastenka
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nastenka -d nastenka"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_IMAGES_BASE_URL: ${NEXT_PUBLIC_IMAGES_BASE_URL:-}
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      DATABASE_URL: postgresql://nastenka:${POSTGRES_PASSWORD}@db:5432/nastenka?schema=public
+      NODE_ENV: production
+    volumes:
+      - uploads:/app/var/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Фоновые задачи: раз в минуту — истечение резервов/оплат и Telegram, раз в 6 часов — слоты доставки
+  cron:
+    image: curlimages/curl:8.11.1
+    restart: unless-stopped
+    env_file: .env.production
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        i=0
+        while true; do
+          curl -fsS -X POST -H "Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/minute >/dev/null || echo "cron minute failed"
+          if [ $$((i % 360)) -eq 0 ]; then curl -fsS -X POST -H "Authorization: Bearer $$CRON_SECRET" http://app:3000/api/cron/daily >/dev/null || echo "cron daily failed"; fi
+          i=$$((i + 1))
+          sleep 60
+        done
+    depends_on: [app]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?задайте SITE_DOMAIN (домен магазина)}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on: [app]
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:

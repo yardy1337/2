@@ -5,6 +5,7 @@ import { releaseReservations, type StockLine } from "../inventory/ready";
 import { releaseSlotForOrder } from "../delivery/slots";
 import { notifyCustomer } from "../notifications";
 import { transitionOrder, type Actor } from "./transition";
+import { sessionSecret } from "@/server/env";
 
 export interface ItemSnapshot {
   name: string;
@@ -28,9 +29,7 @@ export function formatOrderNumber(n: number) {
  * в БД хранится только SHA-256 токена.
  */
 export function deriveAccessToken(idempotencyKey: string) {
-  const secret = process.env.SESSION_SECRET;
-  if (!secret || secret.length < 16) throw new Error("SESSION_SECRET не задан или слишком короткий");
-  return hmac(secret, "order-access:" + idempotencyKey);
+  return hmac(sessionSecret(), "order-access:" + idempotencyKey);
 }
 
 export function tokenHash(token: string) {

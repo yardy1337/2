@@ -5,6 +5,7 @@ import { AppError } from "@/lib/errors";
 import { randomToken, sha256 } from "@/lib/tokens";
 import { prisma } from "../db";
 import type { Role } from "@/generated/prisma/enums";
+import { ipFromHeaders } from "@/server/http/api";
 
 const SESSION_HOURS = 12;
 export const SESSION_COOKIE = process.env.NODE_ENV === "production" ? "__Host-nsess" : "nsess";
@@ -24,7 +25,7 @@ export async function createSession(userId: string) {
       tokenHash: sha256(token),
       userId,
       expiresAt: new Date(Date.now() + SESSION_HOURS * 3600000),
-      ip: h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? null,
+      ip: ipFromHeaders(h),
       userAgent: h.get("user-agent")?.slice(0, 300) ?? null,
     },
   });

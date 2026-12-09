@@ -11,3 +11,5 @@ var/
 *.log
 .DS_Store
 src/generated/
+backups/
+*.tsbuildinfo

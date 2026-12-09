@@ -2,6 +2,7 @@ import "server-only";
 import { prisma } from "../db";
 import { hmac, safeEqual } from "@/lib/tokens";
 import { tokenHash } from "./common";
+import { sessionSecret } from "@/server/env";
 
 const TOKEN_RE = /^[a-f0-9]{64}$/;
 
@@ -14,7 +15,7 @@ export async function findOrderIdByToken(token: string): Promise<string | null> 
 
 /** Подпись cookie «телефон подтверждён» для показа полных персональных данных. */
 export function phoneProofValue(orderId: string, expiresAtMs: number) {
-  return `${expiresAtMs}.${hmac(process.env.SESSION_SECRET!, `phone-proof:${orderId}:${expiresAtMs}`)}`;
+  return `${expiresAtMs}.${hmac(sessionSecret(), `phone-proof:${orderId}:${expiresAtMs}`)}`;
 }
 
 export function verifyPhoneProof(orderId: string, value: string | undefined): boolean {
@@ -22,7 +23,7 @@ export function verifyPhoneProof(orderId: string, value: string | undefined): bo
   const [exp, sig] = value.split(".");
   const expMs = Number(exp);
   if (!expMs || expMs < Date.now()) return false;
-  return safeEqual(sig ?? "", hmac(process.env.SESSION_SECRET!, `phone-proof:${orderId}:${expMs}`));
+  return safeEqual(sig ?? "", hmac(sessionSecret(), `phone-proof:${orderId}:${expMs}`));
 }
 
 export function phoneLast4Matches(phone: string, last4: string) {
