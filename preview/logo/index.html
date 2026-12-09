@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0908">
+<title>Логотип «Настенька» — знак и правила</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Cormorant;font-weight:500;font-display:block;src:url(../alenkiy/fonts/cormorant-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Cormorant;font-weight:500;font-display:block;src:url(../alenkiy/fonts/cormorant-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cormorant;font-style:italic;font-weight:500;font-display:block;src:url(../alenkiy/fonts/cormorant-cyrillic-500-italic.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Cormorant SC";font-weight:500;font-display:block;src:url(../alenkiy/fonts/cormorant-sc-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0400-045F}
+@font-face{font-family:"Cormorant SC";font-weight:500;font-display:block;src:url(../alenkiy/fonts/cormorant-sc-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:Golos;font-weight:400;font-display:swap;src:url(../alenkiy/fonts/golos-text-cyrillic-400-normal.woff2) format("woff2")}
+:root{--lac:#0B0908;--lac2:#14100E;--gold:#C9A55A;--gold2:#E8CF8E;--red:#B3121F;--cream:#F2E8D8;--soft:#A39684}
+*{box-sizing:border-box;margin:0}
+html{background:var(--lac);overscroll-behavior-y:none}
+body{color:var(--cream);font:400 16px/1.6 Golos,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold2)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:calc(env(safe-area-inset-top) + 18px) 0 18px;border-bottom:1px solid #c9a55a33}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header a{font:500 15px "Cormorant SC",serif;letter-spacing:.12em;text-decoration:none}
+.hero{text-align:center;padding:72px 0 56px}
+.hero img{width:min(420px,80vw);height:auto}
+.kick{font:500 13px "Cormorant SC",serif;letter-spacing:.3em;color:var(--gold);text-transform:uppercase}
+h1,h2{font-family:Cormorant,serif;font-weight:500;line-height:1.1}
+h1{font-size:clamp(34px,5vw,56px);margin:18px 0 10px}
+h2{font-size:clamp(28px,3.6vw,40px);margin:8px 0 14px}
+.lead{color:var(--soft);max-width:640px;margin:0 auto;font-size:17px}
+section{padding:64px 0;border-top:1px solid #c9a55a22}
+.band{height:28px;background:url(band.svg) repeat-x center/auto 28px;opacity:.9}
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:1fr 1fr}@media(max-width:700px){.g2{grid-template-columns:1fr}}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.tile{border-radius:2px;display:grid;place-items:center;padding:40px 24px;min-height:300px;position:relative}
+.tile img{max-width:100%;height:auto}
+.tile .cap{position:absolute;left:16px;bottom:12px;font-size:12px;letter-spacing:.08em;opacity:.7}
+.t-lac{background:var(--lac2);outline:1px solid #c9a55a33}
+.t-cream{background:var(--cream);color:#2a1f18}
+.t-red{background:radial-gradient(120% 90% at 50% 30%,#c8192a,#7d0c15)}
+.t-photo{background:#000 url(rose-red-s.webp) center/cover;min-height:380px}
+.t-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(#0b090855,#0b0908cc)}
+.t-photo img{position:relative}
+.parts{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:40px;align-items:center}
+@media(max-width:760px){.parts{grid-template-columns:1fr}}
+.parts ol{padding-left:0;list-style:none;counter-reset:p}
+.parts li{counter-increment:p;padding:14px 0 14px 52px;position:relative;border-bottom:1px solid #c9a55a22;color:var(--soft)}
+.parts li b{color:var(--cream);font-weight:500;display:block;font-family:Cormorant,serif;font-size:22px}
+.parts li::before{content:counter(p,upper-roman);position:absolute;left:0;top:16px;font:500 20px Cormorant,serif;color:var(--gold)}
+.icons{display:flex;flex-wrap:wrap;align-items:flex-end;gap:28px}
+.icons figure{text-align:center;font-size:12px;color:var(--soft)}
+.icons img{display:block;margin:0 auto 8px;border-radius:22%}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.sw div{border-radius:2px;padding:80px 14px 12px;font-size:13px;outline:1px solid #c9a55a33}
+.sw b{display:block;font:500 18px Cormorant,serif}
+.mock{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;align-items:center}
+.card{aspect-ratio:1.75;background:var(--lac2);display:grid;place-items:center;outline:1px solid #c9a55a44;box-shadow:0 30px 60px #0008}
+.card.back{background:var(--cream);color:#2a1f18;padding:22px;place-items:end start;font-size:13px}
+.tag{aspect-ratio:.6;max-width:220px;margin:0 auto;background:var(--red);border-radius:6px 6px 2px 2px;display:grid;place-items:center;padding:24px;position:relative;box-shadow:0 30px 60px #0008}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--lac);box-shadow:0 0 0 2px var(--gold)}
+.phone{width:190px;margin:0 auto;aspect-ratio:9/19.5;border-radius:36px;background:#050404;padding:10px;outline:2px solid #2a221d;box-shadow:0 30px 60px #0008}
+.phone>div{height:100%;border-radius:28px;background:linear-gradient(160deg,#2c1c18,#0b0908);display:grid;grid-template-columns:repeat(4,1fr);align-content:start;gap:16px 10px;padding:56px 14px}
+.phone i{aspect-ratio:1;border-radius:22%;background:#ffffff14}
+.phone img{width:100%;border-radius:22%}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+footer{padding:40px 0 calc(40px + env(safe-area-inset-bottom));color:var(--soft);font-size:13px;border-top:1px solid #c9a55a22}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="../">← Превью «Настеньки»</a><a href="../alenkiy/">Концепт сайта</a></div></header>
+
+<div class="hero wrap">
+  <img src="logo-v.svg" alt="Логотип «Настенька» — цветочная лавка">
+  <p class="kick" style="margin-top:36px">Фирменный знак</p>
+  <h1>Купавка под кокошником</h1>
+  <p class="lead">Аленький цветочек — тот самый, за которым отец ездил «за тридевять земель» для Настеньки, — стоит под стрельчатой аркой-кокошником с жемчужной обнизью. Золото, киноварь и чёрный лак, как в хохломе и палехе, но нарисовано тонко, без лубочности.</p>
+</div>
+<div class="band"></div>
+
+<section><div class="wrap parts">
+  <img src="mark.svg" alt="Знак" style="width:100%;height:auto">
+  <div>
+    <p class="kick">Из чего собран знак</p>
+    <h2>Три мотива — одна история</h2>
+    <ol>
+      <li><b>Кокошник</b>Стрельчатая арка — силуэт девичьего венца. Это и Настенька, и «окно терема», из которого она ждёт.</li>
+      <li><b>Жемчужная обнизь</b>Ряд жемчуга по дуге — как на праздничном кокошнике. Даёт знаку дорогую, «ювелирную» фактуру.</li>
+      <li><b>Аленький цветочек</b>Купавка из хохломской росписи, киноварь с глубокой тенью — единственное красное пятно, на нём держится взгляд.</li>
+      <li><b>Шрифт</b>Cormorant SC — антиква с высоким контрастом и капителью: звучит как вывеска старой лавки, но читается в 2026 году.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kick">Основные версии</p>
+  <h2>На лаке, на бумаге, на киновари</h2>
+  <div class="grid g2">
+    <div class="tile t-lac"><img src="logo-v.svg" alt="" width="360"><span class="cap">Основная · на чёрном лаке</span></div>
+    <div class="tile t-cream"><img src="logo-v-dark.svg" alt="" width="360"><span class="cap">На светлой бумаге</span></div>
+    <div class="tile t-red"><img src="logo-v-cream.svg" alt="" width="360"><span class="cap">Одноцветная · тиснение, штамп</span></div>
+    <div class="tile t-photo"><img src="logo-v.svg" alt="" width="360"><span class="cap" style="z-index:1">Поверх фотографии</span></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="tile t-lac" style="min-height:180px"><img src="logo-h.svg" alt="" width="640"><span class="cap">Горизонтальная · шапка сайта, вывеска</span></div>
+    <div class="tile t-cream" style="min-height:180px"><img src="logo-h-dark.svg" alt="" width="640"><span class="cap">Горизонтальная на светлом</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kick">Знак отдельно</p>
+  <h2>Иконка приложения и фавикон</h2>
+  <div class="grid g3">
+    <div class="tile t-lac"><img src="mark.svg" alt="" width="160"><span class="cap">Полный знак</span></div>
+    <div class="tile t-cream"><img src="mark-dark.svg" alt="" width="160"><span class="cap">На светлом</span></div>
+    <div class="tile t-red"><img src="mark-cream.svg" alt="" width="160"><span class="cap">Одноцветный</span></div>
+  </div>
+  <div class="icons" style="margin-top:36px">
+    <figure><img src="icon-512.png" width="180" height="180" alt="">Иконка на телефоне</figure>
+    <figure><img src="apple-touch-icon.png" width="96" height="96" alt="">iOS</figure>
+    <figure><img src="icon.svg" width="48" height="48" alt="">48 px</figure>
+    <figure><img src="icon.svg" width="32" height="32" alt="">32 px</figure>
+    <figure><img src="icon.svg" width="16" height="16" alt="" style="border-radius:3px">16 px</figure>
+  </div>
+  <p class="note">Для маленьких размеров есть упрощённый знак: без жемчуга и мелких прожилок, чтобы цветок читался даже во вкладке браузера.</p>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kick">Как это выглядит в жизни</p>
+  <h2>Визитка, бирка на букет, телефон</h2>
+  <div class="mock">
+    <div class="card"><img src="logo-h.svg" alt="" width="250"></div>
+    <div class="card back"><div><b style="font:500 20px Cormorant,serif">Цветочная лавка «Настенька»</b><br>с. Александровское · телефон ТРЕБУЕТ_ЗАПОЛНЕНИЯ</div></div>
+    <div class="tag"><img src="mark-cream.svg" alt="" width="110"></div>
+    <div class="phone"><div><img src="icon-512.png" alt=""><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="kick">Цвета</p>
+  <h2>Лак, золото, киноварь</h2>
+  <div class="sw">
+    <div style="background:#0B0908"><b>Чёрный лак</b>#0B0908</div>
+    <div style="background:#C9A55A;color:#1c140c"><b>Сусальное золото</b>#C9A55A</div>
+    <div style="background:#E8CF8E;color:#1c140c"><b>Светлое золото</b>#E8CF8E</div>
+    <div style="background:#B3121F"><b>Киноварь</b>#B3121F</div>
+    <div style="background:#F2E8D8;color:#2a1f18"><b>Сливочная бумага</b>#F2E8D8</div>
+  </div>
+  <p class="note">Знак нарисован с нуля, в векторе (SVG), и масштабируется без потерь — от фавикона до вывески над входом. Шрифты Cormorant и Golos — под открытой лицензией OFL.</p>
+</div></section>
+
+<footer><div class="wrap">Дизайн-превью. Реквизиты на макетах — заглушки, их нужно заполнить. <a href="../">Все экраны →</a></div></footer>
+</body>
+</html>
