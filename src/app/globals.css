@@ -13,8 +13,15 @@
   --color-sage: #6f8a74;
   --color-warn: #a8742a;
   --color-danger: #a6403a;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-golos), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-serif: "Georgia", "Times New Roman", serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-caps: var(--font-cormorant-sc), Georgia, serif;
+  --color-gold: #c9a55a;
+  --color-gold-2: #e8cf8e;
+  --color-lac: #0b0908;
+  --color-lac-2: #14100e;
+  --color-lac-3: #1c1613;
   --radius-card: 1.25rem;
 }
 
@@ -74,4 +81,84 @@ textarea.field { @apply py-3; }
 }
 @utility muted {
   @apply text-ink-soft;
+}
+
+/* ───────────── Магазин: «Аленький цветочек» — чёрный лак, сусальное золото, киноварь ─────────────
+   Тема включается классом .lac на обёртке витрины. Панель магазина остаётся светлой. */
+.lac {
+  --color-cream: #0b0908;
+  --color-sand: #1c1613;
+  --color-linen: rgb(201 165 90 / 0.2);
+  --color-stone: #7d7266;
+  --color-ink: #f2e8d8;
+  --color-ink-soft: #a39684;
+  --color-accent: #b3121f;
+  --color-accent-dark: #d7263d;
+  --color-sage: #a3bd8e;
+  --color-warn: #e2b55a;
+  --color-danger: #f07272;
+  --color-white: #14100e;
+  --radius-card: 2px;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+html:has(.lac),
+html:has(.lac) body {
+  background: #0b0908;
+  overscroll-behavior-y: none;
+  color-scheme: dark;
+}
+.lac ::selection { background: rgb(179 18 31 / 0.6); color: #fff; }
+.lac :focus-visible { outline-color: var(--color-gold); }
+.lac .btn-primary { color: #fff; box-shadow: 0 14px 34px -16px rgb(215 38 61 / 0.75); }
+.lac .btn-primary:hover { background: #d7263d; }
+.lac .btn-secondary { background: transparent; border-color: rgb(201 165 90 / 0.35); }
+.lac .btn-secondary:hover { background: rgb(201 165 90 / 0.08); }
+.lac .card { border-color: rgb(201 165 90 / 0.16); }
+.lac .field { background: #14100e; border-color: rgb(201 165 90 / 0.22); color: var(--color-ink); }
+.lac .field:focus { border-color: var(--color-gold-2); }
+.lac select.field option { background: #14100e; color: #f2e8d8; }
+.lac .h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.25rem, 4.6vw, 3.6rem); line-height: 1; letter-spacing: -0.01em; }
+.lac .h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.05; }
+.lac .label { color: var(--color-ink-soft); }
+.lac .text-white { color: #fff; }
+.lac .bg-ink.text-white,
+.lac .bg-ink .text-white { color: #0b0908; }
+
+@utility font-display { font-family: var(--font-display); }
+@utility caps {
+  font-family: var(--font-caps);
+  letter-spacing: 0.14em;
+  text-transform: lowercase;
+  color: var(--color-gold);
+}
+@utility gold-text {
+  background: linear-gradient(100deg, #8a6a2b 0%, #e9cf8b 38%, #b48d3e 62%, #f1dda2 82%, #9c7a35 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+@utility orn-band {
+  height: 44px;
+  border-block: 1px solid rgb(201 165 90 / 0.25);
+  background: url("/brand/band.svg") repeat-x center;
+  opacity: 0.85;
+}
+@utility reveal {
+  animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes breathe {
+  to { transform: scale(1.1) translate3d(-1.5%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lac *, .lac *::before, .lac *::after { animation: none !important; transition-duration: 0s !important; }
 }

@@ -100,7 +100,7 @@ async function main() {
         slug: s.slug, type: "STANDARD", name: s.name, description: s.desc + " Цены демонстрационные.", laborPriceKop: rub(s.labor), prepMinutes: s.prep ?? 90,
         isPremium: !!s.premium, isPopular: !!s.popular, purposes: s.purposes, status: "PUBLISHED", isDemo: true, isExamplePhoto: true,
         categories: { create: s.cats.map((c) => ({ categoryId: cat[c] })) },
-        images: { create: [{ storageKey: `static:/demo/${s.img}.svg`, isMain: true }] },
+        images: { create: [{ storageKey: `static:/demo/${s.slug}.webp`, isMain: true }] },
         components: { create: [{ name: s.cats.includes("baskets") ? "Корзина" : "Упаковка", kind: "PACKAGING", retailPriceKop: rub(s.pack) }, { name: "Лента", kind: "RIBBON", retailPriceKop: rub(30) }] },
       },
     });
@@ -123,12 +123,12 @@ async function main() {
     ["ready-korzinka", "Корзинка «Уют»", "герберы, хризантемы, зелень", 3900, 1, "basket-2"],
     ["ready-eustoma", "Эустома и розы", "эустома × 5, розы кремовые × 5", 3500, 1, "bouquet-3"],
   ] as const;
-  for (const [slug, name, comp, price, qty, img] of ready) {
+  for (const [slug, name, comp, price, qty] of ready) {
     productIds[slug] = (await prisma.product.create({
       data: {
         slug, type: "READY", name, shortComposition: comp, description: `Собран и ждёт в магазине. Состав: ${comp}. Цена демонстрационная.`, basePriceKop: rub(price), prepMinutes: 0,
         status: "PUBLISHED", isDemo: true, categories: { create: [{ categoryId: cat.ready }, ...(slug === "ready-korzinka" ? [{ categoryId: cat.baskets }] : [])] },
-        images: { create: [{ storageKey: `static:/demo/${img}.svg`, isMain: true }] }, inventory: { create: { quantityAvailable: qty } },
+        images: { create: [{ storageKey: `static:/demo/${slug}.webp`, isMain: true }] }, inventory: { create: { quantityAvailable: qty } },
       },
     })).id;
   }
@@ -138,12 +138,12 @@ async function main() {
     ["mishka", "Плюшевый медведь", 1200, "gift-1"], ["konfety", "Конфеты в коробке", 650, "gift-2"], ["chai", "Подарочный чай", 450, "gift-3"],
     ["otkrytka", "Открытка", 100, "gift-2"], ["fikus", "Фикус в горшке", 1500, "plant-1"],
   ] as const;
-  for (const [slug, name, price, img] of addons) {
+  for (const [slug, name, price] of addons) {
     productIds[slug] = (await prisma.product.create({
       data: {
         slug, type: "ADDON", name, basePriceKop: rub(price), status: "PUBLISHED", isDemo: true, prepMinutes: 0, description: "Цена демонстрационная.",
         categories: { create: [{ categoryId: slug === "fikus" ? cat.plants : cat.gifts }, ...(slug === "mishka" || slug === "konfety" ? [{ categoryId: cat["gift-sets"] }] : [])] },
-        images: { create: [{ storageKey: `static:/demo/${img}.svg`, isMain: true }] },
+        images: { create: [{ storageKey: `static:/demo/${slug}.svg`, isMain: true }] },
       },
     })).id;
   }

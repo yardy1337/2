@@ -1,4 +1,5 @@
 import "server-only";
+import { parseQuery } from "@/lib/search";
 import { prisma } from "../db";
 import { getSettings } from "../settings";
 import { computeRecipeAvailability, availableVariantsFor } from "../pricing/availability";
@@ -99,7 +100,20 @@ export async function listCatalog(f: CatalogFilters = {}): Promise<CatalogCard[]
   if (f.flower) where.ingredients = { some: { flowerTypeId: f.flower } };
   if (f.purpose) where.purposes = { has: f.purpose };
   if (f.popular) where.isPopular = true;
-  if (f.q) where.name = { contains: f.q, mode: "insensitive" };
+  if (f.q) {
+    // Каждое слово должно найтись хотя бы в одном поле: название, описание, состав, цветы рецепта
+    const { stems, maxRub } = parseQuery(f.q);
+    if (stems.length)
+      where.AND = stems.map((t) => ({
+        OR: [
+          { name: { contains: t, mode: "insensitive" as const } },
+          { description: { contains: t, mode: "insensitive" as const } },
+          { shortComposition: { contains: t, mode: "insensitive" as const } },
+          { ingredients: { some: { flowerType: { name: { contains: t, mode: "insensitive" as const } } } } },
+        ],
+      }));
+    if (maxRub && f.maxKop == null) f = { ...f, maxKop: maxRub * 100 };
+  }
   const rows = await prisma.product.findMany({ where, include: productInclude, orderBy: { createdAt: "desc" } });
   let cards = rows.map((p) => toCard(p, variants));
   // ТЗ §4.3: поведение недоступного типового букета задаёт администратор

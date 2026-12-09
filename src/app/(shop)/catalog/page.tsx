@@ -20,6 +20,7 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
     purpose: one(sp.purpose),
     onlyAvailable: one(sp.available) === "1",
     popular: one(sp.popular) === "1",
+    q: one(sp.q)?.slice(0, 200),
     sort: (one(sp.sort) as "price_asc" | "price_desc" | undefined) ?? undefined,
   } as const;
   const [items, cats, flowers] = await Promise.all([listCatalog(f), listCategories(), listFlowerTypes()]);
@@ -27,7 +28,11 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
   const activeCat = cats.find((c) => c.slug === f.category);
   return (
     <div className="flex flex-col gap-5">
-      <h1 className="h1">{activeCat?.name ?? (f.type === "READY" ? "Готовые букеты" : f.type === "STANDARD" ? "Букеты на заказ" : f.type === "ADDON" ? "Подарки" : "Каталог")}</h1>
+      <div>
+        <p className="caps text-[14px]">{f.q ? "подбор" : "лавка"}</p>
+        <h1 className="h1 mt-2">{f.q ? <>«{f.q}»</> : activeCat?.name ?? (f.type === "READY" ? "Готовые букеты" : f.type === "STANDARD" ? "Букеты на заказ" : f.type === "ADDON" ? "Подарки" : f.purpose ? `Повод: ${f.purpose}` : "Каталог")}</h1>
+        {f.q && <p className="text-ink-soft mt-2 text-sm">Нашли {items.length} {plural(items.length)}. <Link href="/catalog" className="underline underline-offset-4">Показать всё</Link></p>}
+      </div>
       <div className="-mx-4 px-4 overflow-x-auto">
         <div className="flex gap-2 w-max pb-1">
           <Link href="/catalog" className={`chip !text-sm !py-2 !px-4 border ${!f.category && !f.type ? "bg-ink text-white border-ink" : "bg-white border-linen"}`}>Все</Link>
@@ -45,6 +50,7 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
         <form className="mt-4 grid gap-3 sm:grid-cols-3" action="/catalog">
           {f.category && <input type="hidden" name="category" value={f.category} />}
           {f.type && <input type="hidden" name="type" value={f.type} />}
+          {f.q && <input type="hidden" name="q" value={f.q} />}
           <div className="grid grid-cols-2 gap-2">
             <label><span className="label">Цена от, ₽</span><input className="field" name="min" inputMode="numeric" defaultValue={one(sp.min)} /></label>
             <label><span className="label">до, ₽</span><input className="field" name="max" inputMode="numeric" defaultValue={one(sp.max)} /></label>
@@ -82,4 +88,11 @@ export default async function Catalog({ searchParams }: { searchParams: Promise<
       )}
     </div>
   );
+}
+
+function plural(n: number) {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return "позицию";
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return "позиции";
+  return "позиций";
 }

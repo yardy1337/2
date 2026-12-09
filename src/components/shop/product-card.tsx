@@ -15,26 +15,40 @@ export function ProductCard({ p }: { p: CatalogCard }) {
   const [tone, label] = AV[p.availability];
   const off = p.availability === "UNAVAILABLE" || p.availability === "SOLD_OUT";
   return (
-    <Link href={`/product/${p.slug}`} className={`card overflow-hidden flex flex-col group ${off ? "opacity-70" : ""}`}>
-      <div className="relative aspect-square">
-        <ProductImage k={p.imageKey} alt={p.name} className="w-full h-full group-hover:scale-[1.02] transition-transform" />
-        <div className="absolute top-2 left-2 flex gap-1 flex-wrap">
+    <Link href={`/product/${p.slug}`} className={`group flex flex-col min-w-0 ${off ? "opacity-60" : ""}`}>
+      <div className="relative aspect-[4/5] overflow-hidden bg-sand">
+        <ProductImage k={p.imageKey} alt={p.name} className="w-full h-full transition-transform duration-[1000ms] ease-[cubic-bezier(.2,.7,.2,1)] [@media(hover:hover)]:group-hover:scale-[1.04]" />
+        <div className="absolute top-2.5 left-2.5 flex gap-1 flex-wrap">
           {p.isDemo && <DemoMark />}
-          {p.isExamplePhoto && p.type !== "READY" && <span className="chip bg-white/90 text-ink-soft">Фото — пример</span>}
+          {p.isExamplePhoto && p.type !== "READY" && <span className="chip bg-[#0b0908cc] text-gold-2">Фото — пример</span>}
         </div>
+        <div className="absolute inset-2 border border-gold-2/0 group-hover:border-gold-2/40 transition-colors duration-500 pointer-events-none" />
       </div>
-      <div className="p-3 sm:p-4 flex flex-col gap-1.5 flex-1">
-        <p className="font-medium leading-snug">{p.name}</p>
-        <p className="text-xs muted line-clamp-2">{p.shortComposition}</p>
-        <div className="mt-auto pt-2 flex flex-col gap-1.5">
-          <Price kop={p.priceKop} className="text-lg font-semibold" />
-          <Badge tone={tone}>{label}</Badge>
+      <div className="pt-3 flex flex-col gap-1 flex-1">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-x-3 gap-y-0.5">
+          <p className="font-display text-[21px] sm:text-[24px] leading-[1.05] min-w-0 break-words">{p.name}</p>
+          <Price kop={p.priceKop} className={`text-[15px] ${p.priceKop != null ? "whitespace-nowrap" : "text-ink-soft text-[13px]"}`} />
         </div>
+        <p className="text-[13px] text-ink-soft line-clamp-2">{p.shortComposition}</p>
+        <div className="mt-auto pt-1.5"><Badge tone={tone}>{label}</Badge></div>
       </div>
     </Link>
   );
 }
 
 export function ProductGrid({ items }: { items: CatalogCard[] }) {
-  return <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+  return <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-7 sm:gap-x-5 sm:gap-y-10">{items.map((p) => <ProductCard key={p.id} p={p} />)}</div>;
+}
+
+/** Горизонтальная лента карточек — для главной. */
+export function ProductRail({ items }: { items: CatalogCard[] }) {
+  return (
+    <div className="-mx-4 sm:-mx-6 px-4 sm:px-6 overflow-x-auto overscroll-x-contain snap-x snap-mandatory [scrollbar-width:thin] [scrollbar-color:var(--color-gold)_transparent]">
+      <div className="grid grid-flow-col auto-cols-[68%] sm:auto-cols-[40%] lg:auto-cols-[calc(25%-15px)] gap-4 sm:gap-5 pb-3">
+        {items.map((p) => (
+          <div key={p.id} className="snap-start"><ProductCard p={p} /></div>
+        ))}
+      </div>
+    </div>
+  );
 }

@@ -3,7 +3,7 @@
  * Цены, наличие, заказы, оплата и админка всегда берутся из сети — устаревшие
  * данные о наличии и стоимости показывать нельзя (ТЗ §3, §9).
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const STATIC = `static-${VERSION}`;
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icon.svg", "/icon-192.png", "/icon-512.png"];
