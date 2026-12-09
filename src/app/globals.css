@@ -162,3 +162,8 @@ html:has(.lac) body {
 @media (prefers-reduced-motion: reduce) {
   .lac *, .lac *::before, .lac *::after { animation: none !important; transition-duration: 0s !important; }
 }
+
+/* Шрифтовой «шлюз» (см. FONT_GATE в app/layout.tsx): без вспышки запасного шрифта. */
+html.fl body { opacity: 0; }
+body { transition: opacity .2s ease-out; }
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }

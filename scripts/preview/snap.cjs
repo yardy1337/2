@@ -60,6 +60,7 @@ async function asset(url) {
     const urls = [...css.matchAll(/url\((['"]?)([^'")]+)\1\)/g)].map((m) => m[2]).filter((x) => !x.startsWith("data:"));
     for (const x of urls) {
       const r = await asset(new URL(x, u).href);
+      if (r.endsWith(".woff2")) fontAssets.add(r);
       css = css.split(x).join(r.replace("assets/", ""));
     }
     buf = Buffer.from(css);
@@ -67,6 +68,8 @@ async function asset(url) {
   fs.writeFileSync(path.join(OUT, rel), buf);
   return rel;
 }
+
+const fontAssets = new Set();
 
 function mapLink(href) {
   try {
@@ -91,12 +94,14 @@ async function capture(page, key, p, title) {
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(OUT, "thumbs", key + ".png") });
   const data = await page.evaluate(() => {
+    [...document.scripts].filter((x) => x.textContent.includes('classList.add("fl")')).forEach((x) => x.setAttribute("data-keep", ""));
     const d = document.documentElement.cloneNode(true);
-    d.querySelectorAll("script, link[rel=preload], link[rel=modulepreload], link[rel=manifest], next-route-announcer, nextjs-portal").forEach((n) => n.remove());
+    d.querySelectorAll("script:not([data-keep]), link[rel=preload], link[rel=modulepreload], link[rel=manifest], next-route-announcer, nextjs-portal").forEach((n) => n.remove());
     return {
       html: d.outerHTML,
       css: [...document.querySelectorAll("link[rel=stylesheet]")].map((l) => l.href),
       imgs: [...document.querySelectorAll("img")].map((i) => i.getAttribute("src")).filter(Boolean),
+      srcsets: [...document.querySelectorAll("img[srcset], source[srcset]")].flatMap((i) => i.getAttribute("srcset").split(",").map((x) => x.trim().split(/\s+/)[0])).filter(Boolean),
       links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")),
       icons: [...document.querySelectorAll("link[rel*=icon]")].map((l) => l.getAttribute("href")),
     };
@@ -112,6 +117,14 @@ async function capture(page, key, p, title) {
     const r = await asset(s);
     html = html.split(`"${s.replace(/&/g, "&amp;")}"`).join(`"../${r}"`).split(`"${s}"`).join(`"../${r}"`);
   }
+  for (const s of new Set(data.srcsets)) {
+    if (s.startsWith("data:")) continue;
+    const r = await asset(s);
+    html = html.split(s + " ").join("../" + r + " ");
+  }
+  // Шрифты — заранее (preload) и страница прозрачна, пока они не загрузятся: без вспышки запасного шрифта.
+  const preloads = [...fontAssets].map((f) => `<link rel="preload" href="../${f}" as="font" type="font/woff2" crossorigin>`).join("");
+  html = html.replace(/<head([^>]*)>/, `<head$1>${preloads}`);
   for (const h of new Set(data.links)) {
     const m = mapLink(h);
     html = html.split(`href="${h.replace(/&/g, "&amp;")}"`).join(`href="${m ?? "#"}"`);

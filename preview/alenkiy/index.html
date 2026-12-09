@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/cormorant-cyrillic-500-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cormorant-sc-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(d){var h=d.documentElement;h.classList.add("wf");function r(){h.classList.remove("wf")}if(d.fonts&&d.fonts.load){Promise.all([d.fonts.load("500 1em Cormorant","Аа"),d.fonts.load("italic 500 1em Cormorant","Аа"),d.fonts.load("500 1em \"Cormorant SC\"","Аа"),d.fonts.load("400 1em \"Golos Text\"","Аа")]).then(r,r)}else r();setTimeout(r,2500)})(document)</script>
+<script>(function(d){var h=d.documentElement;h.classList.add("wf");function r(){h.classList.remove("wf")}if(d.fonts&&d.fonts.load){Promise.all([d.fonts.load("500 1em Cormorant","Аа"),d.fonts.load("italic 500 1em Cormorant","Аа"),d.fonts.load("500 1em \"Cormorant SC\"","Аа"),d.fonts.load("400 1em \"Golos Text\"","Аа")]).then(function(){return d.fonts.ready}).then(r,r)}else r();setTimeout(r,6000)})(document)</script>
 <noscript><style>.wf body{opacity:1!important}</style></noscript>
 <style>
 @font-face{font-family:"Cormorant";src:url(fonts/cormorant-cyrillic-500-normal.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
