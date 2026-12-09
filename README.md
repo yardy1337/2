@@ -89,6 +89,13 @@ npm run test:e2e         # Playwright, iPhone 13; нужен засеянный 
 12 — e2e и статическая проверка, что каждое серверное действие админки вызывает `requireStaff`
 (`tests/unit/admin-guard.test.ts`); 15 — e2e, отсутствие горизонтальной прокрутки на мобильном; расчёт цен — юнит-тесты.
 
+## Предпросмотр дизайна (GitHub Pages)
+
+Папка `preview/` — статический снимок всех экранов витрины и панели продавца на демо-данных (кнопки не работают).
+Публикуется workflow `.github/workflows/pages.yml` из публичного репозитория (Settings → Pages → Source: GitHub Actions).
+Обновить снимок: запустить production-сервер на порту 3100 с засеянной базой, затем
+`node scripts/preview/snap.cjs preview '<заказы JSON>' <id заказа> <id товара>` и `node scripts/preview/hub.cjs preview`.
+
 ## Развёртывание (один VPS в РФ)
 
 ```bash
