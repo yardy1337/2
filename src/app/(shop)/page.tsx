@@ -6,31 +6,59 @@ import { ProductRail } from "@/components/shop/product-card";
 import { HeroAsk } from "@/components/shop/hero-ask";
 import { Sprig } from "@/components/shop/ornament";
 import { LiveMark } from "@/components/shop/live-mark";
+import { SignaturePicker, type SigOption } from "@/components/shop/signature";
+import { listSlots } from "@/server/delivery/slots";
+import { addDays, shopDate } from "@/lib/time";
+import { formatRub } from "@/lib/money";
+import { imageUrl } from "@/lib/images";
 
 type Cards = Awaited<ReturnType<typeof listCatalog>>;
 
 export default async function Home() {
   const now = new Date();
-  const [ready, popular, fresh, gifts, promos, settings] = await Promise.all([
+  const today = shopDate();
+  const [ready, standardAll, popularAll, gifts, sigCards, promos, settings, slotsToday, slotsTomorrow] = await Promise.all([
     listCatalog({ type: "READY", limit: 8 }),
-    listCatalog({ type: "STANDARD", popular: true, limit: 8 }),
-    listCatalog({ type: "STANDARD", limit: 8 }),
+    listCatalog({ type: "STANDARD" }),
+    listCatalog({ type: "STANDARD", popular: true, limit: 12 }),
     listCatalog({ type: "ADDON", limit: 8 }),
+    listCatalog({ category: "alenkiy", sort: "price_asc" }),
     prisma.promotion.findMany({ where: { isActive: true, startsAt: { lte: now }, endsAt: { gte: now } }, take: 3 }),
     getSettings(),
+    listSlots(today, "DELIVERY"),
+    listSlots(addDays(today, 1), "DELIVERY"),
   ]);
   const city = settings.city.toLowerCase();
+  const sigSlugs = new Set(sigCards.map((c) => c.slug));
+  const standard = standardAll.filter((c) => !sigSlugs.has(c.slug));
+  const popular = popularAll.filter((c) => !sigSlugs.has(c.slug)).slice(0, 8);
+  const fresh = standard.slice(0, 8);
+  const sig: SigOption[] = sigCards
+    .map((c) => ({ id: c.id, slug: c.slug, n: Number(c.slug.match(/(\d+)$/)?.[1] ?? 0), priceKop: c.priceKop, imageKey: c.imageKey, name: c.name, available: c.availability !== "UNAVAILABLE" }))
+    .filter((o) => o.n > 0)
+    .sort((a, b) => a.n - b.n);
+  const weekly = standard.find((c) => c.isPremium && c.availability !== "UNAVAILABLE") ?? standard[0];
+  const openToday = slotsToday.filter((x) => x.available);
+  const slotDay = openToday.length ? "сегодня" : "завтра";
+  const slotList = openToday.length ? slotsToday : slotsTomorrow;
+  const from = (cards: Cards) => {
+    const p = cards.map((c) => c.priceKop).filter((x): x is number => x != null);
+    return p.length ? `от ${formatRub(Math.min(...p))}` : "";
+  };
+  const many = (n: number, one: string, few: string, lots: string) => `${n} ${n % 10 === 1 && n % 100 !== 11 ? one : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? few : lots}`;
 
   const dary = [
-    { n: "I", title: "Венец", href: "/catalog?type=STANDARD", img: "/brand/dar-venec.webp", text: "Букеты на заказ: выберите цвета, флорист проверит наличие и подтвердит.", note: "праздничные и пышные" },
-    { n: "II", title: "Зеркальце", href: "/catalog?type=ADDON", img: "/brand/dar-zerkalce.webp", text: "Подарки к букету: игрушки, сладости, открытки.", note: "чтобы порадовать ещё" },
-    { n: "III", title: "Аленький цветочек", href: "/catalog?type=READY", img: "/brand/dar-cvetochek.webp", text: "Готовые букеты: уже собраны, можно оплатить сразу.", note: "готово сегодня", hl: true },
+    { n: "I", title: "Венец", href: "/catalog?type=STANDARD", img: "/brand/dar-venec.webp", text: "Букеты на заказ — пышные, праздничные: юбилей, свадьба, выпускной. Флорист проверит наличие и подтвердит.", note: [from(standard), many(standard.length, "букет", "букета", "букетов")].filter(Boolean).join(" · ") },
+    { n: "II", title: "Зеркальце", href: "/catalog?type=ADDON", img: "/brand/dar-zerkalce.webp", text: "Подарки к букету: игрушки, сладости, открытки — чтобы порадовать ещё.", note: [from(gifts), "к любому букету"].filter(Boolean).join(" · ") },
+    sig.length
+      ? { n: "III", title: "Аленький цветочек", href: "#alenkiy", img: "/brand/dar-cvetochek.webp", text: "Фирменный букет лавки — только алые розы. Тот самый, «краше которого нет на белом свете».", note: [from(sigCards), `${sig[0].n}–${sig[sig.length - 1].n} роз`].filter(Boolean).join(" · "), hl: true }
+      : { n: "III", title: "Аленький цветочек", href: "/catalog?type=READY", img: "/brand/dar-cvetochek.webp", text: "Готовые букеты: уже собраны, можно оплатить сразу.", note: "готово сегодня", hl: true },
   ];
 
   return (
     <div className="flex flex-col">
       {/* ───── Первый экран ───── */}
-      <section className="bleed relative -mt-6 sm:-mt-10 isolate overflow-hidden min-h-[calc(100svh-4rem)] flex items-end lg:items-center">
+      <section data-hero className="bleed relative -mt-[calc(5.5rem+env(safe-area-inset-top))] sm:-mt-[calc(6.5rem+env(safe-area-inset-top))] isolate overflow-hidden min-h-[100svh] flex items-end lg:items-center">
         <div className="absolute inset-0 lg:left-[28%] -z-10 overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -45,7 +73,7 @@ export default async function Home() {
           <div className="absolute inset-0 bg-[linear-gradient(0deg,#0b0908_8%,rgb(11_9_8/0.55)_45%,transparent_80%)] lg:bg-[linear-gradient(90deg,#0b0908_0%,rgb(11_9_8/0.85)_22%,rgb(11_9_8/0.15)_60%,rgb(11_9_8/0.35)_100%),linear-gradient(0deg,#0b0908_0%,transparent_30%)]" />
         </div>
         <Sprig className="hidden lg:block absolute right-[4%] bottom-[6%] w-[min(520px,36vw)] -scale-x-100 -z-10 opacity-90" />
-        <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 pb-12 pt-24 lg:py-24">
+        <div className="mx-auto max-w-6xl w-full px-4 sm:px-6 pb-12 pt-32 lg:py-28">
           <p className="reveal flex items-center gap-3 mb-5"><i className="w-10 h-px bg-gold" /><span className="caps text-[14px]">цветочная лавка · {city}</span></p>
           <h1 className="reveal font-display font-medium text-[clamp(2.9rem,7vw,6.8rem)] leading-[0.92] tracking-[-0.015em] max-w-[12ch] [animation-delay:80ms]">
             Что тебе привезти, <em className="block gold-text gold-glint glint-once">дочь моя милая?</em>
@@ -55,6 +83,7 @@ export default async function Home() {
           </p>
           <div className="reveal mt-7 [animation-delay:240ms]"><HeroAsk /></div>
         </div>
+        <div className="scroll-cue hidden lg:flex absolute bottom-7 right-[max(22px,4vw)] items-center gap-3 text-[12px] tracking-[0.2em] uppercase text-ink/50" aria-hidden>листайте<i /></div>
       </section>
 
       <div className="bleed" data-rv="band" aria-hidden><div className="orn-band" /></div>
@@ -87,6 +116,24 @@ export default async function Home() {
         <p className="mt-6 text-ink-soft text-[15px]">Нужно что-то особенное? <Link href="/custom" className="text-gold-2 underline decoration-gold/40 underline-offset-4">Опишите идею и бюджет</Link> — флорист соберёт индивидуальный букет.</p>
       </section>
 
+      {/* ───── Фирменный букет ───── */}
+      {sig.length > 0 && (
+        <section id="alenkiy" className="bleed mt-24 sm:mt-32 scroll-mt-16 overflow-hidden text-center py-[90px] sm:py-[130px] bg-[radial-gradient(70%_60%_at_50%_40%,#2a0b0e_0%,#0b0908_70%)]">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <p data-rv className="caps text-[14px]">фирменный букет</p>
+            <h2 data-rv className="font-display font-medium text-[clamp(2.6rem,6vw,5rem)] leading-[0.98] mt-3 mx-auto max-w-[14ch]">Аленький <em className="gold-text gold-glint">цветочек</em></h2>
+            <p data-rv className="text-ink-soft text-[16px] sm:text-[18px] leading-relaxed mt-5 mx-auto max-w-[520px]">Алые розы одного сорта, атласная лента цвета киновари и открытка с вашими словами. Собираем в день доставки.</p>
+            <div data-rv="img" className="sig-stage relative w-[min(760px,92vw)] mx-auto mt-12 aspect-[4/3]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={imageUrl(sig[0].imageKey) ?? "/brand/rose-red-s.webp"} alt="Алые розы (фото-пример)" loading="lazy" decoding="async" className="w-full h-full object-cover" />
+              <Sprig className="hidden sm:block absolute left-[-26px] bottom-[-34px] w-[300px]" />
+              <Sprig className="hidden sm:block absolute right-[-26px] bottom-[-34px] w-[300px] -scale-x-100" />
+            </div>
+            <div data-rv><SignaturePicker options={sig} /></div>
+          </div>
+        </section>
+      )}
+
       {promos.length > 0 && (
         <section className="pt-16 grid gap-4 sm:grid-cols-2">
           {promos.map((p) => (
@@ -99,6 +146,11 @@ export default async function Home() {
         </section>
       )}
 
+      <section className="pt-24 sm:pt-32 -mb-8 sm:-mb-14">
+        <Head kicker="витрина сегодня" title={<>Что сейчас<br /><em className="gold-text gold-glint">на столе у флориста</em></>}>
+          Состав меняется с каждой поставкой. Готовые букеты можно оплатить сразу, букеты на заказ флорист сначала подтвердит.
+        </Head>
+      </section>
       <Rail kicker="на столе у флориста" title="Готовы сегодня" href="/catalog?type=READY" items={ready} empty="Сейчас готовых букетов нет — закажите букет с подтверждением флориста." />
       <Rail kicker="чаще всего просят" title="Любимые букеты" href="/catalog?popular=1" items={popular} />
       <Rail kicker="из новой поставки" title="Новинки" href="/catalog?type=STANDARD" items={fresh} />
@@ -145,14 +197,72 @@ export default async function Home() {
             </li>
           ))}
         </ol>
+        {slotList.length > 0 && (
+          <div data-rv className="mt-12">
+            <p className="text-[14px] text-ink-soft mb-3.5">Доставка {slotDay}, {settings.city}:</p>
+            <div className="flex flex-wrap gap-2.5">
+              {slotList.map((x) => (
+                <Link key={x.id} href="/catalog" aria-disabled={!x.available} className={`border rounded-[2px] px-[18px] py-3.5 min-w-[150px] transition-colors ${x.available ? "border-linen hover:border-gold-2 hover:bg-gold/5" : "border-linen opacity-35 pointer-events-none"}`}>
+                  <b className="block font-medium tabular-nums">{x.startTime}–{x.endTime}</b>
+                  <span className="text-[13px] text-ink-soft">{x.available ? many(x.left, "место", "места", "мест") : x.reason?.toLowerCase()}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/info/delivery" className="btn-secondary">Доставка и оплата</Link>
           <Link href="/orders" className="btn-secondary">Мои заказы</Link>
         </div>
       </section>
 
+      {/* ───── Плитки ───── */}
+      <section className="pt-20 sm:pt-28">
+        <div className="grid grid-cols-1 lg:grid-cols-6 lg:auto-rows-[minmax(220px,auto)] gap-4">
+          {weekly && (
+            <Link href={`/product/${weekly.slug}`} data-rv className="group relative isolate overflow-hidden min-h-[420px] lg:col-span-4 lg:row-span-2 border border-gold/15 bg-lac-2">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={imageUrl(weekly.imageKey) ?? "/brand/rose-red-s.webp"} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover -z-10 brightness-[.7] transition-transform duration-[1200ms] ease-[cubic-bezier(.2,.7,.2,1)] [@media(hover:hover)]:group-hover:scale-105" />
+              <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,transparent_40%,rgb(11_9_8/0.9)_100%)]" />
+              <div className="absolute left-7 right-7 bottom-7 sm:left-9 sm:bottom-9">
+                <p className="caps text-[14px]">букет недели{weekly.isExamplePhoto ? " · фото-пример" : ""}</p>
+                <h3 className="font-display text-[38px] sm:text-[46px] leading-[1.02] mt-2 mb-2.5">{weekly.name}</h3>
+                <p className="text-[15px] text-ink/80">{weekly.priceKop != null ? formatRub(weekly.priceKop) : "цена по запросу"}{weekly.shortComposition ? ` · ${weekly.shortComposition}` : ""}</p>
+              </div>
+            </Link>
+          )}
+          <div data-rv style={{ "--rv-d": "100ms" } as React.CSSProperties} className="relative overflow-hidden border border-gold/15 bg-lac-2 p-7 sm:p-[30px] lg:col-span-2">
+            <p className="caps text-[14px]">открытка</p>
+            <h3 className="font-display text-[32px] leading-[1.02] mt-2">Ваши слова — в букете</h3>
+            <div className="post-note relative mt-5 bg-[#f2e8d8] text-[#2a1f1a] px-6 py-5 font-display italic text-[22px] leading-[1.3]">Мамочка, с юбилеем! Ты у нас самая красивая.</div>
+          </div>
+          <div data-rv style={{ "--rv-d": "200ms" } as React.CSSProperties} className="border border-gold/15 p-7 sm:p-[30px] lg:col-span-2 bg-[linear-gradient(160deg,#3a0a10,#160b0b)]">
+            <p className="caps text-[14px]">самовывоз</p>
+            <p className="font-display text-[64px] leading-none mt-2 gold-text">0 ₽</p>
+            <h3 className="font-display text-[32px] leading-[1.02] mt-2 mb-2.5">Заберите сами</h3>
+            <p className="text-[15px] leading-relaxed text-ink-soft">{settings.address} — букет будет ждать готовым к выбранному часу.</p>
+          </div>
+          <div data-rv className="relative overflow-hidden border border-gold/15 bg-lac-2 p-7 sm:p-[30px] min-h-[300px] lg:min-h-0 lg:col-span-3">
+            <p className="caps text-[14px]">приложение</p>
+            <h3 className="font-display text-[32px] leading-[1.02] mt-2 mb-2.5 max-w-[12ch]">Лавка на экране телефона</h3>
+            <p className="text-[15px] leading-relaxed text-ink-soft max-w-[300px] sm:max-w-[360px]">Сайт ставится как приложение: иконка с цветочком, заказы и их статусы — под рукой.</p>
+            <div className="absolute right-6 -bottom-10 w-[150px] h-[240px] rounded-[26px] border border-linen bg-lac grid justify-items-center content-start pt-12" aria-hidden>
+              <span className="size-14 rounded-[14px] bg-lac-3 border border-gold grid place-items-center"><LiveMark id="am" size={30} /></span>
+              <small className="text-[11px] text-ink-soft mt-1.5">Настенька</small>
+            </div>
+          </div>
+          <div data-rv style={{ "--rv-d": "100ms" } as React.CSSProperties} className="border border-gold/15 bg-lac-3 p-7 sm:p-[30px] lg:col-span-3">
+            <p className="caps text-[14px]">доставка и оплата</p>
+            <h3 className="font-display text-[32px] leading-[1.02] mt-2 mb-2.5">По селу — {formatRub(settings.deliveryBasePriceKop)}</h3>
+            <p className="text-[15px] leading-relaxed text-ink-soft max-w-[420px]">Готовый букет оплачиваете на сайте сразу. Букет на заказ — после подтверждения флориста: деньги не спишутся, пока он не проверит наличие цветов.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="bleed mt-24 sm:mt-32" data-rv="band" aria-hidden><div className="orn-band" /></div>
+
       {/* ───── Финал ───── */}
-      <section data-rv className="pt-28 pb-6 text-center">
+      <section data-rv className="pt-24 pb-6 text-center">
         <LiveMark id="fm" mode="live" size={92} className="mx-auto drop-shadow-[0_10px_40px_rgb(215_38_61/0.35)]" />
         <p className="caps text-[14px] mt-6">{city}</p>
         <h2 className="font-display text-[clamp(2.4rem,5vw,4.5rem)] leading-[0.98] mt-4 mb-8 max-w-[16ch] mx-auto">Найдём ваш <em className="gold-text gold-glint">аленький цветочек</em></h2>

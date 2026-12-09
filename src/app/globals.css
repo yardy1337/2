@@ -250,3 +250,35 @@ body { transition: opacity .2s ease-out; }
   .lm .lm-arch { stroke-dashoffset: 0 !important; }
   .gold-glint { background-position: 0 0 !important; }
 }
+
+/* Шапка: над фото первого экрана главной — прозрачная, при прокрутке — чёрный лак */
+#site-header { transition: background-color 0.35s ease, border-color 0.35s ease; }
+html:has([data-hero]) #site-header:not([data-solid]) {
+  background-color: transparent;
+  background-image: linear-gradient(rgb(11 9 8 / 0.55), transparent);
+  border-bottom-color: transparent;
+}
+html:has([data-hero]) #site-header:not([data-solid])::before { background: rgb(11 9 8 / 0.55); }
+
+/* Подсказка «листайте» внизу первого экрана */
+.scroll-cue i { width: 1px; height: 44px; background: linear-gradient(var(--color-gold), transparent); animation: cue-drop 2.2s ease-in-out infinite; }
+@keyframes cue-drop {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* Фирменный букет: фото в арке-кокошнике, края растворяются в темноте */
+.sig-stage img {
+  border-radius: 50% 50% 2px 2px / 38% 38% 2px 2px;
+  -webkit-mask: radial-gradient(75% 75% at 50% 45%, #000 55%, transparent 100%);
+  mask: radial-gradient(75% 75% at 50% 45%, #000 55%, transparent 100%);
+}
+
+/* Открытка в плитке «ваши слова» */
+.post-note { transform: rotate(-1.2deg); box-shadow: 0 20px 40px -20px #000; }
+.post-note::after {
+  content: ""; position: absolute; right: 16px; top: -10px; width: 34px; height: 34px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #d7263d, #7e0c16); box-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
+}

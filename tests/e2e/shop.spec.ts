@@ -71,3 +71,14 @@ test("вход сотрудника и открытие разделов", async
     await expect(page.locator("h1").first()).toBeVisible();
   }
 });
+
+test("фирменный букет: выбор количества роз → корзина", async ({ page }) => {
+  await page.goto("/#alenkiy");
+  const sig = page.locator("#alenkiy");
+  await sig.getByRole("button", { name: "25", exact: true }).click();
+  await expect(sig.getByRole("button", { name: "25", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await sig.getByRole("button", { name: "В корзину" }).click();
+  await sig.getByRole("link", { name: /В корзине/ }).click();
+  await expect(page).toHaveURL(/\/cart/);
+  await expect(page.getByText(/Аленький цветочек · 25 роз/).first()).toBeVisible();
+});

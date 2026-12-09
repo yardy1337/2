@@ -47,7 +47,7 @@ async function main() {
 
   // ── Категории (ТЗ §4.2) ──
   const catDefs = [
-    ["ready", "Готовые букеты"], ["standard", "Стандартные букеты"], ["premium", "Премиум-букеты"], ["seasonal", "Сезонные цветы"],
+    ["alenkiy", "Аленький цветочек"], ["ready", "Готовые букеты"], ["standard", "Стандартные букеты"], ["premium", "Премиум-букеты"], ["seasonal", "Сезонные цветы"],
     ["exotic", "Экзотические цветы"], ["baskets", "Цветочные корзины"], ["plants", "Горшечные растения"], ["gift-sets", "Подарочные наборы"],
     ["gifts", "Сувениры и дополнительные товары"], ["custom", "Индивидуальный заказ"],
   ] as const;
@@ -81,7 +81,7 @@ async function main() {
 
   // ── 10 типовых букетов ──
   type Ing = [string, string[], number, boolean?];
-  const standard: { slug: string; name: string; desc: string; img: string; labor: number; pack: number; ings: Ing[]; cats: string[]; premium?: boolean; popular?: boolean; purposes: string[]; prep?: number }[] = [
+  const standard: { slug: string; name: string; desc: string; img: string; labor: number; pack: number; ings: Ing[]; cats: string[]; premium?: boolean; popular?: boolean; purposes: string[]; prep?: number; photo?: string }[] = [
     { slug: "nezhnost", name: "Нежность", desc: "Классическое сочетание роз и хризантем.", img: "bouquet-1", labor: 200, pack: 150, ings: [["Роза", ["Красная", "Белая", "Розовая"], 5], ["Хризантема", ["Белая"], 4]], cats: ["standard"], popular: true, purposes: ["день рождения", "без повода"] },
     { slug: "utro", name: "Утро", desc: "Светлый букет из тюльпанов с гипсофилой.", img: "bouquet-2", labor: 150, pack: 120, ings: [["Тюльпан", ["Белый", "Жёлтый"], 9], ["Гипсофила", ["Белая"], 2]], cats: ["standard", "seasonal"], purposes: ["8 марта", "без повода"] },
     { slug: "mama", name: "Для мамы", desc: "Тёплый букет из альстромерий и эустомы.", img: "bouquet-3", labor: 200, pack: 150, ings: [["Альстромерия", ["Розовая", "Белая"], 5], ["Эустома", ["Белая", "Сиреневая"], 3]], cats: ["standard"], popular: true, purposes: ["день матери", "день рождения"] },
@@ -93,6 +93,16 @@ async function main() {
     { slug: "korzina-roz", name: "Корзина с розами", desc: "Розы и альстромерии в плетёной корзине.", img: "basket-1", labor: 400, pack: 600, ings: [["Роза", ["Красная", "Кремовая"], 15], ["Альстромерия", ["Белая"], 5]], cats: ["baskets", "premium"], premium: true, purposes: ["юбилей"], prep: 120 },
     { slug: "mini", name: "Мини-комплимент", desc: "Небольшой букет из трёх роз.", img: "bouquet-5", labor: 80, pack: 70, ings: [["Роза", ["Красная", "Белая", "Розовая"], 3], ["Гипсофила", ["Белая"], 1, false]], cats: ["standard"], purposes: ["без повода"] },
   ];
+  // Фирменный букет «Аленький цветочек»: только алые розы, по количеству (раздел на главной)
+  for (const n of [5, 9, 15, 25, 51]) {
+    const word = n % 10 === 1 && n % 100 !== 11 ? "роза" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "розы" : "роз";
+    standard.push({
+      slug: `alenkiy-${n}`, name: `Аленький цветочек · ${n} ${word}`, photo: "premium-101", img: "bouquet-1",
+      desc: "Фирменный букет лавки: алые розы одного сорта, атласная лента цвета киновари и открытка с вашими словами.",
+      labor: n <= 9 ? 150 : n <= 25 ? 300 : 600, pack: n <= 9 ? 150 : n <= 25 ? 250 : 450, ings: [["Роза", ["Красная"], n]],
+      cats: n >= 25 ? ["alenkiy", "premium"] : ["alenkiy"], premium: n >= 25, purposes: ["любимой", "годовщина", "без повода"], prep: n >= 25 ? 120 : 90,
+    });
+  }
   const productIds: Record<string, string> = {};
   for (const s of standard) {
     const p = await prisma.product.create({
@@ -100,7 +110,7 @@ async function main() {
         slug: s.slug, type: "STANDARD", name: s.name, description: s.desc + " Цены демонстрационные.", laborPriceKop: rub(s.labor), prepMinutes: s.prep ?? 90,
         isPremium: !!s.premium, isPopular: !!s.popular, purposes: s.purposes, status: "PUBLISHED", isDemo: true, isExamplePhoto: true,
         categories: { create: s.cats.map((c) => ({ categoryId: cat[c] })) },
-        images: { create: [{ storageKey: `static:/demo/${s.slug}.webp`, isMain: true }] },
+        images: { create: [{ storageKey: `static:/demo/${s.photo ?? s.slug}.webp`, isMain: true }] },
         components: { create: [{ name: s.cats.includes("baskets") ? "Корзина" : "Упаковка", kind: "PACKAGING", retailPriceKop: rub(s.pack) }, { name: "Лента", kind: "RIBBON", retailPriceKop: rub(30) }] },
       },
     });
