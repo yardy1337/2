@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+var/
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
